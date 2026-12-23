@@ -1,0 +1,474 @@
+[
+  {
+    "id": "10w40",
+    "barcode": "6111234510407",
+    "name": "MOTORXIA OIL 10W-40",
+    "subtitle": "API SN/CF ACEA C3 · SYNTHETIC",
+    "tagline": "Huile moteur essence à haute performance",
+    "category": "huiles-moteur",
+    "viscosity": "10W-40",
+    "badge": "SYNTHETIC",
+    "badgeColor": "navy",
+    "bullets": [
+      "Protection maximale, performances supérieures",
+      "Pour tous véhicules de tourisme, essence et diesel",
+      "Économie de carburant, vidanges prolongées",
+      "Compatible pot catalytique"
+    ],
+    "bulletsAr": [
+      "حماية قصوى وأداء عالي",
+      "مناسب لسيارات البنزين والديزل",
+      "اقتصاد في الوقود وفترات تغيير أطول",
+      "متوافق مع المحول الحفاز"
+    ],
+    "performance": "API SN/CF · ACEA C3",
+    "viscosityGrades": "5W-30 / 5W-40 / 10W-30 / 10W-40",
+    "sizes": [
+      "1L",
+      "1.8L",
+      "4L",
+      "5L",
+      "200L"
+    ],
+    "price": 0,
+    "priceRange": "Prix sur demande",
+    "stock": "Disponible",
+    "stockCount": 30,
+    "monthlySales": 412,
+    "promoTag": "N°1 Vente",
+    "image": "/assets/motorxia/catalogue-10w40.png",
+    "descriptionFr": "Huile moteur semi-synthétique/synthétique haute performance pour véhicules de tourisme essence et diesel. Assure un démarrage facile à froid, une économie de carburant optimale et des intervalles de vidange prolongés.",
+    "descriptionAr": "زيت محرك عالي الأداء لسيارات البنزين والديزل، يضمن تشغيلاً سهلاً في البرد واقتصاداً في استهلاك الوقود."
+  },
+  {
+    "id": "5w30",
+    "barcode": "6111234505301",
+    "name": "MOTORXIA OIL 5W-30",
+    "subtitle": "API SP ACEA C2/C3 · SEMI SYNTHETIC",
+    "tagline": "Huile moteur essence dernière génération",
+    "category": "huiles-moteur",
+    "viscosity": "5W-30",
+    "badge": "SEMI SYNTHETIC",
+    "badgeColor": "orange",
+    "bullets": [
+      "Vidange longue durée, stabilité performance",
+      "Protection maximale pour véhicules modernes",
+      "Faibles émissions, moteurs à catalyseur",
+      "Économie carburant, vidanges prolongées"
+    ],
+    "bulletsAr": [
+      "ثبات عالٍ وفترات تغيير طويلة",
+      "حماية قصوى للسيارات الحديثة",
+      "انبعاثات منخفضة ومتوافق مع FAP",
+      "اقتصاد في استهلاك الوقود"
+    ],
+    "performance": "API SP · ACEA C2/C3",
+    "viscosityGrades": "5W-30 / 5W-40 / 10W-30 / 10W-40",
+    "sizes": [
+      "1L",
+      "1.8L",
+      "4L",
+      "5L",
+      "200L"
+    ],
+    "price": 0,
+    "priceRange": "Prix sur demande",
+    "stock": "Disponible",
+    "stockCount": 35,
+    "monthlySales": 368,
+    "promoTag": "Nouveau",
+    "image": "/assets/motorxia/catalogue-5w30.png",
+    "descriptionFr": "Huile moteur dernière génération à faibles émissions conforme API SP ACEA C2/C3. Idéale pour les moteurs modernes équipés de catalyseur ou filtre à particules.",
+    "descriptionAr": "زيت محرك من الجيل الجديد مطابق لمعيار API SP ACEA C2/C3 مثالي للمحركات الحديثة."
+  },
+  {
+    "id": "20w50",
+    "barcode": "6111234520505",
+    "name": "MOTORXIA OIL 20W-50",
+    "subtitle": "CH-4/SJ · MINERAL",
+    "tagline": "Huile moteur diesel moderne et ancien",
+    "category": "huiles-moteur",
+    "viscosity": "20W-50",
+    "badge": "MINERAL",
+    "badgeColor": "black",
+    "bullets": [
+      "Viscosité stable, base vierge",
+      "Protection maximale moteurs diesel anciens et modernes",
+      "Faibles émissions, haute performance",
+      "Toutes conditions de conduite"
+    ],
+    "bulletsAr": [
+      "لزوجة ثابتة وزيت أساسي نقي",
+      "حماية قصوى لمحركات الديزل القديمة والحديثة",
+      "أداء عالٍ وانبعاثات منخفضة",
+      "مناسب لجميع ظروف القيادة"
+    ],
+    "performance": "API CF-4/SG · MB 228.3 · Caterpillar ECF-2",
+    "viscosityGrades": "15W-40 / 20W-50 / 20W-40 / 25W-50",
+    "sizes": [
+      "1L",
+      "1.8L",
+      "4L",
+      "5L",
+      "200L"
+    ],
+    "price": 0,
+    "priceRange": "Prix sur demande",
+    "stock": "Disponible",
+    "stockCount": 40,
+    "monthlySales": 334,
+    "promoTag": "Populaire",
+    "image": "/assets/motorxia/catalogue-20w50.png",
+    "descriptionFr": "Huile moteur multigrade haute température recommandée pour moteurs anciens, taxis et longs trajets sous climat chaud. Excellente résistance contre l’évaporation.",
+    "descriptionAr": "زيت متعدد الدرجات مثالي للحرارة العالية والطاكسيات والمسافات الطويلة."
+  },
+  {
+    "id": "15w40",
+    "barcode": "6111234515402",
+    "name": "MOTORXIA OIL 15W-40",
+    "subtitle": "CH-4/SJ · FULLY SYNTHETIC",
+    "tagline": "Huile moteur diesel haute performance à vidange prolongée",
+    "category": "huiles-moteur",
+    "viscosity": "15W-40",
+    "badge": "SEMI SYNTHETIC",
+    "badgeColor": "orange",
+    "bullets": [
+      "Viscosité stable au cisaillement, base vierge",
+      "Excellentes performances pour flottes et camions diesel",
+      "Longue durée de vie moteur, longue distance",
+      "Normes à faibles émissions, vidange prolongée"
+    ],
+    "bulletsAr": [
+      "لزوجة ثابتة ومقاومة عالية للضغط",
+      "أداء ممتاز للشاحنات والأساطيل",
+      "عمر أطول للمحرك في المسافات الطويلة",
+      "انبعاثات منخفضة وفترات تغيير طويلة"
+    ],
+    "performance": "API CF-4/SG · MB 228.3 · Cummins CES 20071/20076/78 · MAN M3275",
+    "viscosityGrades": "SAE 15W-40 / SAE 10W-40 / SAE 15W-50",
+    "sizes": [
+      "1L",
+      "1.8L",
+      "4L",
+      "5L",
+      "200L"
+    ],
+    "price": 0,
+    "priceRange": "Prix sur demande",
+    "stock": "Disponible",
+    "stockCount": 30,
+    "monthlySales": 295,
+    "promoTag": "Populaire",
+    "image": "/assets/motorxia/catalogue-15w40.png",
+    "descriptionFr": "Huile moteur diesel haute performance développée pour les véhicules utilitaires, camions et flottes commerciales à usage intensif.",
+    "descriptionAr": "زيت محرك ديزل عالي الأداء للشاحنات والمركبات التجارية والاستعمال المكثف."
+  },
+  {
+    "id": "sae40",
+    "barcode": "6111234500407",
+    "name": "MOTORXIA OIL HD40 (SAE 40)",
+    "subtitle": "CH-4/SJ · FULLY SYNTHETIC",
+    "tagline": "Huile monograde utilitaires lourds & stationnaires",
+    "category": "huiles-moteur",
+    "viscosity": "SAE 40",
+    "badge": "FULLY SYNTHETIC",
+    "badgeColor": "navy",
+    "bullets": [
+      "Transport général, carrières, terrassement & construction",
+      "Moteurs diesel à aspiration naturelle et turbo léger",
+      "Conforme API CH-4 pour moteurs stationnaires",
+      "Conditions modérées à sévères"
+    ],
+    "bulletsAr": [
+      "النقل العام، المقالع، الأشغال العمومية والبناء",
+      "محركات الديزل العادية والتيربو الخفيف",
+      "مطابق لمعيار API CH-4 للمحركات الثابتة",
+      "مناسب للظروف القاسية"
+    ],
+    "performance": "API CF/SF · MIL-L-2104E · MTU TYPE 1 · ACEA E2 · CAT TO-2 · MB 228.2",
+    "viscosityGrades": "SAE 40 / SAE 50 / SAE 60",
+    "sizes": [
+      "1L",
+      "1.8L",
+      "4L",
+      "5L",
+      "200L"
+    ],
+    "price": 0,
+    "priceRange": "Prix sur demande",
+    "stock": "Disponible",
+    "stockCount": 25,
+    "monthlySales": 260,
+    "promoTag": "Classique",
+    "image": "/assets/motorxia/catalogue-hd40.png",
+    "descriptionFr": "Huile moteur monograde développée pour la lubrification des véhicules utilitaires lourds et moteurs diesel stationnaires sous conditions sévères.",
+    "descriptionAr": "زيت محرك أحادي الدرجة للمركبات الثقيلة والمحركات الثابتة في الظروف الصعبة."
+  },
+  {
+    "id": "hd50",
+    "barcode": "6111234500506",
+    "name": "MOTORXIA OIL HD50 (SAE 50)",
+    "subtitle": "CH-4/SJ · SEMI SYNTHETIC",
+    "tagline": "Huile monograde pour moteurs diesel",
+    "category": "huiles-moteur",
+    "viscosity": "SAE 50",
+    "badge": "SEMI SYNTHETIC",
+    "badgeColor": "orange",
+    "bullets": [
+      "Développée pour voitures anciennes et camions légers",
+      "Adaptée à certains moteurs de camions lourds",
+      "Lubrification économique à vidange standard",
+      "Fiabilité reconnue en usage quotidien"
+    ],
+    "bulletsAr": [
+      "مطور للسيارات الكلاسيكية والشاحنات الخفيفة",
+      "مناسب لبعض محركات الشاحنات الثقيلة",
+      "تزييت اقتصادي بفترة تغيير قياسية",
+      "موثوقية عالية في الاستعمال اليومي"
+    ],
+    "performance": "API CF/SF · MIL-L-2104E · MTU TYPE 1 · ACEA E2 · MB 228.2",
+    "viscosityGrades": "SAE 40 / SAE 50 / SAE 60",
+    "sizes": [
+      "1L",
+      "1.8L",
+      "4L",
+      "5L",
+      "200L"
+    ],
+    "price": 0,
+    "priceRange": "Prix sur demande",
+    "stock": "Disponible",
+    "stockCount": 35,
+    "image": "/assets/motorxia/catalogue-hd50.png",
+    "descriptionFr": "Huile monograde SAE 50 formulée pour moteurs diesel et essence exigeants offrant une excellente protection thermique sous fortes charges.",
+    "descriptionAr": "زيت أحادي الدرجة SAE 50 لحماية حرارية قوية تحت الضغط العالي."
+  },
+  {
+    "id": "atf",
+    "barcode": "6111234500018",
+    "name": "MOTORXIA ATF DEX-VI",
+    "subtitle": "DEX VI · DEX III · DEX II",
+    "tagline": "Fluide haute performance pour transmissions automatiques",
+    "category": "atf",
+    "viscosity": "ATF",
+    "badge": "SYNTHETIC / SEMI",
+    "badgeColor": "red",
+    "bullets": [
+      "Changements de vitesse plus doux et vibrations réduites",
+      "Pour véhicules 2006+ (y compris Hydra-Matic)",
+      "Excellente stabilité à la chaleur et à l’oxydation",
+      "Rétrocompatible Dexron-III (H), IIE, IIF"
+    ],
+    "bulletsAr": [
+      "تبديل سرعات أكثر سلاسة واهتزازات أقل",
+      "مناسب لسيارات 2006 فما فوق",
+      "ثبات ممتاز ضد الحرارة والأكسدة",
+      "متوافق مع Dexron III و II"
+    ],
+    "performance": "DEX VI · DEX III · DEX II",
+    "viscosityGrades": "Hydra-Matic / Transmissions Automatiques",
+    "sizes": [
+      "1L",
+      "1.8L",
+      "4L",
+      "5L",
+      "200L"
+    ],
+    "price": 0,
+    "priceRange": "Prix sur demande",
+    "stock": "Disponible",
+    "stockCount": 25,
+    "image": "/assets/motorxia/catalogue-atf.png",
+    "descriptionFr": "Spécification actuelle des fluides pour transmissions automatiques garantissant des passages de vitesse doux, une meilleure économie et des vidanges espacées.",
+    "descriptionAr": "زيت ناقل الحركة الأوتوماتيكي عالي الجودة لضمان سلاسة تبديل السرعات وحماية العلبة."
+  },
+  {
+    "id": "graisse",
+    "barcode": "6111234500025",
+    "name": "MOTORXIA CALCIUM GREASE MP3",
+    "subtitle": "SAVON DE CALCIUM · MULTI-USAGE",
+    "tagline": "Graisse multi-usage résistante à l’eau",
+    "category": "graisses",
+    "viscosity": "NLGI 2",
+    "badge": "SEMI / MINERAL",
+    "badgeColor": "navy",
+    "bullets": [
+      "Base savon de calcium de haute qualité",
+      "Bonne résistance à l’eau et à l’humidité",
+      "Applications de lubrification générale",
+      "Environnements humides à température modérée"
+    ],
+    "bulletsAr": [
+      "أساس صابون الكالسيوم عالي الجودة",
+      "مقاومة ممتازة للماء والرطوبة",
+      "مناسب للتشحيم العام",
+      "مثالي للبيئات الرطبة"
+    ],
+    "performance": "Résistance eau & lubrification générale",
+    "viscosityGrades": "NLGI 000 / 00 / 0 / 1 / 2 / 3",
+    "sizes": [
+      "500g",
+      "1Kg",
+      "5Kg",
+      "15Kg",
+      "180Kg"
+    ],
+    "price": 0,
+    "priceRange": "Prix sur demande",
+    "stock": "Disponible",
+    "stockCount": 30,
+    "image": "/assets/motorxia/catalogue-mp3.png",
+    "descriptionFr": "Graisse multi-usage à base de savon de calcium de haute qualité, offrant une bonne résistance à l’eau pour applications industrielles et automobiles.",
+    "descriptionAr": "شحم متعدد الاستعمالات مقاوم للماء للاستخدامات الصناعية والسيارات."
+  },
+  {
+    "id": "graisse-ep3",
+    "barcode": "6111234500032",
+    "name": "MOTORXIA CALCIUM GREASE EP3",
+    "subtitle": "ADDITIFS EP3 · FULLY SYNTHETIC",
+    "tagline": "Graisse multi-usage haute charge & anti-usure",
+    "category": "graisses",
+    "viscosity": "EP3",
+    "badge": "FULLY SYNTHETIC",
+    "badgeColor": "navy",
+    "bullets": [
+      "Savon de calcium + additifs Extrême Pression (EP3)",
+      "Capacité de charge élevée et protection anti-usure",
+      "Bonne résistance à l’eau",
+      "Environnements humides à température modérée"
+    ],
+    "bulletsAr": [
+      "صابون الكالسيوم مع إضافات الضغط العالي EP3",
+      "قدرة تحمل عالية وحماية ضد التآكل",
+      "مقاومة جيدة للماء",
+      "مناسب للأعمال الشاقة"
+    ],
+    "performance": "EP3 — anti-usure renforcée & forte charge",
+    "viscosityGrades": "NLGI 000 / 00 / 0 / 1 / 2 / 3",
+    "sizes": [
+      "500g",
+      "1Kg",
+      "5Kg",
+      "15Kg",
+      "180Kg"
+    ],
+    "price": 0,
+    "priceRange": "Prix sur demande",
+    "stock": "Disponible",
+    "stockCount": 35,
+    "image": "/assets/motorxia/catalogue-ep3.png",
+    "descriptionFr": "Graisse formulée avec un savon de calcium de haute qualité et des additifs EP3 pour une protection renforcée contre l’usure sous fortes charges.",
+    "descriptionAr": "شحم معزز بإضافات EP3 لحماية فائقة ضد التآكل وتحت الأحمال العالية."
+  },
+  {
+    "id": "graisse-ep2",
+    "barcode": "6111234500049",
+    "name": "MOTORXIA CALCIUM GREASE EP2",
+    "subtitle": "SAVON DE CALCIUM · ADDITIFS EP2",
+    "tagline": "Graisse multi-usage lisse extrême pression",
+    "category": "graisses",
+    "viscosity": "EP2",
+    "badge": "HAUTE TEMP",
+    "badgeColor": "red",
+    "bullets": [
+      "Texture lisse de type beurre + additifs EP2",
+      "Bonne résistance à l’eau et à l’humidité",
+      "Capacité de charge améliorée",
+      "Protection supplémentaire contre l’usure"
+    ],
+    "bulletsAr": [
+      "قوام ناعم مع إضافات الضغط العالي EP2",
+      "مقاومة عالية للماء والرطوبة",
+      "تحمل ممتاز للأحمال",
+      "حماية إضافية ضد التآكل"
+    ],
+    "performance": "EP2 — Extrême pression & résistance eau",
+    "viscosityGrades": "NLGI 000 / 00 / 0 / 1 / 2 / 3",
+    "sizes": [
+      "500g",
+      "1Kg",
+      "5Kg",
+      "15Kg",
+      "180Kg"
+    ],
+    "price": 0,
+    "priceRange": "Prix sur demande",
+    "stock": "Disponible",
+    "stockCount": 40,
+    "image": "/assets/motorxia/catalogue-ep2.png",
+    "descriptionFr": "Graisse multi-usage lisse de type beurre avec additifs extrême pression EP2 offrant une protection durable dans les environnements humides.",
+    "descriptionAr": "شحم ناعم متعدد الاستعمالات بإضافات EP2 للبيئات الرطبة والمجهدة."
+  },
+  {
+    "id": "10w40-200l",
+    "barcode": "6111234510414",
+    "name": "MOTORXIA OIL 10W-40 (200L)",
+    "subtitle": "API SN/CF ACEA C3 · FORMAT PRO",
+    "tagline": "Fût industriel pour garages et flottes",
+    "category": "huiles-moteur",
+    "viscosity": "10W-40",
+    "badge": "FÛT 200L",
+    "badgeColor": "navy",
+    "bullets": [
+      "Performances supérieures à la norme API SN",
+      "Protection maximale moteurs à catalyseur",
+      "Économie de carburant et vidanges prolongées",
+      "Compatible essence sans plomb et gasoil"
+    ],
+    "bulletsAr": [
+      "أداء يفوق معيار API SN",
+      "حماية قصوى للمحركات المزودة بالمحول الحفاز",
+      "اقتصاد في الوقود وتغيير زيت متباعد",
+      "مناسب للكراجات والأساطيل"
+    ],
+    "performance": "API SN PLUS · MB 229.31/229.51/229.52 · BMW LL-04 · VW 504/507",
+    "viscosityGrades": "5W-30 / 5W-40 / 10W-30 / 10W-40",
+    "sizes": [
+      "200L"
+    ],
+    "price": 0,
+    "priceRange": "Prix sur demande",
+    "stock": "Disponible",
+    "stockCount": 12,
+    "image": "/assets/motorxia/catalogue-10w40-200l.png",
+    "descriptionFr": "Format professionnel en fût de 200L destiné aux garages, stations de vidange et gestionnaires de flottes exigeant fiabilité et rentabilité.",
+    "descriptionAr": "برميل 200 لتر مخصص للكراجات ومحطات تبديل الزيت والأساطيل المهنية."
+  },
+  {
+    "id": "hydraulics-iso-vg",
+    "barcode": "6111234500681",
+    "name": "MOTORXIA HYDRAULICS ISO VG",
+    "subtitle": "FLUIDE HYDRAULIQUE HAUTE PRESSION",
+    "tagline": "Systèmes hydrauliques industriels & mobiles",
+    "category": "huiles-boite",
+    "viscosity": "ISO VG",
+    "badge": "HYDRAULIQUE",
+    "badgeColor": "black",
+    "bullets": [
+      "Excellente protection anti-usure des pompes",
+      "Inhibiteurs contre la corrosion et l’eau",
+      "Longue durée de vie du fluide",
+      "Fonctionnement fiable haute pression"
+    ],
+    "bulletsAr": [
+      "حماية ممتازة لمضخات الهيدروليك من التآكل",
+      "مضاد للصدأ وتأثيرات الماء",
+      "عمر طويل للسائل الهيدروليكي",
+      "أداء موثوق تحت الضغط العالي"
+    ],
+    "performance": "Anti-usure · Anti-corrosion · Haute pression",
+    "viscosityGrades": "ISO VG 32 / 46 / 68",
+    "sizes": [
+      "20L",
+      "25L",
+      "200L"
+    ],
+    "price": 0,
+    "priceRange": "Prix sur demande",
+    "stock": "Disponible",
+    "stockCount": 20,
+    "image": "/assets/motorxia/catalogue-hydraulics.png",
+    "descriptionFr": "Gamme premium de fluides hydrauliques conçue pour systèmes industriels et équipements mobiles opérant à haute pression.",
+    "descriptionAr": "زيت هيدروليك عالي الجودة للمعدات الصناعية والمتنقلة ذات الضغط العالي."
+  }
+]

@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: "Plus Jakarta Sans", "Cairo", sans-serif;
+    --font-body: "Plus Jakarta Sans", "Cairo", sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+    --mx-marine-blue: #172E57;
+    --mx-royal-blue: #0A439C;
+    --mx-royal-blue-hover: #08357C;
+    --mx-blue-lake: #44739D;
+    --mx-blue-lake-tint: #F2F6FA;
+    --mx-bg: #F8F9FA;
+    --mx-text: #111111;
+    --mx-gold: #FFC107;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #F8F9FA;
+    color: #111111;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: #F8F9FA;
+    color: #111111;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #root {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  html[dir="rtl"] body {
+    font-family: "Cairo", "Plus Jakarta Sans", sans-serif;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-ar {
+    font-family: "Cairo", "Plus Jakarta Sans", sans-serif;
+  }
+
+  .font-tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .font-brand {
+    font-family: "Montserrat", "Plus Jakarta Sans", sans-serif;
+  }
+}
+
+@keyframes heroFloat {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-10px) scale(1.015);
+  }
+}
+
+@keyframes ringOrbit {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes heroSlideFade {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+@keyframes bottleReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+}
+
+.animate-hero-float {
+  animation: heroFloat 4.8s ease-in-out infinite;
+}
+
+.animate-ring-orbit {
+  animation: ringOrbit 24s linear infinite;
+}
+
+.animate-hero-text {
+  animation: heroSlideFade 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-bottle-reveal {
+  animation: bottleReveal 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
