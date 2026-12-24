@@ -1,11 +1,11 @@
 import React from 'react';
-import { FlaskConical, Microscope, Truck, Warehouse } from 'lucide-react';
+import { QrCode, ShieldCheck, Truck, Warehouse } from 'lucide-react';
 import type { Language } from '../data/motorxiaData';
 import { getTranslations, isRtlLanguage } from '../i18n/translations';
 
 const STEP_META = [
-  { num: '01', icon: FlaskConical },
-  { num: '02', norm: 'ASTM D217 / D566', icon: Microscope },
+  { num: '01', icon: ShieldCheck },
+  { num: '02', norm: 'EAN-13 / QR CODE', icon: QrCode },
   { num: '03', icon: Warehouse },
   { num: '04', icon: Truck },
 ];

@@ -534,39 +534,37 @@ export const CATEGORY_CARDS: Array<{
 ];
 
 export const WHY_LEFT = [
-  { id: 'w1', text: 'Processus complet en interne, de la matière première au produit fini.' },
-  { id: 'w2', text: 'Qualité constante contrôlée sur chaque lot.' },
-  { id: 'w3', text: 'API, OEM, ACEA, JASO — Toutes spécifications internationales.' },
-  { id: 'w4', text: 'Support technique après-vente disponible pour nos clients.' },
+  { id: 'w1', text: 'Produit 100% authentique, distributeur agréé.' },
+  { id: 'w2', text: 'Stock toujours disponible à Tikiouine, Agadir, sans attente.' },
+  { id: 'w3', text: 'Qualité constante garantie — Normes API, OEM, ACEA, JASO.' },
 ];
 
 export const WHY_RIGHT = [
-  { id: 'w5', text: 'Utilisation garantie des meilleures matières premières, huiles de base et additifs.' },
-  { id: 'w6', text: 'Standards d’exportation internationale (+74 pays dans le monde).' },
-  { id: 'w7', text: 'Large gamme de produits pour véhicules routiers et tout-terrain (Off-Road).' },
-  { id: 'w8', text: 'Laboratoire & R&D de haut niveau pour accompagner nos clients.' },
+  { id: 'w4', text: 'Large gamme pour voitures, camions et véhicules Off-Road.' },
+  { id: 'w5', text: 'Adapté au climat du Maroc : protection et performance sur longs trajets.' },
+  { id: 'w6', text: 'Prix juste et haute qualité, le meilleur rapport qualité-prix.' },
 ];
 
 export const PILLARS = [
   {
     num: '01.',
     title: 'Qualité',
-    desc: 'Formulations contrôlées conformes aux exigences API SN, ACEA et constructeurs.',
+    desc: 'Formulations agréées conformes aux normes ACEA, API SN et constructeurs automobiles.',
   },
   {
     num: '02.',
     title: 'Protection',
-    desc: 'Réduction immédiate de l’usure, des dépôts et de l’oxydation interne.',
+    desc: 'Forte réduction de l’usure, des dépôts et de l’oxydation interne du moteur.',
   },
   {
     num: '03.',
     title: 'Performance',
-    desc: 'Viscosité stable du démarrage à froid jusqu’aux trajets intensifs.',
+    desc: 'Viscosité stable du démarrage à froid jusqu’aux longs trajets.',
   },
   {
     num: '04.',
-    title: 'Made in Morocco',
-    desc: 'Production et embouteillage à Tikiouine, Agadir avec traçabilité complète.',
+    title: 'Distributeur agréé au Maroc',
+    desc: 'Distribution agréée à Tikiouine, Agadir avec traçabilité complète.',
   },
 ];
 
