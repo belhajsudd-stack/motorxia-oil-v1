@@ -5,20 +5,20 @@
     --font-display: "Plus Jakarta Sans", "Cairo", sans-serif;
     --font-body: "Plus Jakarta Sans", "Cairo", sans-serif;
     --font-mono: "JetBrains Mono", monospace;
-    --mx-marine-blue: #172E57;
-    --mx-royal-blue: #0A439C;
-    --mx-royal-blue-hover: #08357C;
-    --mx-blue-lake: #44739D;
-    --mx-blue-lake-tint: #F2F6FA;
-    --mx-bg: #F8F9FA;
-    --mx-text: #111111;
-    --mx-gold: #FFC107;
+    --mx-blue: #0F4C81;
+    --mx-orange: #F97316;
+    --mx-orange-hover: #C2410C;
+    --mx-grey: #8A8D93;
+    --mx-light-grey: #F2F3F5;
+    --mx-cream: #FFF7ED;
+    --mx-bg: #F2F3F5;
+    --mx-text: #1A1A1A;
   }
 
   html {
     scroll-behavior: smooth;
-    background-color: #F8F9FA;
-    color: #111111;
+    background-color: #F2F3F5;
+    color: #1A1A1A;
     width: 100%;
     max-width: 100%;
     overflow-x: clip;
@@ -26,8 +26,8 @@
 
   body {
     font-family: var(--font-body);
-    background-color: #F8F9FA;
-    color: #111111;
+    background-color: #F2F3F5;
+    color: #1A1A1A;
     width: 100%;
     max-width: 100%;
     margin: 0;

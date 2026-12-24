@@ -48,7 +48,7 @@ export interface CityOption {
 }
 
 export const STORE_INFO = {
-  brand: 'MOTORXIA OIL',
+  brand: 'STE BELHAJ SUD',
   slogan: 'La puissance qui protège votre moteur',
   whatsappNumber: '212661807680',
   phoneDisplay: '+212 661-807680',

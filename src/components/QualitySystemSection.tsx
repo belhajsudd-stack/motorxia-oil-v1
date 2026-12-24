@@ -22,22 +22,22 @@ export const QualitySystemSection: React.FC<QualitySystemSectionProps> = ({ lang
     <section
       id="qualite"
       dir={isAr ? 'rtl' : 'ltr'}
-      className="bg-white py-16 sm:py-20 border-t border-[#44739D]/15"
+      className="bg-[#F2F3F5] py-16 sm:py-20 border-t border-[#8A8D93]/35"
     >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         {/* Centered Header */}
         <div className="max-w-2xl mx-auto text-center">
-          <span className="inline-block text-[#44739D] font-extrabold text-[12px] tracking-[0.18em] uppercase">
+          <span className="inline-block text-[#F97316] font-extrabold text-[12px] tracking-[0.18em] uppercase">
             {t.quality.eyebrow}
           </span>
 
-          <h2 className="mt-3 font-display text-3xl sm:text-[38px] font-black text-[#0A439C] tracking-tight leading-tight">
-            {t.quality.titlePrefix} <span className="text-[#0A439C]">MOTORXIA OIL</span>
+          <h2 className="mt-3 font-display text-3xl sm:text-[38px] font-black text-[#0F4C81] tracking-tight leading-tight">
+            {t.quality.titlePrefix} <span className="text-[#F97316]">STE BELHAJ SUD</span>
           </h2>
-          <div className="mx-auto mt-3 h-1 w-14 rounded-full bg-[#FFC107]" />
+          <div className="mx-auto mt-3 h-1 w-14 rounded-full bg-[#F97316]" />
 
           <p
-            className={`mt-3 text-sm sm:text-[15px] text-[#111111]/75 leading-relaxed max-w-[680px] mx-auto ${
+            className={`mt-3 text-sm sm:text-[15px] text-[#8A8D93] leading-relaxed max-w-[680px] mx-auto ${
               isAr ? 'font-ar' : ''
             }`}
           >
@@ -53,19 +53,19 @@ export const QualitySystemSection: React.FC<QualitySystemSectionProps> = ({ lang
             return (
               <div
                 key={meta.num}
-                className="group flex flex-col rounded-[20px] bg-white border border-[#44739D]/20 hover:border-[#0A439C] p-6 text-start transition-all duration-300 hover:-translate-y-1 shadow-[0_6px_22px_rgba(68,115,157,0.07)] hover:shadow-[0_14px_32px_rgba(10,67,156,0.11)]"
+                className="group flex flex-col rounded-[20px] bg-white border border-[#8A8D93]/60 hover:border-[#F97316] p-6 text-start transition-all duration-300 hover:-translate-y-1 shadow-[0_6px_22px_rgba(15,76,129,0.06)] hover:shadow-[0_14px_32px_rgba(15,76,129,0.12)]"
               >
                 <div className="flex items-center justify-between gap-3">
-                  <span className="w-11 h-11 rounded-xl bg-[#44739D]/10 border border-[#44739D]/25 inline-flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
-                    <Icon className="w-5 h-5 text-[#0A439C]" />
+                  <span className="w-11 h-11 rounded-xl bg-[#FFF7ED] border border-[#F97316]/30 inline-flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
+                    <Icon className="w-5 h-5 text-[#F97316]" />
                   </span>
-                  <span className="font-mono text-xl font-black text-[#0A439C] font-tabular">
+                  <span className="font-mono text-xl font-black text-[#F97316] font-tabular">
                     {meta.num}
                   </span>
                 </div>
 
                 <h3
-                  className={`mt-5 font-display text-lg font-extrabold text-[#0A439C] leading-snug ${
+                  className={`mt-5 font-display text-lg font-extrabold text-[#0F4C81] leading-snug ${
                     isAr ? 'font-ar' : ''
                   }`}
                 >
@@ -75,7 +75,7 @@ export const QualitySystemSection: React.FC<QualitySystemSectionProps> = ({ lang
                 {meta.norm && (
                   <p
                     dir="ltr"
-                    className={`mt-1 text-[11px] font-extrabold text-[#44739D] tracking-wide font-mono ${
+                    className={`mt-1 text-[11px] font-extrabold text-[#F97316] tracking-wide font-mono ${
                       isAr ? 'text-right' : 'text-left'
                     }`}
                   >
@@ -84,7 +84,7 @@ export const QualitySystemSection: React.FC<QualitySystemSectionProps> = ({ lang
                 )}
 
                 <p
-                  className={`mt-3 text-sm text-[#111111]/70 leading-relaxed ${
+                  className={`mt-3 text-sm text-[#8A8D93] leading-relaxed ${
                     isAr ? 'font-ar' : ''
                   }`}
                 >

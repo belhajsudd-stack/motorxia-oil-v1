@@ -193,15 +193,15 @@ const RIGHT_ICONS = [Sparkles, Globe, Truck, FlaskConical];
 function renderCategoryIcon(icon: (typeof CATEGORY_CARDS)[number]['icon']) {
   switch (icon) {
     case 'oil':
-      return <Droplets className="w-5 h-5 text-[#0A439C]" />;
+      return <Droplets className="w-5 h-5 text-[#F97316]" />;
     case 'gear':
-      return <Wrench className="w-5 h-5 text-[#0A439C]" />;
+      return <Wrench className="w-5 h-5 text-[#F97316]" />;
     case 'grease':
-      return <Cog className="w-5 h-5 text-[#0A439C]" />;
+      return <Cog className="w-5 h-5 text-[#F97316]" />;
     case 'coolant':
-      return <Snowflake className="w-5 h-5 text-[#0A439C]" />;
+      return <Snowflake className="w-5 h-5 text-[#F97316]" />;
     case 'atf':
-      return <Gauge className="w-5 h-5 text-[#0A439C]" />;
+      return <Gauge className="w-5 h-5 text-[#F97316]" />;
   }
 }
 
@@ -483,7 +483,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col bg-[#F8F9FA] text-[#111111]">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col bg-[#F2F3F5] text-[#1A1A1A]">
       <ShopHeader
         lang={lang}
         activePage={page}
@@ -502,9 +502,9 @@ export default function App() {
       {toastMsg && (
         <div
           role="status"
-          className="fixed inset-x-4 bottom-24 sm:inset-x-auto sm:bottom-24 sm:right-5 z-50 flex items-center justify-between gap-3 rounded-[14px] bg-white text-[#111111] px-4 py-3 shadow-[0_14px_38px_rgba(15,23,42,0.16)] border border-[#FFC107] text-xs font-semibold"
+          className="fixed inset-x-4 bottom-24 sm:inset-x-auto sm:bottom-24 sm:right-5 z-50 flex items-center justify-between gap-3 rounded-[14px] bg-white text-[#1A1A1A] px-4 py-3 shadow-[0_14px_38px_rgba(15,76,129,0.16)] border border-[#8A8D93]/60 text-xs font-semibold"
         >
-          <CheckCircle2 className="w-4 h-4 text-[#16A34A] shrink-0" />
+          <CheckCircle2 className="w-4 h-4 text-[#F97316] shrink-0" />
           <span>{toastMsg}</span>
           <button
             type="button"
@@ -512,7 +512,7 @@ export default function App() {
               setToastMsg(null);
               handleGoOrder();
             }}
-            className="text-[#0A439C] hover:underline whitespace-nowrap cursor-pointer font-bold"
+            className="text-[#0F4C81] hover:text-[#F97316] hover:underline whitespace-nowrap cursor-pointer font-bold"
           >
             {t.nav.viewCart}
           </button>
@@ -530,26 +530,37 @@ export default function App() {
               onGoCatalog={() => handleGoCatalog('ALL')}
             />
 
-            {/* 2. GAMME COMPLÈTE — Clean light theme with palette blues */}
+            {/* 2. GAMME COMPLÈTE — Light Grey */}
             <section
               dir={isAr ? 'rtl' : 'ltr'}
-              className="bg-[#F8F9FA] py-16"
+              className="bg-[#F2F3F5] py-16"
             >
               <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9">
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#44739D] mb-1.5">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#F97316] mb-1.5">
                       {t.home.fullRange}
                     </p>
-                    <h2 className="font-display text-2xl sm:text-[34px] font-black text-[#0A439C] tracking-tight">
-                      {t.home.categoriesTitle}
+                    <h2 className="font-display text-2xl sm:text-[34px] font-black text-[#0F4C81] tracking-tight">
+                      {(() => {
+                        const words = t.home.categoriesTitle.trim().split(' ');
+                        if (words.length > 1) {
+                          return (
+                            <>
+                              {words.slice(0, -1).join(' ')}{' '}
+                              <span className="text-[#F97316]">{words[words.length - 1]}</span>
+                            </>
+                          );
+                        }
+                        return t.home.categoriesTitle;
+                      })()}
                     </h2>
                   </div>
 
                   <button
                     type="button"
                     onClick={() => handleGoCatalog('ALL')}
-                    className="h-[44px] px-5 rounded-[12px] bg-white hover:bg-[#F2F6FA] border-[1.5px] border-[#0A439C] text-[14px] leading-none font-bold text-[#0A439C] shadow-sm hover:-translate-y-[1px] cursor-pointer transition-all duration-200 whitespace-nowrap self-start sm:self-end"
+                    className="h-[44px] px-5 rounded-[12px] bg-[#F97316] hover:bg-[#C2410C] text-[14px] leading-none font-bold text-white shadow-sm hover:-translate-y-[1px] cursor-pointer transition-all duration-200 whitespace-nowrap self-start sm:self-end"
                   >
                     {t.common.viewAll}
                   </button>
@@ -563,15 +574,15 @@ export default function App() {
                         key={cat.id}
                         type="button"
                         onClick={() => handleGoCatalog(cat.id)}
-                        className="group text-start rounded-[20px] bg-white border border-[#44739D]/20 hover:border-[#0A439C] shadow-[0_4px_18px_rgba(68,115,157,0.07)] hover:shadow-[0_14px_30px_rgba(10,67,156,0.11)] p-5 transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col items-start min-h-[146px]"
+                        className="group text-start rounded-[20px] bg-white border border-[#8A8D93]/60 hover:border-[#F97316] shadow-[0_4px_18px_rgba(15,76,129,0.06)] hover:shadow-[0_14px_30px_rgba(15,76,129,0.12)] p-5 transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col items-start min-h-[146px]"
                       >
-                        <span className="w-11 h-11 rounded-xl bg-[#44739D]/10 border border-[#44739D]/25 inline-flex items-center justify-center mb-4 transition-transform duration-200 group-hover:scale-105">
+                        <span className="w-11 h-11 rounded-xl bg-[#FFF7ED] border border-[#F97316]/30 inline-flex items-center justify-center mb-4 transition-transform duration-200 group-hover:scale-105">
                           {renderCategoryIcon(cat.icon)}
                         </span>
-                        <span className="text-sm font-extrabold text-[#0A439C] group-hover:text-[#08357C] transition-colors leading-snug">
+                        <span className="text-sm font-extrabold text-[#0F4C81] group-hover:text-[#F97316] transition-colors leading-snug">
                           {catCopy?.title ?? cat.title}
                         </span>
-                        <span className="mt-1.5 text-xs text-[#111111]/65 leading-snug">
+                        <span className="mt-1.5 text-xs text-[#8A8D93] leading-snug">
                           {catCopy?.desc ?? cat.desc}
                         </span>
                       </button>
@@ -581,18 +592,29 @@ export default function App() {
               </div>
             </section>
 
-            {/* 3. Nos Viscosités Populaires — Top 4 auto-selected in-stock best sellers */}
-            <section dir={isAr ? 'rtl' : 'ltr'} className="bg-white py-16 sm:py-20 border-t border-[#44739D]/15">
+            {/* 3. Nos Viscosités Populaires — Cream */}
+            <section dir={isAr ? 'rtl' : 'ltr'} className="bg-[#FFF7ED] py-16 sm:py-20 border-t border-[#8A8D93]/35">
               <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#44739D] mb-1.5">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#F97316] mb-1.5">
                       {t.home.motorOilsLabel}
                     </p>
-                    <h2 className="font-display text-2xl sm:text-[36px] font-black text-[#0A439C] tracking-tight leading-tight">
-                      {t.home.popularTitle}
+                    <h2 className="font-display text-2xl sm:text-[36px] font-black text-[#0F4C81] tracking-tight leading-tight">
+                      {(() => {
+                        const words = t.home.popularTitle.trim().split(' ');
+                        if (words.length > 1) {
+                          return (
+                            <>
+                              {words.slice(0, -1).join(' ')}{' '}
+                              <span className="text-[#F97316]">{words[words.length - 1]}</span>
+                            </>
+                          );
+                        }
+                        return t.home.popularTitle;
+                      })()}
                     </h2>
-                    <p className="mt-2 text-sm text-[#111111]/75">
+                    <p className="mt-2 text-sm text-[#8A8D93]">
                       {t.home.popularSubtitle}
                     </p>
                   </div>
@@ -600,7 +622,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => handleGoCatalog('ALL')}
-                    className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#0A439C] hover:text-[#08357C] transition-colors cursor-pointer whitespace-nowrap self-start sm:self-end"
+                    className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#0F4C81] hover:text-[#F97316] transition-colors cursor-pointer whitespace-nowrap self-start sm:self-end"
                   >
                     <span>{t.home.viewAllProducts}</span>
                     {isAr ? <ArrowLeft className="w-4 h-4" /> : <ArrowRight className="w-4 h-4" />}
@@ -653,8 +675,8 @@ export default function App() {
                             aria-label={`Produit ${idx + 1}: ${product.name}`}
                             className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
                               idx === mobilePopularIdx
-                                ? 'w-7 bg-[#0A439C]'
-                                : 'w-2 bg-[#44739D]/35'
+                                ? 'w-7 bg-[#F97316]'
+                                : 'w-2 bg-[#8A8D93]/45'
                             }`}
                           />
                         ))}
@@ -662,14 +684,14 @@ export default function App() {
                     </div>
                   </>
                 ) : (
-                  <div className="rounded-[20px] border border-dashed border-[#44739D]/45 bg-[#F2F6FA] px-6 py-16 text-center shadow-sm">
-                    <span className="mx-auto mb-4 w-14 h-14 rounded-2xl bg-white border border-[#44739D]/25 shadow-sm inline-flex items-center justify-center">
-                      <Package className="w-7 h-7 text-[#0A439C]" />
+                  <div className="rounded-[20px] border border-dashed border-[#8A8D93] bg-white px-6 py-16 text-center shadow-sm">
+                    <span className="mx-auto mb-4 w-14 h-14 rounded-2xl bg-[#FFF7ED] border border-[#F97316]/30 shadow-sm inline-flex items-center justify-center">
+                      <Package className="w-7 h-7 text-[#F97316]" />
                     </span>
-                    <p className={`text-base sm:text-lg font-extrabold text-[#0A439C] max-w-xl mx-auto ${isAr ? 'font-ar' : ''}`}>
+                    <p className={`text-base sm:text-lg font-extrabold text-[#0F4C81] max-w-xl mx-auto ${isAr ? 'font-ar' : ''}`}>
                       {t.home.popularEmptyTitle}
                     </p>
-                    <p className={`mt-2 text-xs sm:text-sm text-[#111111]/70 max-w-lg mx-auto ${isAr ? 'font-ar' : ''}`}>
+                    <p className={`mt-2 text-xs sm:text-sm text-[#8A8D93] max-w-lg mx-auto ${isAr ? 'font-ar' : ''}`}>
                       {t.home.popularEmptySub}
                     </p>
                   </div>
@@ -680,24 +702,35 @@ export default function App() {
             {/* 4. Qualité — 4-step quality control */}
             <QualitySystemSection lang={lang} />
 
-            {/* 5. Pourquoi MOTORXIA OIL — Soft Blue Lake light tint + White cards */}
+            {/* 5. Pourquoi MOTORXIA OIL — Cream background + white cards */}
             <section
               id="pourquoi"
               dir={isAr ? 'rtl' : 'ltr'}
-              className="bg-[#F2F6FA] py-16 sm:py-20 border-t border-[#44739D]/15"
+              className="bg-[#FFF7ED] py-16 sm:py-20 border-t border-[#8A8D93]/35"
             >
               <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#44739D] mb-1.5">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#F97316] mb-1.5">
                       {t.home.industrialStandards}
                     </p>
-                    <h2 className="font-display text-2xl sm:text-[36px] font-black text-[#0A439C] tracking-tight">
-                      {t.home.whyTitle}
+                    <h2 className="font-display text-2xl sm:text-[36px] font-black text-[#0F4C81] tracking-tight">
+                      {(() => {
+                        const words = t.home.whyTitle.trim().split(' ');
+                        if (words.length > 1) {
+                          return (
+                            <>
+                              {words.slice(0, -1).join(' ')}{' '}
+                              <span className="text-[#F97316]">{words[words.length - 1]}</span>
+                            </>
+                          );
+                        }
+                        return t.home.whyTitle;
+                      })()}
                     </h2>
                   </div>
 
-                  <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#44739D] whitespace-nowrap self-start sm:self-end">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#F97316] whitespace-nowrap self-start sm:self-end">
                     API · OEM · ACEA · JASO
                   </span>
                 </div>
@@ -705,7 +738,7 @@ export default function App() {
                 <div className="relative grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-x-10">
                   <div
                     aria-hidden="true"
-                    className="hidden md:block absolute left-1/2 top-2 bottom-2 w-px bg-[#44739D]/20 -translate-x-1/2"
+                    className="hidden md:block absolute left-1/2 top-2 bottom-2 w-px bg-[#8A8D93]/35 -translate-x-1/2"
                   />
 
                   {(() => {
@@ -739,12 +772,12 @@ export default function App() {
                           {col1.map(({ key, text, Icon }) => (
                             <div
                               key={key}
-                              className="flex items-center justify-between gap-4 rounded-[16px] bg-white border border-[#44739D]/18 shadow-[0_4px_16px_rgba(68,115,157,0.06)] px-5 py-4"
+                              className="flex items-center justify-between gap-4 rounded-[16px] bg-white border border-[#8A8D93]/60 shadow-[0_4px_16px_rgba(15,76,129,0.05)] px-5 py-4"
                             >
-                              <p className="text-xs sm:text-[13px] font-semibold text-[#111111] leading-snug">
+                              <p className="text-xs sm:text-[13px] font-semibold text-[#1A1A1A] leading-snug">
                                 {text}
                               </p>
-                              <span className="w-9 h-9 rounded-full bg-[#44739D]/10 border border-[#44739D]/25 text-[#0A439C] inline-flex items-center justify-center shrink-0">
+                              <span className="w-9 h-9 rounded-full bg-[#FFF7ED] border border-[#F97316]/30 text-[#F97316] inline-flex items-center justify-center shrink-0">
                                 <Icon className="w-4 h-4" />
                               </span>
                             </div>
@@ -755,12 +788,12 @@ export default function App() {
                           {col2.map(({ key, text, Icon }) => (
                             <div
                               key={key}
-                              className="flex items-center gap-4 rounded-[16px] bg-white border border-[#44739D]/18 shadow-[0_4px_16px_rgba(68,115,157,0.06)] px-5 py-4"
+                              className="flex items-center gap-4 rounded-[16px] bg-white border border-[#8A8D93]/60 shadow-[0_4px_16px_rgba(15,76,129,0.05)] px-5 py-4"
                             >
-                              <span className="w-9 h-9 rounded-full bg-[#44739D]/10 border border-[#44739D]/25 text-[#0A439C] inline-flex items-center justify-center shrink-0">
+                              <span className="w-9 h-9 rounded-full bg-[#FFF7ED] border border-[#F97316]/30 text-[#F97316] inline-flex items-center justify-center shrink-0">
                                 <Icon className="w-4 h-4" />
                               </span>
-                              <p className="text-xs sm:text-[13px] font-semibold text-[#111111] leading-snug">
+                              <p className="text-xs sm:text-[13px] font-semibold text-[#1A1A1A] leading-snug">
                                 {text}
                               </p>
                             </div>
@@ -776,16 +809,16 @@ export default function App() {
                   {(t.home.pillars.length === PILLARS.length ? t.home.pillars : PILLARS).map((pillar) => (
                     <div
                       key={pillar.num}
-                      className="rounded-[20px] bg-white border border-[#44739D]/20 shadow-[0_4px_18px_rgba(68,115,157,0.07)] p-6 flex flex-col justify-start min-h-[140px]"
+                      className="rounded-[20px] bg-white border border-[#8A8D93]/60 shadow-[0_4px_18px_rgba(15,76,129,0.06)] p-6 flex flex-col justify-start min-h-[140px]"
                     >
-                      <span className="inline-flex items-center gap-1.5 text-xs font-black text-[#0A439C] font-tabular">
-                        <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#FFC107]" />
+                      <span className="inline-flex items-center gap-1.5 text-xs font-black text-[#F97316] font-tabular">
+                        <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#F97316]" />
                         {pillar.num}
                       </span>
-                      <h3 className="mt-1.5 text-lg font-extrabold text-[#0A439C]">
+                      <h3 className="mt-1.5 text-lg font-extrabold text-[#0F4C81]">
                         {pillar.title}
                       </h3>
-                      <p className="mt-2 text-xs text-[#111111]/70 leading-relaxed">
+                      <p className="mt-2 text-xs text-[#8A8D93] leading-relaxed">
                         {pillar.desc}
                       </p>
                     </div>

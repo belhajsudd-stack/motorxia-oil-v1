@@ -378,7 +378,7 @@ const FR: SiteTranslations = {
     ],
   },
   quality: {
-    eyebrow: 'Engagement Qualité MOTORXIA OIL',
+    eyebrow: 'Engagement Qualité STE BELHAJ SUD',
     titlePrefix: 'Qualité',
     subtitle: 'En tant que distributeur agréé, chaque produit MOTORXIA OIL suit 4 garanties strictes avant de vous être livré.',
     steps: [
@@ -414,7 +414,7 @@ const FR: SiteTranslations = {
     eyebrow: 'Distributeur Agréé · Tikiouine, Agadir',
     title: 'Qui Sommes-Nous',
     heading: 'Distributeur agréé des huiles moteur au Maroc',
-    p1: 'Installé à Tikiouine, Agadir, MOTORXIA OIL est le distributeur agréé au Maroc de lubrifiants automobiles conformes aux normes internationales API, ACEA, OEM et JASO.',
+    p1: 'Installé à Tikiouine, Agadir, STE BELHAJ SUD est le distributeur agréé au Maroc de lubrifiants automobiles conformes aux normes internationales API, ACEA, OEM et JASO.',
     p2: 'Nous mettons à votre disposition un stock permanent de produits 100% authentiques adaptés au climat marocain, aux longs trajets et aux exigences des professionnels.',
     bullets: [
       'Produits 100% authentiques avec garantie distributeur agréé',
@@ -641,7 +641,7 @@ const AR: SiteTranslations = {
     ],
   },
   quality: {
-    eyebrow: 'التزام الجودة MOTORXIA OIL',
+    eyebrow: 'التزام الجودة STE BELHAJ SUD',
     titlePrefix: 'الجودة',
     subtitle: 'كموزع معتمد، كل منتج من MOTORXIA OIL كيضمن ليك 4 معايير واضحة قبل ما يوصل ليك.',
     steps: [
@@ -677,7 +677,7 @@ const AR: SiteTranslations = {
     eyebrow: 'موزع معتمد · تيكيوين، أكادير',
     title: 'من نحن',
     heading: 'الموزع المعتمد لزيوت المحركات في المغرب',
-    p1: 'يتواجد محل MOTORXIA OIL في تيكيوين بأكادير، وهو الموزع المعتمد في المغرب لزيوت السيارات المطابقة للمعايير الدولية API و ACEA و OEM و JASO.',
+    p1: 'يتواجد محل STE BELHAJ SUD في تيكيوين بأكادير، وهو الموزع المعتمد في المغرب لزيوت السيارات المطابقة للمعايير الدولية API و ACEA و OEM و JASO.',
     p2: 'نوفر لزبائننا ستوك دائم من المنتجات الأصلية 100% المناسبة لمناخ المغرب، للمسافات الطويلة، ولمتطلبات مهنيي الميكانيك.',
     bullets: [
       'منتجات أصلية 100% بضمان موزع معتمد',
@@ -904,7 +904,7 @@ const EN: SiteTranslations = {
     ],
   },
   quality: {
-    eyebrow: 'MOTORXIA OIL Quality Commitment',
+    eyebrow: 'STE BELHAJ SUD Quality Commitment',
     titlePrefix: 'Quality',
     subtitle: 'As an authorized distributor, every MOTORXIA OIL product meets 4 strict guarantees before delivery.',
     steps: [
@@ -940,7 +940,7 @@ const EN: SiteTranslations = {
     eyebrow: 'Authorized Distributor · Tikiouine, Agadir',
     title: 'About Us',
     heading: 'Authorized engine oil distributor in Morocco',
-    p1: 'Based in Tikiouine, Agadir, MOTORXIA OIL is the authorized distributor in Morocco of automotive lubricants meeting international API, ACEA, OEM and JASO standards.',
+    p1: 'Based in Tikiouine, Agadir, STE BELHAJ SUD is the authorized distributor in Morocco of automotive lubricants meeting international API, ACEA, OEM and JASO standards.',
     p2: 'We maintain permanent stock of 100% authentic products tailored for Morocco’s climate, long distances and professional workshop demands.',
     bullets: [
       '100% authentic products backed by authorized distribution',
@@ -1167,7 +1167,7 @@ const ES: SiteTranslations = {
     ],
   },
   quality: {
-    eyebrow: 'Compromiso de Calidad MOTORXIA OIL',
+    eyebrow: 'Compromiso de Calidad STE BELHAJ SUD',
     titlePrefix: 'Calidad',
     subtitle: 'Como distribuidor autorizado, cada producto MOTORXIA OIL cumple 4 garantías estrictas antes de la entrega.',
     steps: [
@@ -1203,7 +1203,7 @@ const ES: SiteTranslations = {
     eyebrow: 'Distribuidor Autorizado · Tikiouine, Agadir',
     title: 'Quiénes Somos',
     heading: 'Distribuidor autorizado de aceites de motor en Marruecos',
-    p1: 'Ubicado en Tikiouine, Agadir, MOTORXIA OIL es el distribuidor autorizado en Marruecos de lubricantes automotrices que cumplen las normas internacionales API, ACEA, OEM y JASO.',
+    p1: 'Ubicado en Tikiouine, Agadir, STE BELHAJ SUD es el distribuidor autorizado en Marruecos de lubricantes automotrices que cumplen las normas internacionales API, ACEA, OEM y JASO.',
     p2: 'Mantenemos stock permanente de productos 100% auténticos adaptados al clima de Marruecos, largos recorridos y talleres profesionales.',
     bullets: [
       'Productos 100% auténticos de distribuidor autorizado',
@@ -1430,7 +1430,7 @@ const DE: SiteTranslations = {
     ],
   },
   quality: {
-    eyebrow: 'MOTORXIA OIL Qualitätsversprechen',
+    eyebrow: 'STE BELHAJ SUD Qualitätsversprechen',
     titlePrefix: 'Qualität',
     subtitle: 'Als autorisierter Distributor erfüllen alle MOTORXIA OIL Produkte 4 klare Garantien vor der Lieferung.',
     steps: [
@@ -1466,7 +1466,7 @@ const DE: SiteTranslations = {
     eyebrow: 'Autorisierter Distributor · Tikiouine, Agadir',
     title: 'Über uns',
     heading: 'Autorisierter Motoröl-Distributor in Marokko',
-    p1: 'Mit Sitz in Tikiouine, Agadir, ist MOTORXIA OIL der autorisierte Distributor in Marokko für Schmierstoffe nach internationalen API-, ACEA-, OEM- und JASO-Normen.',
+    p1: 'Mit Sitz in Tikiouine, Agadir, ist STE BELHAJ SUD der autorisierte Distributor in Marokko für Schmierstoffe nach internationalen API-, ACEA-, OEM- und JASO-Normen.',
     p2: 'Wir halten ein dauerhaftes Lager mit 100 % Originalprodukten bereit, abgestimmt auf das Klima Marokkos und lange Strecken.',
     bullets: [
       '100 % Originalprodukte vom autorisierten Distributor',
@@ -1693,7 +1693,7 @@ const IT: SiteTranslations = {
     ],
   },
   quality: {
-    eyebrow: 'Impegno Qualità MOTORXIA OIL',
+    eyebrow: 'Impegno Qualità STE BELHAJ SUD',
     titlePrefix: 'Qualità',
     subtitle: 'Come distributore autorizzato, ogni prodotto MOTORXIA OIL garantisce 4 standard chiari prima della consegna.',
     steps: [
@@ -1729,7 +1729,7 @@ const IT: SiteTranslations = {
     eyebrow: 'Distributore Autorizzato · Tikiouine, Agadir',
     title: 'Chi Siamo',
     heading: 'Distributore autorizzato di oli motore in Marocco',
-    p1: 'Con sede a Tikiouine, Agadir, MOTORXIA OIL è il distributore autorizzato in Marocco di lubrificanti conformi agli standard internazionali API, ACEA, OEM e JASO.',
+    p1: 'Con sede a Tikiouine, Agadir, STE BELHAJ SUD è il distributore autorizzato in Marocco di lubrificanti conformi agli standard internazionali API, ACEA, OEM e JASO.',
     p2: 'Manteniamo stock permanente di prodotti 100% autentici adatti al clima del Marocco e alle lunghe distanze.',
     bullets: [
       'Prodotti 100% autentici da distributore autorizzato',
@@ -1956,7 +1956,7 @@ const PT: SiteTranslations = {
     ],
   },
   quality: {
-    eyebrow: 'Compromisso de Qualidade MOTORXIA OIL',
+    eyebrow: 'Compromisso de Qualidade STE BELHAJ SUD',
     titlePrefix: 'Qualidade',
     subtitle: 'Como distribuidor autorizado, cada produto MOTORXIA OIL assegura 4 garantias antes da entrega.',
     steps: [
@@ -1992,7 +1992,7 @@ const PT: SiteTranslations = {
     eyebrow: 'Distribuidor Autorizado · Tikiouine, Agadir',
     title: 'Quem Somos',
     heading: 'Distribuidor autorizado de óleos de motor em Marrocos',
-    p1: 'Localizada em Tikiouine, Agadir, a MOTORXIA OIL é o distribuidor autorizado em Marrocos de lubrificantes automóveis segundo as normas internacionais API, ACEA, OEM e JASO.',
+    p1: 'Localizada em Tikiouine, Agadir, a STE BELHAJ SUD é o distribuidor autorizado em Marrocos de lubrificantes automóveis segundo as normas internacionais API, ACEA, OEM e JASO.',
     p2: 'Dispomos de stock permanente de produtos 100% autênticos adaptados ao clima de Marrocos e a longos percursos.',
     bullets: [
       'Produtos 100% autênticos de distribuidor autorizado',
@@ -2219,7 +2219,7 @@ const TR: SiteTranslations = {
     ],
   },
   quality: {
-    eyebrow: 'MOTORXIA OIL Kalite Taahhüdü',
+    eyebrow: 'STE BELHAJ SUD Kalite Taahhüdü',
     titlePrefix: 'Kalite',
     subtitle: 'Yetkili distribütör olarak her MOTORXIA OIL ürünü teslimattan önce 4 net güvence sunar.',
     steps: [
@@ -2255,7 +2255,7 @@ const TR: SiteTranslations = {
     eyebrow: 'Yetkili Distribütör · Tikiouine, Agadir',
     title: 'Hakkımızda',
     heading: 'Fas’ta yetkili motor yağı distribütörü',
-    p1: 'Tikiouine, Agadir merkezli MOTORXIA OIL, API, ACEA, OEM ve JASO uluslararası standartlarına uygun otomotiv yağlarının Fas’taki yetkili distribütörüdür.',
+    p1: 'Tikiouine, Agadir merkezli STE BELHAJ SUD, API, ACEA, OEM ve JASO uluslararası standartlarına uygun otomotiv yağlarının Fas’taki yetkili distribütörüdür.',
     p2: 'Fas iklimine ve uzun yollara uygun %100 orijinal ürünleri sürekli stokta bulunduruyoruz.',
     bullets: [
       'Yetkili distribütörden %100 orijinal ürünler',
