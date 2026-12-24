@@ -563,43 +563,67 @@ export default function App() {
                     className="hidden md:block absolute left-1/2 top-2 bottom-2 w-px bg-[#44739D]/20 -translate-x-1/2"
                   />
 
-                  <div className="space-y-3.5">
-                    {WHY_LEFT.map((item, idx) => {
-                      const Icon = LEFT_ICONS[idx % LEFT_ICONS.length];
-                      return (
-                        <div
-                          key={item.id}
-                          className="flex items-center justify-between gap-4 rounded-[16px] bg-white border border-[#44739D]/18 shadow-[0_4px_16px_rgba(68,115,157,0.06)] px-5 py-4"
-                        >
-                          <p className="text-xs sm:text-[13px] font-semibold text-[#111111] leading-snug">
-                            {t.home.whyLeft[idx] ?? item.text}
-                          </p>
-                          <span className="w-9 h-9 rounded-full bg-[#44739D]/10 border border-[#44739D]/25 text-[#0A439C] inline-flex items-center justify-center shrink-0">
-                            <Icon className="w-4 h-4" />
-                          </span>
-                        </div>
-                      );
-                    })}
-                  </div>
+                  {(() => {
+                    const leftTexts =
+                      t.home.whyLeft.length > 0
+                        ? t.home.whyLeft
+                        : WHY_LEFT.map((i) => i.text);
+                    const rightTexts =
+                      t.home.whyRight.length > 0
+                        ? t.home.whyRight
+                        : WHY_RIGHT.map((i) => i.text);
+                    const allWhy = [
+                      ...leftTexts.map((text, idx) => ({
+                        key: `wl-${idx}`,
+                        text,
+                        Icon: LEFT_ICONS[idx % LEFT_ICONS.length],
+                      })),
+                      ...rightTexts.map((text, idx) => ({
+                        key: `wr-${idx}`,
+                        text,
+                        Icon: RIGHT_ICONS[idx % RIGHT_ICONS.length],
+                      })),
+                    ];
+                    const mid = Math.ceil(allWhy.length / 2);
+                    const col1 = allWhy.slice(0, mid);
+                    const col2 = allWhy.slice(mid);
 
-                  <div className="space-y-3.5">
-                    {WHY_RIGHT.map((item, idx) => {
-                      const Icon = RIGHT_ICONS[idx % RIGHT_ICONS.length];
-                      return (
-                        <div
-                          key={item.id}
-                          className="flex items-center gap-4 rounded-[16px] bg-white border border-[#44739D]/18 shadow-[0_4px_16px_rgba(68,115,157,0.06)] px-5 py-4"
-                        >
-                          <span className="w-9 h-9 rounded-full bg-[#44739D]/10 border border-[#44739D]/25 text-[#0A439C] inline-flex items-center justify-center shrink-0">
-                            <Icon className="w-4 h-4" />
-                          </span>
-                          <p className="text-xs sm:text-[13px] font-semibold text-[#111111] leading-snug">
-                            {t.home.whyRight[idx] ?? item.text}
-                          </p>
+                    return (
+                      <>
+                        <div className="space-y-3.5">
+                          {col1.map(({ key, text, Icon }) => (
+                            <div
+                              key={key}
+                              className="flex items-center justify-between gap-4 rounded-[16px] bg-white border border-[#44739D]/18 shadow-[0_4px_16px_rgba(68,115,157,0.06)] px-5 py-4"
+                            >
+                              <p className="text-xs sm:text-[13px] font-semibold text-[#111111] leading-snug">
+                                {text}
+                              </p>
+                              <span className="w-9 h-9 rounded-full bg-[#44739D]/10 border border-[#44739D]/25 text-[#0A439C] inline-flex items-center justify-center shrink-0">
+                                <Icon className="w-4 h-4" />
+                              </span>
+                            </div>
+                          ))}
                         </div>
-                      );
-                    })}
-                  </div>
+
+                        <div className="space-y-3.5">
+                          {col2.map(({ key, text, Icon }) => (
+                            <div
+                              key={key}
+                              className="flex items-center gap-4 rounded-[16px] bg-white border border-[#44739D]/18 shadow-[0_4px_16px_rgba(68,115,157,0.06)] px-5 py-4"
+                            >
+                              <span className="w-9 h-9 rounded-full bg-[#44739D]/10 border border-[#44739D]/25 text-[#0A439C] inline-flex items-center justify-center shrink-0">
+                                <Icon className="w-4 h-4" />
+                              </span>
+                              <p className="text-xs sm:text-[13px] font-semibold text-[#111111] leading-snug">
+                                {text}
+                              </p>
+                            </div>
+                          ))}
+                        </div>
+                      </>
+                    );
+                  })()}
                 </div>
 
                 {/* 4 Pillar Cards */}
