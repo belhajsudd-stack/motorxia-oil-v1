@@ -52,20 +52,19 @@ export const ShopHeader: React.FC<ShopHeaderProps> = ({
         className="pointer-events-none absolute inset-x-0 top-full h-[32px] xl:h-[40px] backdrop-blur-[6px] [mask-image:linear-gradient(180deg,black_0%,transparent_100%)] bg-[linear-gradient(180deg,rgba(42,90,168,0.52)_0%,rgba(42,90,168,0.22)_45%,rgba(42,90,168,0)_100%)] xl:bg-[linear-gradient(180deg,rgba(42,90,168,0.78)_0%,rgba(42,90,168,0.34)_42%,rgba(42,90,168,0.08)_76%,rgba(42,90,168,0)_100%)]"
       />
       <div className="relative z-10 w-full max-w-[1360px] h-full mx-auto px-4 sm:px-[24px] flex items-center justify-between gap-3 xl:gap-6">
-        {/* Zone 1: Prominent Royal Brand Mark */}
+        {/* Zone 1: Company Brand Mark */}
         <button
           type="button"
           onClick={() => closeAndRun(onGoHome)}
-          className="inline-flex items-center gap-[10px] sm:gap-[12px] h-[48px] xl:h-[58px] cursor-pointer shrink-0 min-w-0 whitespace-nowrap group"
+          className="inline-flex items-center gap-[8px] sm:gap-[12px] h-[46px] xl:h-[56px] cursor-pointer shrink-0 min-w-0 whitespace-nowrap group"
         >
           <img
-            src="/assets/motorxia/logo-nobg.png"
-            alt="MOTORXIA OIL"
-            referrerPolicy="no-referrer"
-            className="h-[48px] xl:h-[58px] w-auto object-contain select-none transition-transform duration-200 group-hover:scale-105 shrink-0 drop-shadow-[0_2px_8px_rgba(255,193,7,0.28)]"
+            src="/logo-belhadj-sud.png"
+            alt="STE BELHAJ SUD"
+            className="h-[46px] xl:h-[54px] w-auto object-contain bg-transparent select-none transition-transform duration-200 group-hover:scale-105 shrink-0"
           />
-          <span className="font-brand font-extrabold tracking-[0.8px] xl:tracking-[1px] text-[14.5px] sm:text-[17.5px] xl:text-[21.3px] leading-none bg-[linear-gradient(135deg,#FFB300_0%,#FFC107_48%,#FFD54F_100%)] bg-clip-text text-transparent">
-            MOTORXIA OIL
+          <span className="font-brand font-extrabold tracking-[0.5px] xl:tracking-[0.8px] text-[13.5px] sm:text-[17px] xl:text-[20px] leading-none text-white">
+            STE <span className="text-[#FF7A00]">BELHAJ</span> SUD
           </span>
         </button>
 

@@ -44,6 +44,7 @@ import { FaqSection } from './components/FaqSection';
 import { FloatingWhatsAppButton } from './components/FloatingWhatsAppButton';
 import { ScannerModal } from './components/ScannerModal';
 import { VerifyPageView } from './components/VerifyPageView';
+import { BrandsMarquee } from './components/BrandsMarquee';
 import {
   detectInitialLanguage,
   getTranslations,
@@ -792,6 +793,9 @@ export default function App() {
                 </div>
               </div>
             </section>
+
+            {/* 6. Nos Marques / العلامات التجارية — Seamless infinite marquee */}
+            <BrandsMarquee lang={lang} />
           </>
         )}
 

@@ -29,13 +29,12 @@ export const ShopFooter: React.FC<ShopFooterProps> = ({
         <div>
           <div className="flex items-center gap-3.5 mb-4">
             <img
-              src="/assets/motorxia/logo-nobg.png"
-              alt="MOTORXIA OIL"
-              referrerPolicy="no-referrer"
-              className="h-[56px] w-auto object-contain select-none shrink-0"
+              src="/logo-belhadj-sud.png"
+              alt="STE BELHAJ SUD"
+              className="h-16 w-auto object-contain bg-transparent select-none shrink-0"
             />
-            <span className="font-display font-extrabold tracking-[0.06em] text-lg sm:text-xl text-[#FFC107] leading-none">
-              MOTORXIA OIL
+            <span className="font-brand font-extrabold tracking-[0.04em] text-lg sm:text-xl text-white leading-none">
+              STE <span className="text-[#FF7A00]">BELHAJ</span> SUD
             </span>
           </div>
           <p className="text-xs leading-relaxed text-white/80 max-w-xs">
@@ -108,7 +107,7 @@ export const ShopFooter: React.FC<ShopFooterProps> = ({
 
       <div className="border-t border-white/15">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-white/70 text-center sm:text-start">
-          <p>© 2026 {STORE_INFO.brand} — {t.footer.slogan}.</p>
+          <p>© STE BELHAJ SUD - {lang === 'ar' ? 'جميع الحقوق محفوظة' : 'Tous droits réservés'}</p>
           <p>{t.footer.location}</p>
         </div>
       </div>
