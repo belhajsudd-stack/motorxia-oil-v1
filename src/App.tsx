@@ -53,6 +53,133 @@ import {
 
 type PageView = 'home' | 'catalog' | 'about' | 'faq' | 'contact' | 'product' | 'order';
 
+interface ParsedRoute {
+  isVerify: boolean;
+  verifyCode: string;
+  page: PageView;
+  category: ProductCategory | 'ALL';
+  productId: string | null;
+}
+
+const VALID_CATEGORIES = new Set<ProductCategory>([
+  'huiles-moteur',
+  'huiles-boite',
+  'graisses',
+  'refroidissement',
+  'atf',
+]);
+
+function parseRouteFromLocation(): ParsedRoute {
+  if (typeof window === 'undefined') {
+    return {
+      isVerify: false,
+      verifyCode: '',
+      page: 'home',
+      category: 'ALL',
+      productId: null,
+    };
+  }
+
+  const rawPath = window.location.pathname.replace(/\/+$/, '') || '/';
+  const params = new URLSearchParams(window.location.search);
+
+  if (rawPath === '/verify') {
+    return {
+      isVerify: true,
+      verifyCode: params.get('code') ?? '',
+      page: 'home',
+      category: 'ALL',
+      productId: null,
+    };
+  }
+
+  if (rawPath === '/products') {
+    const rawCat = params.get('category') as ProductCategory | null;
+    const category: ProductCategory | 'ALL' =
+      rawCat && VALID_CATEGORIES.has(rawCat) ? rawCat : 'ALL';
+    return {
+      isVerify: false,
+      verifyCode: '',
+      page: 'catalog',
+      category,
+      productId: null,
+    };
+  }
+
+  if (rawPath.startsWith('/products/')) {
+    const encodedId = rawPath.slice('/products/'.length);
+    let decodedId = encodedId;
+    try {
+      decodedId = decodeURIComponent(encodedId);
+    } catch {
+      decodedId = encodedId;
+    }
+    return {
+      isVerify: false,
+      verifyCode: '',
+      page: decodedId ? 'product' : 'catalog',
+      category: 'ALL',
+      productId: decodedId || null,
+    };
+  }
+
+  if (rawPath === '/about') {
+    return { isVerify: false, verifyCode: '', page: 'about', category: 'ALL', productId: null };
+  }
+  if (rawPath === '/faq') {
+    return { isVerify: false, verifyCode: '', page: 'faq', category: 'ALL', productId: null };
+  }
+  if (rawPath === '/contact') {
+    return { isVerify: false, verifyCode: '', page: 'contact', category: 'ALL', productId: null };
+  }
+  if (rawPath === '/order') {
+    return { isVerify: false, verifyCode: '', page: 'order', category: 'ALL', productId: null };
+  }
+
+  return {
+    isVerify: false,
+    verifyCode: '',
+    page: 'home',
+    category: 'ALL',
+    productId: null,
+  };
+}
+
+function buildRouteUrl(route: {
+  isVerify?: boolean;
+  verifyCode?: string;
+  page?: PageView;
+  category?: ProductCategory | 'ALL';
+  productId?: string | null;
+}): string {
+  if (route.isVerify) {
+    const clean = (route.verifyCode ?? '').trim();
+    return clean ? `/verify?code=${encodeURIComponent(clean)}` : '/verify';
+  }
+
+  switch (route.page) {
+    case 'catalog':
+      return route.category && route.category !== 'ALL'
+        ? `/products?category=${encodeURIComponent(route.category)}`
+        : '/products';
+    case 'product':
+      return route.productId
+        ? `/products/${encodeURIComponent(route.productId)}`
+        : '/products';
+    case 'about':
+      return '/about';
+    case 'faq':
+      return '/faq';
+    case 'contact':
+      return '/contact';
+    case 'order':
+      return '/order';
+    case 'home':
+    default:
+      return '/';
+  }
+}
+
 // Switch automatically enabled once Site 2 (Stebelhajesudd) is connected
 const SITE2_PRODUCTS_CONNECTED = Boolean(
   (import.meta as unknown as { env?: Record<string, string | undefined> }).env
@@ -78,23 +205,23 @@ function renderCategoryIcon(icon: (typeof CATEGORY_CARDS)[number]['icon']) {
 }
 
 export default function App() {
+  const initialRoute = useMemo(() => parseRouteFromLocation(), []);
   const [lang, setLang] = useState<Language>(() => detectInitialLanguage());
-  const [page, setPage] = useState<PageView>('home');
+  const [page, setPage] = useState<PageView>(initialRoute.page);
   const [homeProducts, setHomeProducts] = useState<ShopProduct[]>(SCREENSHOT_PRODUCTS);
   const [catalogProducts] = useState<ShopProduct[]>(CATALOG_PRODUCTS);
-  const [selectedProductId, setSelectedProductId] = useState<string>(SCREENSHOT_PRODUCTS[0].id);
+  const [selectedProductId, setSelectedProductId] = useState<string>(
+    initialRoute.productId ?? SCREENSHOT_PRODUCTS[0].id
+  );
   const [cart, setCart] = useState<CartEntry[]>([]);
 
-  const [selectedCategory, setSelectedCategory] = useState<ProductCategory | 'ALL'>('ALL');
+  const [selectedCategory, setSelectedCategory] = useState<ProductCategory | 'ALL'>(
+    initialRoute.category
+  );
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const [scannerOpen, setScannerOpen] = useState(false);
-  const [isVerifyRoute, setIsVerifyRoute] = useState<boolean>(() =>
-    typeof window !== 'undefined' && window.location.pathname === '/verify'
-  );
-  const [verifyCode, setVerifyCode] = useState<string>(() => {
-    if (typeof window === 'undefined') return '';
-    return new URLSearchParams(window.location.search).get('code') ?? '';
-  });
+  const [isVerifyRoute, setIsVerifyRoute] = useState<boolean>(initialRoute.isVerify);
+  const [verifyCode, setVerifyCode] = useState<string>(initialRoute.verifyCode);
   const [mobilePopularIdx, setMobilePopularIdx] = useState(0);
   const popularRailRef = useRef<HTMLDivElement | null>(null);
 
@@ -106,42 +233,76 @@ export default function App() {
     saveLanguagePreference(next);
   };
 
+  const applyRouteState = (route: ParsedRoute) => {
+    setIsVerifyRoute(route.isVerify);
+    setVerifyCode(route.verifyCode);
+    setPage(route.page);
+    if (route.page === 'catalog') {
+      setSelectedCategory(route.category);
+    }
+    if (route.productId) {
+      setSelectedProductId(route.productId);
+    }
+    setScannerOpen(false);
+  };
+
   useEffect(() => {
-    const syncRoute = () => {
-      const onVerify = window.location.pathname === '/verify';
-      setIsVerifyRoute(onVerify);
-      setVerifyCode(
-        onVerify ? new URLSearchParams(window.location.search).get('code') ?? '' : ''
-      );
+    // Normalize initial history entry with structured state (safe for WhatsApp/IG/FB WebViews)
+    const current = parseRouteFromLocation();
+    const currentUrl = window.location.pathname + window.location.search;
+    window.history.replaceState({ motorxiaRoute: current }, '', currentUrl);
+
+    const syncRoute = (event: PopStateEvent) => {
+      const nextRoute =
+        (event.state?.motorxiaRoute as ParsedRoute | undefined) ??
+        parseRouteFromLocation();
+      applyRouteState(nextRoute);
+      window.scrollTo({ top: 0, behavior: 'auto' });
     };
     window.addEventListener('popstate', syncRoute);
     return () => window.removeEventListener('popstate', syncRoute);
   }, []);
 
-  const handleOpenVerify = (nextCode: string) => {
-    const clean = nextCode.trim();
-    const nextUrl = clean ? `/verify?code=${encodeURIComponent(clean)}` : '/verify';
-    window.history.pushState({}, '', nextUrl);
-    setVerifyCode(clean);
-    setIsVerifyRoute(true);
-    setScannerOpen(false);
+  const navigateTo = (
+    target: {
+      isVerify?: boolean;
+      verifyCode?: string;
+      page?: PageView;
+      category?: ProductCategory | 'ALL';
+      productId?: string | null;
+    },
+    options?: { replace?: boolean }
+  ) => {
+    const nextRoute: ParsedRoute = {
+      isVerify: Boolean(target.isVerify),
+      verifyCode: (target.verifyCode ?? '').trim(),
+      page: target.page ?? 'home',
+      category: target.category ?? 'ALL',
+      productId: target.productId ?? null,
+    };
+    const nextUrl = buildRouteUrl(nextRoute);
+    const currentUrl = window.location.pathname + window.location.search;
+
+    if (options?.replace) {
+      window.history.replaceState({ motorxiaRoute: nextRoute }, '', nextUrl);
+    } else if (nextUrl !== currentUrl) {
+      window.history.pushState({ motorxiaRoute: nextRoute }, '', nextUrl);
+    }
+
+    applyRouteState(nextRoute);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleOpenVerify = (nextCode: string) => {
+    navigateTo({ isVerify: true, verifyCode: nextCode.trim() });
   };
 
   const handleExitVerifyToHome = () => {
-    window.history.pushState({}, '', '/');
-    setIsVerifyRoute(false);
-    setVerifyCode('');
-    setPage('home');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    navigateTo({ isVerify: false, verifyCode: '', page: 'home' });
   };
 
   const handleExitVerifyToOrder = () => {
-    window.history.pushState({}, '', '/');
-    setIsVerifyRoute(false);
-    setVerifyCode('');
-    setPage('order');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    navigateTo({ isVerify: false, verifyCode: '', page: 'order' });
   };
 
   useEffect(() => {
@@ -177,19 +338,12 @@ export default function App() {
     return () => window.clearTimeout(t);
   }, [toastMsg]);
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   const handleGoHome = () => {
-    setPage('home');
-    scrollToTop();
+    navigateTo({ page: 'home' });
   };
 
   const handleGoCatalog = (category: ProductCategory | 'ALL' = 'ALL') => {
-    setSelectedCategory(category);
-    setPage('catalog');
-    scrollToTop();
+    navigateTo({ page: 'catalog', category });
   };
 
   const handleOpenScanner = () => {
@@ -197,29 +351,28 @@ export default function App() {
   };
 
   const handleGoAbout = () => {
-    setPage('about');
-    scrollToTop();
+    navigateTo({ page: 'about' });
   };
 
   const handleGoFaq = () => {
-    setPage('faq');
-    scrollToTop();
+    navigateTo({ page: 'faq' });
   };
 
   const handleGoContact = () => {
-    setPage('contact');
-    scrollToTop();
+    navigateTo({ page: 'contact' });
   };
 
   const handleGoOrder = () => {
-    setPage('order');
-    scrollToTop();
+    navigateTo({ page: 'order' });
   };
 
   const handleViewProduct = (product: ShopProduct) => {
-    setSelectedProductId(product.id);
-    setPage('product');
-    scrollToTop();
+    navigateTo({ page: 'product', productId: product.id });
+  };
+
+  const handleBackFromProduct = () => {
+    // Always returns cleanly to Nos Produits (/products)
+    navigateTo({ page: 'catalog', category: selectedCategory });
   };
 
   const addItemToCart = (product: ShopProduct, size: string, qty: number) => {
@@ -241,8 +394,7 @@ export default function App() {
     if (!exists) {
       addItemToCart(product, defaultSize, 1);
     }
-    setPage('order');
-    scrollToTop();
+    navigateTo({ page: 'order' });
   };
 
   const topHomeProducts = useMemo(
@@ -271,8 +423,7 @@ export default function App() {
 
   const handleOrderNow = (product: ShopProduct, size: string, qty: number) => {
     addItemToCart(product, size, qty);
-    setPage('order');
-    scrollToTop();
+    navigateTo({ page: 'order' });
   };
 
   const handleUpdateCartQty = (idx: number, nextQty: number) => {
@@ -312,8 +463,7 @@ export default function App() {
           onVisitWebsite={handleExitVerifyToHome}
           onGoOrder={handleExitVerifyToOrder}
           onRescan={() => {
-            setVerifyCode('');
-            window.history.replaceState({}, '', '/verify');
+            navigateTo({ isVerify: true, verifyCode: '' }, { replace: true });
             setScannerOpen(true);
           }}
           onVerifyCode={handleOpenVerify}
@@ -323,13 +473,7 @@ export default function App() {
           lang={lang}
           onClose={() => setScannerOpen(false)}
           onGoOrder={handleExitVerifyToOrder}
-          onGoCatalog={() => {
-            setScannerOpen(false);
-            window.history.pushState({}, '', '/');
-            setIsVerifyRoute(false);
-            setVerifyCode('');
-            handleGoCatalog('ALL');
-          }}
+          onGoCatalog={() => handleGoCatalog('ALL')}
           onOpenVerify={handleOpenVerify}
         />
         <FloatingWhatsAppButton lang={lang} />
@@ -684,7 +828,7 @@ export default function App() {
             product={selectedProduct}
             relatedProducts={relatedProducts}
             lang={lang}
-            onBack={() => handleGoCatalog('ALL')}
+            onBack={handleBackFromProduct}
             onViewProduct={handleViewProduct}
             onAddToCart={addItemToCart}
             onOrderNow={handleOrderNow}

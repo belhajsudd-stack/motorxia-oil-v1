@@ -51,10 +51,12 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-2 text-xs font-bold text-[#0A439C] hover:text-[#08357C] cursor-pointer mb-7 transition-colors"
+          className="inline-flex items-center gap-2 h-10 px-4 rounded-[12px] bg-white hover:bg-[#F2F6FA] border-2 border-[#0A439C]/35 hover:border-[#0A439C] text-[14px] font-bold text-[#0A439C] shadow-sm cursor-pointer mb-6 transition-all duration-200 hover:-translate-y-[1px]"
         >
-          <ArrowLeft className={`w-4 h-4 ${isAr ? 'rotate-180' : ''}`} />
-          <span>{t.common.backToProducts}</span>
+          <ArrowLeft className={`w-4 h-4 shrink-0 ${isAr ? 'rotate-180' : ''}`} />
+          <span className={isAr ? 'font-ar' : ''}>
+            {isAr ? 'رجوع' : t.common.backToProducts}
+          </span>
         </button>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">

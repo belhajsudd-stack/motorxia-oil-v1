@@ -345,9 +345,9 @@ const FR: SiteTranslations = {
   home: {
     fullRange: 'GAMME COMPLÈTE',
     categoriesTitle: 'Catégories de Produits',
-    motorOilsLabel: 'NOS HUILES MOTEUR',
-    popularTitle: 'Nos Viscosités Populaires',
-    popularSubtitle: 'Des formulations testées pour tous vos moteurs, en toutes conditions.',
+    motorOilsLabel: 'Nos Produits',
+    popularTitle: 'Nos Produits Populaires',
+    popularSubtitle: 'Tous nos produits disponibles au magasin à Tikiouine, Agadir.',
     viewAllProducts: 'Voir tous les produits',
     popularEmptyTitle: "Les produits populaires seront affichés ici après la connexion avec le site de l'entreprise",
     popularEmptySub: 'En attente de connexion avec le site 2 - Stebelhajesudd',
