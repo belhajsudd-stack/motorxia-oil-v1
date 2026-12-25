@@ -80,28 +80,28 @@ export const BrandsMarquee: React.FC<BrandsMarqueeProps> = ({ lang = 'fr' }) => 
   return (
     <section
       id="marques"
-      className="py-16 sm:py-20 bg-[#F2F3F5] border-t border-[#8A8D93]/40 text-center"
+      className="py-16 sm:py-20 bg-[#FFFFF0] border-t border-[#EADFC8] text-center"
     >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         <p
-          className={`text-xs font-bold text-[#F97316] ${
+          className={`text-xs font-bold text-[#8A6F4D] ${
             isRtl ? 'tracking-normal' : 'uppercase tracking-[0.18em]'
           }`}
         >
           {copy.eyebrow}
         </p>
 
-        <h2 className="font-display text-2xl sm:text-[36px] font-black text-[#0F4C81] tracking-tight mt-2">
+        <h2 className="font-display text-2xl sm:text-[36px] font-black text-[#4A3F35] tracking-tight mt-2">
           {titleHead}
-          <span className="text-[#F97316]">{titleAccent}</span>
+          <span className="text-[#8A6F4D]">{titleAccent}</span>
         </h2>
 
         <span
           aria-hidden="true"
-          className="inline-block w-12 h-1 rounded-full bg-[#F97316] mt-4"
+          className="inline-block w-12 h-1 rounded-full bg-[#8A6F4D] mt-4"
         />
 
-        <p className="text-sm sm:text-[15px] text-[#8A8D93] mt-4 max-w-2xl mx-auto leading-relaxed">
+        <p className="text-sm sm:text-[15px] text-[#6B5D4F] mt-4 max-w-2xl mx-auto leading-relaxed">
           {copy.subtitle}
         </p>
 
@@ -114,7 +114,7 @@ export const BrandsMarquee: React.FC<BrandsMarqueeProps> = ({ lang = 'fr' }) => 
               className="w-full h-auto object-contain mix-blend-multiply select-none scale-[1.18]"
             />
           </div>
-          <p className="mt-2 text-xs sm:text-sm font-semibold text-[#0F4C81]">
+          <p className="mt-2 text-xs sm:text-sm font-semibold text-[#4A3F35]">
             {copy.tagline}
           </p>
         </div>

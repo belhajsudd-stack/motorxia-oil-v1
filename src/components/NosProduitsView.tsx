@@ -198,30 +198,30 @@ export const NosProduitsView: React.FC<NosProduitsViewProps> = ({
   return (
     <section
       dir={isAr ? 'rtl' : 'ltr'}
-      className="bg-[#FFF7ED] py-10 sm:py-14 min-h-[75vh]"
+      className="bg-[#F5F5DC] py-10 sm:py-14 min-h-[75vh]"
     >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         {/* Page Heading */}
         <div className="mb-7">
-          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#F97316] mb-1">
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8A6F4D] mb-1">
             {t.catalog.eyebrow}
           </p>
-          <h1 className="font-display text-3xl sm:text-[38px] font-black text-[#0F4C81] tracking-tight leading-tight">
+          <h1 className="font-display text-3xl sm:text-[38px] font-black text-[#4A3F35] tracking-tight leading-tight">
             {(() => {
               const words = t.catalog.title.trim().split(' ');
               if (words.length > 1) {
                 return (
                   <>
                     {words.slice(0, -1).join(' ')}{' '}
-                    <span className="text-[#F97316]">{words[words.length - 1]}</span>
+                    <span className="text-[#8A6F4D]">{words[words.length - 1]}</span>
                   </>
                 );
               }
               return t.catalog.title;
             })()}
           </h1>
-          <div className="mt-2 h-1 w-16 rounded-full bg-[#F97316]" />
-          <p className={`mt-2.5 text-sm text-[#8A8D93] ${isAr ? 'font-ar' : ''}`}>
+          <div className="mt-2 h-1 w-16 rounded-full bg-[#8A6F4D]" />
+          <p className={`mt-2.5 text-sm text-[#6B5D4F] ${isAr ? 'font-ar' : ''}`}>
             {t.catalog.subtitle}
           </p>
         </div>
@@ -229,20 +229,20 @@ export const NosProduitsView: React.FC<NosProduitsViewProps> = ({
         {/* Search + Scanner Bar */}
         <div className="flex flex-col sm:flex-row gap-3 mb-4">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-[#F97316] absolute top-1/2 -translate-y-1/2 start-4 pointer-events-none" />
+            <Search className="w-4 h-4 text-[#8A6F4D] absolute top-1/2 -translate-y-1/2 start-4 pointer-events-none" />
             <input
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={t.catalog.searchPlaceholder}
-              className="w-full h-12 ps-11 pe-9 rounded-full border border-[#8A8D93]/60 bg-white text-xs sm:text-sm text-[#1A1A1A] placeholder:text-[#8A8D93] shadow-sm focus:outline-none focus:ring-2 focus:ring-[#F97316] focus:border-[#F97316]"
+              className="w-full h-12 ps-11 pe-9 rounded-full border border-[#EADFC8] bg-[#FFFFF0] text-xs sm:text-sm text-[#4A3F35] placeholder:text-[#8A6F4D]/70 shadow-sm focus:outline-none focus:ring-2 focus:ring-[#8A6F4D] focus:border-[#8A6F4D]"
             />
             {search && (
               <button
                 type="button"
                 onClick={() => setSearch('')}
                 aria-label={t.catalog.clearSearch}
-                className="absolute top-1/2 -translate-y-1/2 end-3.5 text-[#8A8D93] hover:text-[#F97316] cursor-pointer"
+                className="absolute top-1/2 -translate-y-1/2 end-3.5 text-[#8A6F4D] hover:text-[#4A3F35] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -252,7 +252,7 @@ export const NosProduitsView: React.FC<NosProduitsViewProps> = ({
           <button
             type="button"
             onClick={onOpenScanner}
-            className="h-12 px-6 rounded-full inline-flex items-center justify-center gap-2 bg-[#F97316] hover:bg-[#C2410C] text-white text-xs sm:text-sm font-bold shadow-[0_6px_18px_rgba(249,115,22,0.28)] cursor-pointer transition-all duration-200 whitespace-nowrap"
+            className="h-12 px-6 rounded-full inline-flex items-center justify-center gap-2 bg-[#4A3F35] hover:bg-[#8A6F4D] text-white text-xs sm:text-sm font-bold shadow-[0_6px_18px_rgba(74,63,53,0.18)] cursor-pointer transition-all duration-200 whitespace-nowrap"
           >
             <ScanBarcode className="w-4 h-4 text-white shrink-0" />
             <span>{t.nav.scanner}</span>
@@ -265,7 +265,7 @@ export const NosProduitsView: React.FC<NosProduitsViewProps> = ({
             value={viscosity}
             onChange={(e) => setViscosity(e.target.value)}
             aria-label={t.catalog.viscosity}
-            className="h-10 rounded-full border border-[#8A8D93]/60 bg-white px-4 text-xs font-semibold text-[#0F4C81] shadow-sm focus:outline-none focus:ring-2 focus:ring-[#F97316] cursor-pointer"
+            className="h-10 rounded-full border border-[#EADFC8] bg-[#FFFFF0] px-4 text-xs font-semibold text-[#4A3F35] shadow-sm focus:outline-none focus:ring-2 focus:ring-[#8A6F4D] cursor-pointer"
           >
             <option value="Tous">{t.catalog.viscosity} ({t.common.all})</option>
             {VISCOSITY_FILTERS.filter((v) => v !== 'ALL').map((v) => (
@@ -279,7 +279,7 @@ export const NosProduitsView: React.FC<NosProduitsViewProps> = ({
             value={type}
             onChange={(e) => setType(e.target.value)}
             aria-label={t.catalog.type}
-            className="h-10 rounded-full border border-[#8A8D93]/60 bg-white px-4 text-xs font-semibold text-[#0F4C81] shadow-sm focus:outline-none focus:ring-2 focus:ring-[#F97316] cursor-pointer"
+            className="h-10 rounded-full border border-[#EADFC8] bg-[#FFFFF0] px-4 text-xs font-semibold text-[#4A3F35] shadow-sm focus:outline-none focus:ring-2 focus:ring-[#8A6F4D] cursor-pointer"
           >
             <option value="Tous">{t.catalog.type} ({t.common.all})</option>
             {SELECT_TYPES.map((tp) => (
@@ -293,7 +293,7 @@ export const NosProduitsView: React.FC<NosProduitsViewProps> = ({
             value={category}
             onChange={(e) => setCategory(e.target.value)}
             aria-label={t.catalog.category}
-            className="h-10 rounded-full border border-[#8A8D93]/60 bg-white px-4 text-xs font-semibold text-[#0F4C81] shadow-sm focus:outline-none focus:ring-2 focus:ring-[#F97316] cursor-pointer"
+            className="h-10 rounded-full border border-[#EADFC8] bg-[#FFFFF0] px-4 text-xs font-semibold text-[#4A3F35] shadow-sm focus:outline-none focus:ring-2 focus:ring-[#8A6F4D] cursor-pointer"
           >
             <option value="Tous">{t.catalog.category} ({t.common.all})</option>
             {CATEGORY_CARDS.map((cat) => (
@@ -306,44 +306,44 @@ export const NosProduitsView: React.FC<NosProduitsViewProps> = ({
           <button
             type="button"
             onClick={handleReset}
-            className="h-10 rounded-full border border-[#0F4C81] bg-white hover:bg-[#F2F3F5] px-4 text-xs font-bold text-[#0F4C81] shadow-sm inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+            className="h-10 rounded-full border border-[#4A3F35] bg-[#FFFDD0] hover:bg-[#FFFFF0] px-4 text-xs font-bold text-[#4A3F35] shadow-sm inline-flex items-center gap-1.5 cursor-pointer transition-colors"
           >
-            <RotateCcw className="w-3.5 h-3.5 text-[#F97316]" />
+            <RotateCcw className="w-3.5 h-3.5 text-[#8A6F4D]" />
             <span>{t.common.reset}</span>
           </button>
         </div>
 
         {/* Products Area — Connected to Site 2 (Stebelhajesudd) */}
         {loading ? (
-          <div className="rounded-[20px] border border-[#8A8D93]/60 bg-white py-16 text-center shadow-sm">
-            <p className="text-sm font-semibold text-[#0F4C81]">
+          <div className="rounded-[20px] border border-[#EADFC8] bg-[#FFFDD0] py-16 text-center shadow-sm">
+            <p className="text-sm font-semibold text-[#4A3F35]">
               {t.catalog.loading}
             </p>
           </div>
         ) : filtered.length === 0 ? (
-          <div className="rounded-[20px] border border-dashed border-[#8A8D93] bg-white px-6 py-16 text-center shadow-[0_6px_22px_rgba(15,76,129,0.06)]">
-            <span className="mx-auto mb-4 w-14 h-14 rounded-2xl bg-[#FFF7ED] border border-[#F97316]/30 inline-flex items-center justify-center">
-              <Package className="w-7 h-7 text-[#F97316]" />
+          <div className="rounded-[20px] border border-dashed border-[#8A6F4D]/50 bg-[#FFFDD0] px-6 py-16 text-center shadow-[0_6px_22px_rgba(74,63,53,0.06)]">
+            <span className="mx-auto mb-4 w-14 h-14 rounded-2xl bg-[#F5F5DC] border border-[#EADFC8] inline-flex items-center justify-center">
+              <Package className="w-7 h-7 text-[#8A6F4D]" />
             </span>
 
             {products.length === 0 ? (
               <>
-                <p className={`text-base sm:text-lg font-extrabold text-[#0F4C81] max-w-xl mx-auto ${isAr ? 'font-ar' : ''}`}>
+                <p className={`text-base sm:text-lg font-extrabold text-[#4A3F35] max-w-xl mx-auto ${isAr ? 'font-ar' : ''}`}>
                   {fetchError ? t.verify.site2Error : t.catalog.emptyTitle}
                 </p>
-                <p className={`mt-2 text-xs sm:text-sm text-[#8A8D93] max-w-lg mx-auto ${isAr ? 'font-ar' : ''}`}>
+                <p className={`mt-2 text-xs sm:text-sm text-[#6B5D4F] max-w-lg mx-auto ${isAr ? 'font-ar' : ''}`}>
                   {t.catalog.emptySub}
                 </p>
               </>
             ) : (
               <>
-                <p className={`text-base font-bold text-[#0F4C81] ${isAr ? 'font-ar' : ''}`}>
+                <p className={`text-base font-bold text-[#4A3F35] ${isAr ? 'font-ar' : ''}`}>
                   {t.catalog.noResults}
                 </p>
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="mt-5 h-[48px] px-[28px] py-[14px] rounded-[12px] bg-[#F97316] hover:bg-[#C2410C] text-white text-[15px] leading-none font-bold cursor-pointer shadow-[0_10px_26px_rgba(249,115,22,0.30)] hover:-translate-y-[2px] transition-all duration-200"
+                  className="mt-5 h-[48px] px-[28px] py-[14px] rounded-full bg-[#4A3F35] hover:bg-[#8A6F4D] text-white text-[15px] leading-none font-bold cursor-pointer shadow-[0_10px_26px_rgba(74,63,53,0.20)] hover:-translate-y-[2px] transition-all duration-200"
                 >
                   {t.common.reset}
                 </button>

@@ -45,7 +45,7 @@ export const ShopHeader: React.FC<ShopHeaderProps> = ({
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full max-w-full h-[64px] xl:h-[72px] bg-gradient-to-b from-[#0F4C81] via-[#2A6CB0] via-60% to-[#DCE8F5] after:content-[''] after:absolute after:inset-x-0 after:top-full after:h-6 after:bg-gradient-to-b after:from-[#DCE8F5]/80 after:to-transparent after:pointer-events-none">
+    <header className="sticky top-0 z-40 w-full max-w-full h-[64px] xl:h-[72px] bg-[#FFFFF0]/95 backdrop-blur-md border-b border-[#EADFC8]">
       <div className="relative z-10 w-full max-w-[1360px] h-full mx-auto px-4 sm:px-[24px] flex items-center justify-between gap-3 xl:gap-6">
         {/* Zone 1: Company Brand Mark */}
         <button
@@ -58,26 +58,26 @@ export const ShopHeader: React.FC<ShopHeaderProps> = ({
             alt="STE BELHAJ SUD"
             className="h-[46px] xl:h-[54px] w-auto object-contain bg-transparent select-none transition-transform duration-200 group-hover:scale-105 shrink-0"
           />
-          <span className="font-brand font-extrabold tracking-[0.5px] xl:tracking-[0.8px] text-[13.5px] sm:text-[17px] xl:text-[20px] leading-none text-white [text-shadow:0_1px_2px_rgba(15,76,129,0.4)]">
-            STE <span className="text-[#F97316]">BELHAJ</span> SUD
+          <span className="font-brand font-extrabold tracking-[0.5px] xl:tracking-[0.8px] text-[13.5px] sm:text-[17px] xl:text-[20px] leading-none text-[#4A3F35]">
+            STE <span className="text-[#FF6B00]">BELHAJ</span> SUD
           </span>
         </button>
 
         {/* Zone 2: Desktop Single-Line Navigation */}
         <nav
           aria-label="Navigation principale"
-          className="hidden xl:flex items-center gap-[28px] text-[15px] font-medium text-white [text-shadow:0_1px_2px_rgba(15,76,129,0.35)]"
+          className="hidden xl:flex items-center gap-[28px] text-[15px] font-semibold text-[#4A3F35]"
         >
           <button
             type="button"
             onClick={onGoHome}
             className={`relative inline-flex items-center h-[38px] leading-none transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-              activePage === 'home' ? 'text-[#F97316]' : 'hover:text-[#FFF7ED]'
+              activePage === 'home' ? 'text-[#8A6F4D]' : 'hover:text-[#8A6F4D]'
             }`}
           >
             {t.nav.home}
             {activePage === 'home' && (
-              <span className="absolute inset-x-0 bottom-[5px] h-[2px] rounded-full bg-[#F97316]" />
+              <span className="absolute inset-x-0 bottom-[5px] h-[2px] rounded-full bg-[#8A6F4D]" />
             )}
           </button>
 
@@ -85,12 +85,12 @@ export const ShopHeader: React.FC<ShopHeaderProps> = ({
             type="button"
             onClick={onGoCatalog}
             className={`relative inline-flex items-center h-[38px] leading-none transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-              activePage === 'catalog' ? 'text-[#F97316]' : 'hover:text-[#FFF7ED]'
+              activePage === 'catalog' ? 'text-[#8A6F4D]' : 'hover:text-[#8A6F4D]'
             }`}
           >
             {t.nav.products}
             {activePage === 'catalog' && (
-              <span className="absolute inset-x-0 bottom-[5px] h-[2px] rounded-full bg-[#F97316]" />
+              <span className="absolute inset-x-0 bottom-[5px] h-[2px] rounded-full bg-[#8A6F4D]" />
             )}
           </button>
 
@@ -98,12 +98,12 @@ export const ShopHeader: React.FC<ShopHeaderProps> = ({
             type="button"
             onClick={onGoAbout}
             className={`relative inline-flex items-center h-[38px] leading-none transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-              activePage === 'about' ? 'text-[#F97316]' : 'hover:text-[#FFF7ED]'
+              activePage === 'about' ? 'text-[#8A6F4D]' : 'hover:text-[#8A6F4D]'
             }`}
           >
             {t.nav.about}
             {activePage === 'about' && (
-              <span className="absolute inset-x-0 bottom-[5px] h-[2px] rounded-full bg-[#F97316]" />
+              <span className="absolute inset-x-0 bottom-[5px] h-[2px] rounded-full bg-[#8A6F4D]" />
             )}
           </button>
 
@@ -111,12 +111,12 @@ export const ShopHeader: React.FC<ShopHeaderProps> = ({
             type="button"
             onClick={onGoFaq}
             className={`relative inline-flex items-center h-[38px] leading-none transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-              activePage === 'faq' ? 'text-[#F97316]' : 'hover:text-[#FFF7ED]'
+              activePage === 'faq' ? 'text-[#8A6F4D]' : 'hover:text-[#8A6F4D]'
             }`}
           >
             {t.nav.faq}
             {activePage === 'faq' && (
-              <span className="absolute inset-x-0 bottom-[5px] h-[2px] rounded-full bg-[#F97316]" />
+              <span className="absolute inset-x-0 bottom-[5px] h-[2px] rounded-full bg-[#8A6F4D]" />
             )}
           </button>
 
@@ -124,65 +124,65 @@ export const ShopHeader: React.FC<ShopHeaderProps> = ({
             type="button"
             onClick={onGoContact}
             className={`relative inline-flex items-center h-[38px] leading-none transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-              activePage === 'contact' ? 'text-[#F97316]' : 'hover:text-[#FFF7ED]'
+              activePage === 'contact' ? 'text-[#8A6F4D]' : 'hover:text-[#8A6F4D]'
             }`}
           >
             {t.nav.contact}
             {activePage === 'contact' && (
-              <span className="absolute inset-x-0 bottom-[5px] h-[2px] rounded-full bg-[#F97316]" />
+              <span className="absolute inset-x-0 bottom-[5px] h-[2px] rounded-full bg-[#8A6F4D]" />
             )}
           </button>
         </nav>
 
-        {/* Zone 3: Action Buttons (38px height, 10px 16px padding, 14px font, 10px gap) */}
+        {/* Zone 3: Action Buttons */}
         <div className="flex items-center gap-[10px] shrink-0">
-          {/* Scanner (desktop bar; inside burger menu on smaller screens) */}
+          {/* Scanner */}
           <button
             type="button"
             onClick={onOpenScanner}
             aria-label={t.nav.scanner}
-            className="hidden xl:inline-flex items-center justify-center gap-1.5 h-[38px] px-[16px] py-[10px] rounded-xl bg-white/10 hover:bg-white/20 border border-[#8A8D93]/70 text-white text-[14px] leading-none font-medium cursor-pointer transition-all duration-200 whitespace-nowrap shrink-0"
+            className="hidden xl:inline-flex items-center justify-center gap-1.5 h-[38px] px-[16px] py-[10px] rounded-full bg-[#FFFDD0] hover:bg-[#F5F5DC] border border-[#EADFC8] text-[#4A3F35] text-[14px] leading-none font-semibold cursor-pointer transition-all duration-200 whitespace-nowrap shrink-0"
           >
-            <ScanBarcode className="w-4 h-4 text-[#F97316] shrink-0" />
+            <ScanBarcode className="w-4 h-4 text-[#8A6F4D] shrink-0" />
             <span>{t.nav.scanner}</span>
           </button>
 
-          {/* Panier (always visible) */}
+          {/* Panier */}
           <button
             type="button"
             onClick={() => closeAndRun(onGoOrder)}
             aria-label={t.nav.cart}
-            className="inline-flex items-center justify-center gap-1.5 h-[38px] px-2.5 sm:px-[16px] py-[10px] rounded-xl bg-white/10 hover:bg-white/20 border border-[#8A8D93]/70 text-white text-[14px] leading-none font-medium cursor-pointer transition-all duration-200 whitespace-nowrap shrink-0"
+            className="inline-flex items-center justify-center gap-1.5 h-[38px] px-2.5 sm:px-[16px] py-[10px] rounded-full bg-[#FFFDD0] hover:bg-[#F5F5DC] border border-[#EADFC8] text-[#4A3F35] text-[14px] leading-none font-semibold cursor-pointer transition-all duration-200 whitespace-nowrap shrink-0"
           >
-            <ShoppingCart className="w-4 h-4 text-[#F97316] shrink-0" />
+            <ShoppingCart className="w-4 h-4 text-[#8A6F4D] shrink-0" />
             <span className="hidden sm:inline">{t.nav.cart}</span>
-            <span className="font-tabular text-[#F97316] font-bold">{cartCount}</span>
+            <span className="font-tabular text-[#8A6F4D] font-bold">{cartCount}</span>
           </button>
 
-          {/* Multilingual Selector with flags (desktop bar; inside burger menu on smaller screens) */}
+          {/* Multilingual Selector */}
           <div className="hidden xl:flex items-center shrink-0">
             <LanguageSelector lang={lang} onSelectLang={onSelectLang} variant="desktop" />
           </div>
 
-          {/* WhatsApp (always visible: compact icon on mobile, full button on sm+) */}
+          {/* WhatsApp */}
           <a
             href={waUrl}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="WhatsApp"
-            className="inline-flex items-center justify-center gap-1.5 h-[38px] w-[38px] sm:w-auto sm:px-[16px] py-[10px] rounded-xl bg-[#F97316] hover:bg-[#C2410C] text-white text-[14px] leading-none font-bold shadow-[0_4px_14px_rgba(249,115,22,0.35)] transition-all duration-200 whitespace-nowrap shrink-0"
+            className="inline-flex items-center justify-center gap-1.5 h-[38px] w-[38px] sm:w-auto sm:px-[18px] py-[10px] rounded-full bg-[#4A3F35] hover:bg-[#8A6F4D] text-white text-[14px] leading-none font-bold shadow-[0_4px_14px_rgba(74,63,53,0.18)] transition-all duration-200 whitespace-nowrap shrink-0"
           >
             <MessageCircle className="w-4 h-4 shrink-0" />
             <span className="hidden sm:inline">WhatsApp</span>
           </a>
 
-          {/* Burger Menu Button (mobile / tablet only) */}
+          {/* Burger Menu Button */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? t.nav.closeMenu : t.nav.menu}
             aria-expanded={mobileMenuOpen}
-            className="xl:hidden inline-flex items-center justify-center h-[38px] w-[38px] rounded-xl bg-white/10 hover:bg-white/20 border border-[#8A8D93]/70 text-white cursor-pointer shrink-0 transition-colors"
+            className="xl:hidden inline-flex items-center justify-center h-[38px] w-[38px] rounded-full bg-[#FFFDD0] hover:bg-[#F5F5DC] border border-[#EADFC8] text-[#4A3F35] cursor-pointer shrink-0 transition-colors"
           >
             {mobileMenuOpen ? <X className="w-[18px] h-[18px]" /> : <Menu className="w-[18px] h-[18px]" />}
           </button>
@@ -194,15 +194,15 @@ export const ShopHeader: React.FC<ShopHeaderProps> = ({
         <nav
           aria-label="Menu mobile"
           dir={isAr ? 'rtl' : 'ltr'}
-          className="xl:hidden relative z-50 w-full bg-[#0F4C81] border-b-[3px] border-[#F97316] px-6 py-4 space-y-1.5 shadow-[0px_14px_30px_rgba(15,76,129,0.28)]"
+          className="xl:hidden relative z-50 w-full bg-[#FFFFF0] border-b border-[#EADFC8] px-6 py-4 space-y-1.5 shadow-[0px_14px_30px_rgba(74,63,53,0.12)]"
         >
           <button
             type="button"
             onClick={() => closeAndRun(onGoHome)}
-            className={`w-full text-start px-3.5 py-2.5 rounded-xl text-[15px] font-medium cursor-pointer transition-colors ${
+            className={`w-full text-start px-3.5 py-2.5 rounded-xl text-[15px] font-semibold cursor-pointer transition-colors ${
               activePage === 'home'
-                ? 'bg-[#F97316]/20 text-[#F97316] border border-[#F97316]/60'
-                : 'text-white hover:bg-white/10'
+                ? 'bg-[#F2D8C9]/60 text-[#4A3F35] border border-[#EADFC8]'
+                : 'text-[#4A3F35] hover:bg-[#F5F5DC]'
             }`}
           >
             {t.nav.home}
@@ -211,10 +211,10 @@ export const ShopHeader: React.FC<ShopHeaderProps> = ({
           <button
             type="button"
             onClick={() => closeAndRun(onGoCatalog)}
-            className={`w-full text-start px-3.5 py-2.5 rounded-xl text-[15px] font-medium cursor-pointer transition-colors ${
+            className={`w-full text-start px-3.5 py-2.5 rounded-xl text-[15px] font-semibold cursor-pointer transition-colors ${
               activePage === 'catalog'
-                ? 'bg-[#F97316]/20 text-[#F97316] border border-[#F97316]/60'
-                : 'text-white hover:bg-white/10'
+                ? 'bg-[#F2D8C9]/60 text-[#4A3F35] border border-[#EADFC8]'
+                : 'text-[#4A3F35] hover:bg-[#F5F5DC]'
             }`}
           >
             {t.nav.products}
@@ -223,10 +223,10 @@ export const ShopHeader: React.FC<ShopHeaderProps> = ({
           <button
             type="button"
             onClick={() => closeAndRun(onGoAbout)}
-            className={`w-full text-start px-3.5 py-2.5 rounded-xl text-[15px] font-medium cursor-pointer transition-colors ${
+            className={`w-full text-start px-3.5 py-2.5 rounded-xl text-[15px] font-semibold cursor-pointer transition-colors ${
               activePage === 'about'
-                ? 'bg-[#F97316]/20 text-[#F97316] border border-[#F97316]/60'
-                : 'text-white hover:bg-white/10'
+                ? 'bg-[#F2D8C9]/60 text-[#4A3F35] border border-[#EADFC8]'
+                : 'text-[#4A3F35] hover:bg-[#F5F5DC]'
             }`}
           >
             {t.nav.about}
@@ -235,10 +235,10 @@ export const ShopHeader: React.FC<ShopHeaderProps> = ({
           <button
             type="button"
             onClick={() => closeAndRun(onGoFaq)}
-            className={`w-full text-start px-3.5 py-2.5 rounded-xl text-[15px] font-medium cursor-pointer transition-colors ${
+            className={`w-full text-start px-3.5 py-2.5 rounded-xl text-[15px] font-semibold cursor-pointer transition-colors ${
               activePage === 'faq'
-                ? 'bg-[#F97316]/20 text-[#F97316] border border-[#F97316]/60'
-                : 'text-white hover:bg-white/10'
+                ? 'bg-[#F2D8C9]/60 text-[#4A3F35] border border-[#EADFC8]'
+                : 'text-[#4A3F35] hover:bg-[#F5F5DC]'
             }`}
           >
             {t.nav.faq}
@@ -247,27 +247,27 @@ export const ShopHeader: React.FC<ShopHeaderProps> = ({
           <button
             type="button"
             onClick={() => closeAndRun(onGoContact)}
-            className={`w-full text-start px-3.5 py-2.5 rounded-xl text-[15px] font-medium cursor-pointer transition-colors ${
+            className={`w-full text-start px-3.5 py-2.5 rounded-xl text-[15px] font-semibold cursor-pointer transition-colors ${
               activePage === 'contact'
-                ? 'bg-[#F97316]/20 text-[#F97316] border border-[#F97316]/60'
-                : 'text-white hover:bg-white/10'
+                ? 'bg-[#F2D8C9]/60 text-[#4A3F35] border border-[#EADFC8]'
+                : 'text-[#4A3F35] hover:bg-[#F5F5DC]'
             }`}
           >
             {t.nav.contact}
           </button>
 
-          <div className="pt-2.5 mt-2 border-t border-white/20 space-y-2.5">
+          <div className="pt-2.5 mt-2 border-t border-[#EADFC8] space-y-2.5">
             <button
               type="button"
               onClick={() => closeAndRun(onOpenScanner)}
-              className="w-full h-[38px] px-[16px] py-[10px] rounded-xl bg-white/10 hover:bg-white/20 border border-[#8A8D93]/70 text-white text-[14px] leading-none font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer"
+              className="w-full h-[38px] px-[16px] py-[10px] rounded-full bg-[#FFFDD0] hover:bg-[#F5F5DC] border border-[#EADFC8] text-[#4A3F35] text-[14px] leading-none font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
             >
-              <ScanBarcode className="w-4 h-4 text-[#F97316] shrink-0" />
+              <ScanBarcode className="w-4 h-4 text-[#8A6F4D] shrink-0" />
               <span>{t.nav.scanner}</span>
             </button>
 
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-wider text-white/75 mb-1.5">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-[#8A6F4D] mb-1.5">
                 {t.nav.language}
               </p>
               <LanguageSelector
