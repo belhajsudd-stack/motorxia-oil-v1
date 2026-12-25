@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Menu, MessageCircle, ScanBarcode, ShoppingCart, X } from 'lucide-react';
 import { Language, STORE_INFO, buildWhatsAppUrl } from '../data/motorxiaData';
 import { getTranslations, isRtlLanguage } from '../i18n/translations';
@@ -34,6 +34,16 @@ export const ShopHeader: React.FC<ShopHeaderProps> = ({
   const isAr = isRtlLanguage(lang);
   const t = getTranslations(lang);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 10);
+    };
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const waUrl = buildWhatsAppUrl(
     `Salam ${STORE_INFO.brand}, je souhaite des informations sur vos huiles moteur.`
@@ -48,7 +58,9 @@ export const ShopHeader: React.FC<ShopHeaderProps> = ({
     <header className="sticky top-0 z-40 w-full max-w-full h-[64px] xl:h-[72px]">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[#FFFFF0]/95 backdrop-blur-md header-fade-mask"
+        className={`pointer-events-none absolute inset-0 bg-[#FFFFF0]/95 backdrop-blur-md ${
+          isScrolled ? 'header-fade-mask' : 'border-b border-[#D9D9D9]'
+        }`}
       />
       <div className="relative z-10 w-full max-w-[1360px] h-full mx-auto px-4 sm:px-[24px] flex items-center justify-between gap-3 xl:gap-6">
         {/* Zone 1: Company Brand Mark */}
