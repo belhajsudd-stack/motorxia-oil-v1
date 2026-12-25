@@ -1,5 +1,11 @@
 import React, { useState } from 'react';
-import { Language, ShopProduct } from '../data/motorxiaData';
+import {
+  Language,
+  ShopProduct,
+  getProductBadge,
+  getProductPerformance,
+  getProductTagline,
+} from '../data/motorxiaData';
 import { getTranslations, isRtlLanguage } from '../i18n/translations';
 
 interface CatalogProductCardProps {
@@ -21,8 +27,8 @@ export const CatalogProductCard: React.FC<CatalogProductCardProps> = ({
   const [selectedSize, setSelectedSize] = useState<string>(defaultSize);
 
   const displayTitle = product.catalogTitle ?? product.name;
-  const displayMeta = product.catalogMeta ?? product.tagline;
-  const badgeText = product.catalogBadge;
+  const displayMeta = getProductTagline(product, lang) || product.catalogMeta || product.tagline;
+  const badgeText = product.catalogBadge ? getProductBadge(product.catalogBadge, lang) : undefined;
 
   return (
     <article
@@ -66,7 +72,7 @@ export const CatalogProductCard: React.FC<CatalogProductCardProps> = ({
         </button>
 
         <p className="mt-1.5 text-[11px] text-[#8A7A6B] leading-snug line-clamp-2 min-h-[30px]">
-          {product.performance}
+          {getProductPerformance(product.performance, lang)}
         </p>
 
         {/* Interactive Size Selector Buttons */}

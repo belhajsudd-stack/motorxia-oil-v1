@@ -685,7 +685,7 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
                 key={s.id}
                 type="button"
                 onClick={() => goToSlide(idx)}
-                aria-label={`Slide ${idx + 1}: ${s.titleMain}`}
+                aria-label={`${idx + 1} / ${SLIDES.length}: ${s.titleMain}`}
                 aria-current={idx === current ? 'true' : undefined}
                 className={`h-2 rounded-full transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer ${
                   idx === current

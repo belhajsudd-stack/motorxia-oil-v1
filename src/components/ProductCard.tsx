@@ -3,7 +3,9 @@ import { Check, Plus } from 'lucide-react';
 import {
   Language,
   ShopProduct,
+  getProductBadge,
   getProductBullets,
+  getProductSubtitle,
   getProductTagline,
 } from '../data/motorxiaData';
 import { getTranslations, isRtlLanguage } from '../i18n/translations';
@@ -37,7 +39,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     >
       {/* Top label & viscosity */}
       <div className="flex items-center justify-between gap-2 mb-3 text-[10px] font-bold tracking-[0.14em] uppercase">
-        <span className="text-[#C9A86A] truncate">{product.badge}</span>
+        <span className="text-[#C9A86A] truncate">{getProductBadge(product.badge, lang)}</span>
         <span className="text-[#4A3F35] font-tabular shrink-0">{product.viscosity}</span>
       </div>
 
@@ -73,7 +75,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       </button>
 
       <p className="mt-1 text-[10px] font-bold text-[#C9A86A] tracking-wide uppercase">
-        {product.subtitle}
+        {getProductSubtitle(product.subtitle, lang)}
       </p>
 
       <p className="mt-1.5 text-xs text-[#8A7A6B] leading-relaxed line-clamp-2 min-h-[36px]">

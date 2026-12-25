@@ -118,7 +118,7 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
       return cleanCode.toUpperCase() === TEMP_VALID_TEST_CODE
         ? {
             state: 'authentic',
-            data: { code: cleanCode, name: 'Produit MOTORXIA OIL', brand: 'MOTORXIA OIL' },
+            data: { code: cleanCode, name: t.verify.authenticTitle, brand: 'MOTORXIA OIL' },
           }
         : { state: 'not_found' };
     }
@@ -161,7 +161,7 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
         if (cleanCode.toUpperCase() === TEMP_VALID_TEST_CODE) {
           setStatus({
             state: 'authentic',
-            data: { code: cleanCode, name: 'Produit MOTORXIA OIL', brand: 'MOTORXIA OIL' },
+            data: { code: cleanCode, name: t.verify.authenticTitle, brand: 'MOTORXIA OIL' },
           });
         } else {
           setStatus({ state: 'not_found' });
@@ -847,11 +847,11 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
               {showAllSpecs && (
                 <>
                   <div className="py-2 grid grid-cols-[1fr_1.1fr] items-center gap-2">
-                    <span className="text-[#8A7A6B]">Lot</span>
+                    <span className="text-[#8A7A6B]">{vx.lotLabel}</span>
                     <span className="font-mono font-bold text-[#4A3F35]">{verifiedData?.lot || '—'}</span>
                   </div>
                   <div className="py-2 grid grid-cols-[1fr_1.1fr] items-center gap-2">
-                    <span className="text-[#8A7A6B]">EXP</span>
+                    <span className="text-[#8A7A6B]">{vx.expLabel}</span>
                     <span className="font-mono font-bold text-[#4A3F35]">{verifiedData?.exp || '—'}</span>
                   </div>
                 </>
@@ -993,8 +993,8 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
                   <ShoppingCart className="w-5 h-5" />
                 </span>
                 <div>
-                  <p className="text-[15.5px] font-bold leading-tight">{t.verify.requestProductFr}</p>
-                  <p className="text-[14px] font-bold font-ar leading-tight mt-0.5">{t.verify.requestProductAr}</p>
+                  <p className={`text-[15.5px] font-bold leading-tight ${isAr ? 'font-ar' : ''}`}>{t.verify.requestProductFr}</p>
+                  <p className={`text-[12.5px] font-semibold leading-tight mt-0.5 opacity-90 ${isAr ? 'font-ar' : ''}`}>{t.verify.requestProductAr}</p>
                 </div>
               </div>
               <ChevronRight className={`w-5 h-5 text-[#4A3F35] group-hover:text-white shrink-0 transition-colors ${isAr ? 'rotate-180' : ''}`} />

@@ -631,7 +631,7 @@ export default function App() {
                   </button>
                 </div>
 
-                {SITE2_PRODUCTS_CONNECTED ? (
+                {topHomeProducts.length > 0 ? (
                   <>
                     {/* Desktop / Tablet: Clean 4-column showcase (max 4 best sellers) */}
                     <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -674,7 +674,7 @@ export default function App() {
                             key={product.id}
                             type="button"
                             onClick={() => scrollToPopularSlide(idx)}
-                            aria-label={`Produit ${idx + 1}: ${product.name}`}
+                            aria-label={`${idx + 1}: ${product.name}`}
                             className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
                                 idx === mobilePopularIdx
                                   ? 'w-7 bg-[#4A3F35]'
@@ -864,6 +864,7 @@ export default function App() {
 
         {page === 'product' && (
           <ProductDetailView
+            key={selectedProduct.id}
             product={selectedProduct}
             relatedProducts={relatedProducts}
             lang={lang}

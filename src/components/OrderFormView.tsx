@@ -866,7 +866,7 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                 onClick={handleConfirmReset}
                 className="w-full h-[48px] px-8 rounded-full bg-[#4A3F35] hover:bg-[#A67C52] text-white text-[16px] font-bold cursor-pointer shadow-[0_10px_24px_rgba(74,63,53,0.22)] hover:-translate-y-[1px] transition-all duration-200"
               >
-                OK
+                {isAr ? 'حسناً' : 'OK'}
               </button>
 
               <a

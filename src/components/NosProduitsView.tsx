@@ -132,25 +132,26 @@ export const NosProduitsView: React.FC<NosProduitsViewProps> = ({
     let active = true;
 
     async function loadProducts() {
-      if (!SITE2_PRODUCTS_API_URL) {
-        setProducts([]);
-        setFetchError(false);
-        setLoading(false);
-        return;
-      }
-
       setLoading(true);
       setFetchError(false);
+      const endpoint = SITE2_PRODUCTS_API_URL || '/api/products';
       try {
-        const res = await fetch(SITE2_PRODUCTS_API_URL);
+        const res = await fetch(endpoint);
         if (!res.ok) throw new Error('fetch_failed');
         const data = (await res.json()) as unknown;
         if (!active) return;
 
-        if (Array.isArray(data)) {
+        if (Array.isArray(data) && data.length > 0) {
           const mapped = data
-            .filter((item): item is RemoteSite2Product => Boolean(item && typeof item === 'object' && 'id' in item && 'name' in item))
-            .map(mapRemoteToShopProduct);
+            .filter((item): item is RemoteSite2Product =>
+              Boolean(item && typeof item === 'object' && 'id' in item && 'name' in item)
+            )
+            .map((raw) => {
+              if (!SITE2_PRODUCTS_API_URL && 'bullets' in (raw as object)) {
+                return raw as unknown as ShopProduct;
+              }
+              return mapRemoteToShopProduct(raw);
+            });
           setProducts(mapped);
         } else {
           setProducts([]);

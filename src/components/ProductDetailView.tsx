@@ -13,8 +13,12 @@ import {
   STORE_INFO,
   ShopProduct,
   buildWhatsAppUrl,
+  getProductBadge,
   getProductBullets,
   getProductDescription,
+  getProductPerformance,
+  getProductSubtitle,
+  getProductViscosityGrades,
 } from '../data/motorxiaData';
 import { ProductCard } from './ProductCard';
 import { getTranslations, isRtlLanguage } from '../i18n/translations';
@@ -82,7 +86,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
             <div>
               <div className="flex items-center justify-between gap-3 flex-wrap">
                 <span className="text-[10px] font-black uppercase tracking-[0.14em] text-[#C9A86A]">
-                  {product.badge}
+                  {getProductBadge(product.badge, lang)}
                 </span>
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#4A3F35]">
                   <CheckCircle2 className="w-4 h-4 text-[#C9A86A]" />
@@ -94,7 +98,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                 {product.catalogTitle ?? product.name}
               </h1>
               <p className="mt-1.5 text-xs font-bold text-[#C9A86A] uppercase tracking-wide">
-                {product.subtitle}
+                {getProductSubtitle(product.subtitle, lang)}
               </p>
 
               <div className="mt-4 inline-block text-lg font-black text-[#C9A86A] font-tabular">
@@ -115,8 +119,8 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
               </ul>
 
               <div className="mt-5 rounded-xl bg-[#FFFFFF] border border-[#D9D9D9] p-4 text-xs text-[#8A7A6B] space-y-1.5">
-                <p><span className="font-bold text-[#4A3F35]">{t.productDetail.performance}:</span> {product.performance}</p>
-                <p><span className="font-bold text-[#4A3F35]">{t.productDetail.viscosityGrades}:</span> {product.viscosityGrades}</p>
+                <p><span className="font-bold text-[#4A3F35]">{t.productDetail.performance}:</span> {getProductPerformance(product.performance, lang)}</p>
+                <p><span className="font-bold text-[#4A3F35]">{t.productDetail.viscosityGrades}:</span> {getProductViscosityGrades(product.viscosityGrades, lang)}</p>
                 <p><span className="font-bold text-[#4A3F35]">{t.productDetail.code}:</span> <span className="font-mono font-bold text-[#C9A86A]">{product.barcode}</span></p>
               </div>
 

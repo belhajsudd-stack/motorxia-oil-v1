@@ -814,6 +814,101 @@ export function getCityLabel(city: CityOption, lang: Language): string {
   return city.labelEn;
 }
 
+const PRODUCT_BADGE_MAP: Record<string, { fr: string; ar: string; en: string }> = {
+  SYNTHETIC: { fr: 'SYNTHÉTIQUE', ar: 'اصطناعي', en: 'SYNTHETIC' },
+  'SEMI SYNTHETIC': { fr: 'SEMI-SYNTHÉTIQUE', ar: 'نصف اصطناعي', en: 'SEMI-SYNTHETIC' },
+  MINERAL: { fr: 'MINÉRALE', ar: 'معدني', en: 'MINERAL' },
+  'FULLY SYNTHETIC': { fr: '100% SYNTHÉTIQUE', ar: 'اصطناعي بالكامل', en: 'FULLY SYNTHETIC' },
+  'SYNTHETIC / SEMI': { fr: 'SYNTHÉTIQUE / SEMI', ar: 'اصطناعي / نصف اصطناعي', en: 'SYNTHETIC / SEMI' },
+  'SEMI / MINERAL': { fr: 'SEMI / MINÉRALE', ar: 'نصف اصطناعي / معدني', en: 'SEMI / MINERAL' },
+  'HAUTE TEMP': { fr: 'HAUTE TEMP', ar: 'حرارة عالية', en: 'HIGH TEMP' },
+  'FÛT 200L': { fr: 'FÛT 200L', ar: 'برميل 200 لتر', en: '200L DRUM' },
+  HYDRAULIQUE: { fr: 'HYDRAULIQUE', ar: 'هيدروليك', en: 'HYDRAULIC' },
+  "PRÊT À L'EMPLOI": { fr: "PRÊT À L'EMPLOI", ar: 'جاهز للاستعمال', en: 'READY TO USE' },
+};
+
+const PRODUCT_SUBTITLE_MAP: Record<string, { fr: string; ar: string; en: string }> = {
+  'API SN/CF ACEA C3 · SYNTHETIC': { fr: 'API SN/CF ACEA C3 · SYNTHÉTIQUE', ar: 'API SN/CF ACEA C3 · اصطناعي', en: 'API SN/CF ACEA C3 · SYNTHETIC' },
+  'API SP ACEA C2/C3 · SEMI SYNTHETIC': { fr: 'API SP ACEA C2/C3 · SEMI-SYNTHÉTIQUE', ar: 'API SP ACEA C2/C3 · نصف اصطناعي', en: 'API SP ACEA C2/C3 · SEMI-SYNTHETIC' },
+  'CH-4/SJ · MINERAL': { fr: 'CH-4/SJ · MINÉRALE', ar: 'CH-4/SJ · معدني', en: 'CH-4/SJ · MINERAL' },
+  'CH-4/SJ · FULLY SYNTHETIC': { fr: 'CH-4/SJ · 100% SYNTHÉTIQUE', ar: 'CH-4/SJ · اصطناعي بالكامل', en: 'CH-4/SJ · FULLY SYNTHETIC' },
+  'CH-4/SJ · SEMI SYNTHETIC': { fr: 'CH-4/SJ · SEMI-SYNTHÉTIQUE', ar: 'CH-4/SJ · نصف اصطناعي', en: 'CH-4/SJ · SEMI-SYNTHETIC' },
+  'SAVON DE CALCIUM · MULTI-USAGE': { fr: 'SAVON DE CALCIUM · MULTI-USAGE', ar: 'صابون الكالسيوم · متعدد الاستعمالات', en: 'CALCIUM SOAP · MULTI-PURPOSE' },
+  'ADDITIFS EP3 · FULLY SYNTHETIC': { fr: 'ADDITIFS EP3 · 100% SYNTHÉTIQUE', ar: 'إضافات EP3 · اصطناعي بالكامل', en: 'EP3 ADDITIVES · FULLY SYNTHETIC' },
+  'SAVON DE CALCIUM · ADDITIFS EP2': { fr: 'SAVON DE CALCIUM · ADDITIFS EP2', ar: 'صابون الكالسيوم · إضافات EP2', en: 'CALCIUM SOAP · EP2 ADDITIVES' },
+  'API SN/CF ACEA C3 · FORMAT PRO': { fr: 'API SN/CF ACEA C3 · FORMAT PRO', ar: 'API SN/CF ACEA C3 · حجم مهني', en: 'API SN/CF ACEA C3 · PRO FORMAT' },
+  'FLUIDE HYDRAULIQUE HAUTE PRESSION': { fr: 'FLUIDE HYDRAULIQUE HAUTE PRESSION', ar: 'سائل هيدروليك للضغط العالي', en: 'HIGH-PRESSURE HYDRAULIC FLUID' },
+  'PROTECTION ANTI-SURCHAUFFE & ANTI-CORROSION': { fr: 'PROTECTION ANTI-SURCHAUFFE & ANTI-CORROSION', ar: 'حماية ضد الحرارة والتآكل', en: 'ANTI-OVERHEATING & ANTI-CORROSION PROTECTION' },
+};
+
+const PRODUCT_PERF_MAP: Record<string, { fr: string; ar: string; en: string }> = {
+  'Résistance eau & lubrification générale': {
+    fr: 'Résistance eau & lubrification générale',
+    ar: 'مقاومة للماء وتشحيم عام',
+    en: 'Water resistance & general lubrication',
+  },
+  'EP3 — anti-usure renforcée & forte charge': {
+    fr: 'EP3 — anti-usure renforcée & forte charge',
+    ar: 'EP3 — حماية معززة ضد التآكل والأحمال العالية',
+    en: 'EP3 — reinforced anti-wear & heavy load',
+  },
+  'EP2 — Extrême pression & résistance eau': {
+    fr: 'EP2 — Extrême pression & résistance eau',
+    ar: 'EP2 — ضغط عالٍ ومقاومة للماء',
+    en: 'EP2 — Extreme pressure & water resistance',
+  },
+  'Anti-usure · Anti-corrosion · Haute pression': {
+    fr: 'Anti-usure · Anti-corrosion · Haute pression',
+    ar: 'مضاد للتآكل · مضاد للصدأ · ضغط عالٍ',
+    en: 'Anti-wear · Anti-corrosion · High pressure',
+  },
+  'Anti-surchauffe · Anti-corrosion · Anti-tartre': {
+    fr: 'Anti-surchauffe · Anti-corrosion · Anti-tartre',
+    ar: 'مضاد للسخونة · مضاد للصدأ · مضاد للترسبات',
+    en: 'Anti-overheating · Anti-corrosion · Anti-scale',
+  },
+};
+
+const PRODUCT_GRADES_MAP: Record<string, { fr: string; ar: string; en: string }> = {
+  'Hydra-Matic / Transmissions Automatiques': {
+    fr: 'Hydra-Matic / Transmissions Automatiques',
+    ar: 'Hydra-Matic / علب السرعة الأوتوماتيكية',
+    en: 'Hydra-Matic / Automatic Transmissions',
+  },
+};
+
+export function getProductBadge(badge: string, lang: Language): string {
+  const entry = PRODUCT_BADGE_MAP[badge];
+  if (!entry) return badge;
+  if (lang === 'ar') return entry.ar;
+  if (lang === 'fr') return entry.fr;
+  return entry.en;
+}
+
+export function getProductSubtitle(subtitle: string, lang: Language): string {
+  const entry = PRODUCT_SUBTITLE_MAP[subtitle];
+  if (!entry) return subtitle;
+  if (lang === 'ar') return entry.ar;
+  if (lang === 'fr') return entry.fr;
+  return entry.en;
+}
+
+export function getProductPerformance(perf: string, lang: Language): string {
+  const entry = PRODUCT_PERF_MAP[perf];
+  if (!entry) return perf;
+  if (lang === 'ar') return entry.ar;
+  if (lang === 'fr') return entry.fr;
+  return entry.en;
+}
+
+export function getProductViscosityGrades(grades: string, lang: Language): string {
+  const entry = PRODUCT_GRADES_MAP[grades];
+  if (!entry) return grades;
+  if (lang === 'ar') return entry.ar;
+  if (lang === 'fr') return entry.fr;
+  return entry.en;
+}
+
 export function formatMAD(amount: number): string {
   return `${Math.round(amount).toLocaleString('fr-FR')} DH`;
 }

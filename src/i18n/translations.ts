@@ -377,7 +377,7 @@ export interface SiteTranslations {
   };
 }
 
-const FR: SiteTranslations = {
+const FR: BaseTranslations = {
   nav: {
     home: 'Accueil',
     products: 'Nos Produits',
@@ -597,8 +597,8 @@ const FR: SiteTranslations = {
     downloadPdf: 'Télécharger la fiche complète (PDF)',
     priceLabel: 'Prix',
     verifiedStore: 'Point de vente vérifié',
-    requestProductFr: 'طلب المنتج',
-    requestProductAr: 'تقديم طلب مباشر',
+    requestProductFr: 'Demander ce produit',
+    requestProductAr: 'Formulaire de commande directe',
     chatWhatsApp: 'Discuter sur WhatsApp',
     quickReply: 'Réponse rapide - Conseils & disponibilité',
     authenticityTitle: "Vérification d'authenticité",
@@ -640,7 +640,7 @@ const FR: SiteTranslations = {
   },
 };
 
-const AR: SiteTranslations = {
+const AR: BaseTranslations = {
   nav: {
     home: 'الرئيسية',
     products: 'منتجاتنا',
@@ -860,8 +860,8 @@ const AR: SiteTranslations = {
     downloadPdf: 'تحميل البطاقة الكاملة (PDF)',
     priceLabel: 'السعر',
     verifiedStore: 'نقطة بيع معتمدة',
-    requestProductFr: 'Demande du produit',
-    requestProductAr: 'Direct order form',
+    requestProductFr: 'طلب المنتج',
+    requestProductAr: 'نموذج الطلب المباشر',
     chatWhatsApp: 'تواصل عبر واتساب',
     quickReply: 'رد سريع - استشارة وتوفر المنتج',
     authenticityTitle: 'التحقق من الأصالة',
@@ -903,7 +903,7 @@ const AR: SiteTranslations = {
   },
 };
 
-const EN: SiteTranslations = {
+const EN: BaseTranslations = {
   nav: {
     home: 'Home',
     products: 'Our Products',
@@ -941,7 +941,7 @@ const EN: SiteTranslations = {
     verified: 'VERIFIED',
     directions: 'Directions',
     openInMaps: 'Open in Maps',
-    officialWebsite: 'Visitar el sitio oficial',
+    officialWebsite: 'Visit official website',
     hours: 'Mon - Sat: 08:30 - 18:30',
     address: 'No. 1207, Tikiouine, Agadir, Morocco',
     locationLabel: 'Tikiouine, Agadir, Morocco',
@@ -1124,7 +1124,7 @@ const EN: SiteTranslations = {
     priceLabel: 'Price',
     verifiedStore: 'Verified point of sale',
     requestProductFr: 'Request product',
-    requestProductAr: 'Pedido directo',
+    requestProductAr: 'Direct order form',
     chatWhatsApp: 'Chat on WhatsApp',
     quickReply: 'Fast reply - Advice & availability',
     authenticityTitle: 'Authenticity verification',
@@ -1166,7 +1166,7 @@ const EN: SiteTranslations = {
   },
 };
 
-const ES: SiteTranslations = {
+const ES: BaseTranslations = {
   nav: {
     home: 'Inicio',
     products: 'Productos',
@@ -1429,7 +1429,7 @@ const ES: SiteTranslations = {
   },
 };
 
-const DE: SiteTranslations = {
+const DE: BaseTranslations = {
   nav: {
     home: 'Startseite',
     products: 'Produkte',
@@ -1692,7 +1692,7 @@ const DE: SiteTranslations = {
   },
 };
 
-const IT: SiteTranslations = {
+const IT: BaseTranslations = {
   nav: {
     home: 'Home',
     products: 'Prodotti',
@@ -1955,7 +1955,7 @@ const IT: SiteTranslations = {
   },
 };
 
-const PT: SiteTranslations = {
+const PT: BaseTranslations = {
   nav: {
     home: 'Início',
     products: 'Produtos',
@@ -2218,7 +2218,7 @@ const PT: SiteTranslations = {
   },
 };
 
-const TR: SiteTranslations = {
+const TR: BaseTranslations = {
   nav: {
     home: 'Ana Sayfa',
     products: 'Ürünlerimiz',

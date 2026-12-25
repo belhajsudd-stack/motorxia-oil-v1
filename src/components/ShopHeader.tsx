@@ -210,7 +210,7 @@ export const ShopHeader: React.FC<ShopHeaderProps> = ({
       {/* Collapsible Mobile / Tablet Menu Drawer */}
       {mobileMenuOpen && (
         <nav
-          aria-label="Menu mobile"
+          aria-label={t.nav.menu}
           dir={isAr ? 'rtl' : 'ltr'}
           className="xl:hidden relative z-50 w-full bg-[#FFFFF0] border-b border-[#D9D9D9] px-6 py-4 space-y-1.5 shadow-[0px_14px_30px_rgba(74,63,53,0.12)]"
         >
