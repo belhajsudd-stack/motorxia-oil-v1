@@ -15,6 +15,7 @@ import {
   STORE_INFO,
   ShopProduct,
   buildWhatsAppUrl,
+  getCityLabel,
 } from '../data/motorxiaData';
 import { getTranslations, isRtlLanguage } from '../i18n/translations';
 
@@ -63,6 +64,7 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
 }) => {
   const isAr = isRtlLanguage(lang);
   const t = getTranslations(lang);
+  const of = t.extra.orderForm;
 
   const cleanProducts = useMemo(() => {
     const seen = new Set<string>();
@@ -133,8 +135,7 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
 
   const formatBidons = (qty: number) => {
     const n = Math.max(1, qty);
-    if (isAr) return `${n} ${n > 1 ? 'عبوات' : 'عبوة'}`;
-    return `${n} ${n > 1 ? 'bidons' : 'bidon'}`;
+    return `${n} ${n > 1 ? of.unitMany : of.unitOne}`;
   };
 
   const resetTopForm = () => {
@@ -157,11 +158,7 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
     }, 220);
 
     if (!selectedSize) {
-      setItemError(
-        isAr
-          ? 'يرجى اختيار الحجم / السعة قبل حفظ المنتج.'
-          : 'Veuillez sélectionner une Taille / Volume (1L, 1.8L, 4L, 5L, 20L ou 200L).'
-      );
+      setItemError(of.errSize);
       return;
     }
 
@@ -277,11 +274,7 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
     const mergedProducts = Array.from(mergedMap.values());
 
     if (mergedProducts.length === 0) {
-      setSubmitError(
-        isAr
-          ? 'يرجى تسجيل منتج واحد على الأقل أو إضافته إلى السلة قبل الإرسال عبر واتساب.'
-          : 'Veuillez enregistrer au moins un produit ou en ajouter au panier avant d’envoyer la demande.'
-      );
+      setSubmitError(of.errEmptyOrder);
       return;
     }
     if (name.trim().length < 2) {
@@ -295,24 +288,24 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
     setSubmitError('');
 
     const numberedLines = mergedProducts.map((entry, idx) => {
-      const qtyWord = entry.qty > 1 ? 'bidons' : 'bidon';
-      return `${idx + 1}. ${entry.label}, Taille: ${entry.size}, Quantité: ${entry.qty} ${qtyWord}`;
+      const qtyWord = entry.qty > 1 ? of.unitMany : of.unitOne;
+      return `${idx + 1}. ${entry.label}, ${of.waLabelSize}: ${entry.size}, ${of.waLabelQty}: ${entry.qty} ${qtyWord}`;
     });
 
     const waText = [
-      `Bonjour ${STORE_INFO.brand},`,
+      `${of.waGreeting} ${STORE_INFO.brand},`,
       ``,
-      `Nouvelle commande:`,
+      of.waNewOrder,
       ...numberedLines,
       ``,
-      `Nom: ${name.trim()}`,
-      `Téléphone: ${phone.trim()}`,
-      `Ville: ${city.labelFr}`,
-      ...(address.trim() ? [`Adresse: ${address.trim()}`] : []),
-      ...(message.trim() ? [`Message: ${message.trim()}`] : []),
+      `${of.waLabelName}: ${name.trim()}`,
+      `${of.waLabelPhone}: ${phone.trim()}`,
+      `${of.waLabelCity}: ${getCityLabel(city, lang)}`,
+      ...(address.trim() ? [`${of.waLabelAddress}: ${address.trim()}`] : []),
+      ...(message.trim() ? [`${of.waLabelMessage}: ${message.trim()}`] : []),
       ``,
-      `Merci de confirmer la disponibilité et le prix.`,
-      `Cordialement`,
+      of.waClosing,
+      of.waRegards,
     ].join('\n');
 
     const waUrl = buildWhatsAppUrl(waText);
@@ -331,17 +324,28 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
   return (
     <section
       dir={isAr ? 'rtl' : 'ltr'}
-      className="bg-[#F8F9FA] py-12 sm:py-16 min-h-[72vh]"
+      className="bg-[#FFFFF0] py-12 sm:py-16 min-h-[72vh]"
     >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         <div className="mb-8">
-          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#44739D] mb-1.5">
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#C9A86A] mb-1.5">
             {t.order.eyebrow}
           </p>
-          <h1 className="font-display text-3xl sm:text-[38px] font-black text-[#0A439C] tracking-tight leading-tight">
-            {t.order.title}
+          <h1 className="font-display text-3xl sm:text-[38px] font-black text-[#4A3F35] tracking-tight leading-tight">
+            {(() => {
+              const words = t.order.title.trim().split(' ');
+              if (words.length > 1) {
+                return (
+                  <>
+                    {words.slice(0, -1).join(' ')}{' '}
+                    <span className="text-[#C9A86A]">{words[words.length - 1]}</span>
+                  </>
+                );
+              }
+              return t.order.title;
+            })()}
           </h1>
-          <div className="mt-2.5 h-1 w-16 rounded-full bg-[#FFC107]" />
+          <div className="mt-2.5 h-1 w-16 rounded-full bg-[#C9A86A]" />
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -349,25 +353,19 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
             {/* 1. SINGLE COMPACT PRODUCT ENTRY FORM */}
             <div
               ref={formTopRef}
-              className="rounded-[20px] bg-white border border-[#44739D]/20 shadow-[0_8px_28px_rgba(68,115,157,0.08)] p-5 sm:p-7 space-y-4"
+              className="rounded-[20px] bg-[#FFFFFF] border border-[#D9D9D9] shadow-[0_8px_28px_rgba(74,63,53,0.06)] p-5 sm:p-7 space-y-4"
             >
-              <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#44739D]/15">
-                <h2 className="text-[15px] font-black text-[#0A439C]">
-                  {editingId
-                    ? isAr
-                      ? 'تعديل المنتج'
-                      : 'Modifier le produit'
-                    : isAr
-                      ? 'إضافة منتج إلى الطلب'
-                      : 'Ajouter un produit'}
+              <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#D9D9D9]">
+                <h2 className="text-[15px] font-black text-[#4A3F35]">
+                  {editingId ? of.editProduct : of.addProduct}
                 </h2>
                 {editingId && (
                   <button
                     type="button"
                     onClick={resetTopForm}
-                    className="text-xs font-bold text-[#44739D] hover:text-[#0A439C] hover:underline cursor-pointer"
+                    className="text-xs font-bold text-[#C9A86A] hover:text-[#A67C52] hover:underline cursor-pointer"
                   >
-                    {isAr ? 'إلغاء' : 'Annuler'}
+                    {of.cancel}
                   </button>
                 )}
               </div>
@@ -375,7 +373,7 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
               {itemError && (
                 <div
                   role="alert"
-                  className="rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-bold px-4 py-2.5"
+                  className="rounded-xl bg-[#E8DCC8]/60 border border-[#C9A86A] text-[#111111] text-xs font-bold px-4 py-2.5"
                 >
                   {itemError}
                 </div>
@@ -385,7 +383,7 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
               <div>
                 <label
                   htmlFor="demande-product"
-                  className="block text-[13px] font-extrabold text-[#0A439C] mb-1.5"
+                  className="block text-[13px] font-extrabold text-[#4A3F35] mb-1.5"
                 >
                   {t.order.productLabel}
                 </label>
@@ -396,13 +394,13 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                     setSelectedProductId(e.target.value);
                     if (itemError) setItemError('');
                   }}
-                  className="w-full h-[46px] px-3.5 rounded-[12px] border border-[#44739D]/35 bg-[#F8F9FA] text-sm font-semibold text-[#111111] focus:outline-none focus:ring-2 focus:ring-[#0A439C] focus:border-[#0A439C]"
+                  className="w-full h-[46px] px-3.5 rounded-[12px] border border-[#D9D9D9] bg-[#FFFFF0] text-sm font-semibold text-[#4A3F35] focus:outline-none focus:ring-2 focus:ring-[#C9A86A] focus:border-[#C9A86A]"
                 >
                   {cleanProducts.map((p) => (
                     <option
                       key={p.id}
                       value={p.id}
-                      className="bg-white text-[#111111]"
+                      className="bg-[#FFFFFF] text-[#4A3F35]"
                     >
                       {p.label}
                     </option>
@@ -412,9 +410,9 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
 
               {/* Taille / Volume (un seul bouton déroulant) */}
               <div ref={sizeDropdownRef} className="relative">
-                <p className="block text-[13px] font-extrabold text-[#0A439C] mb-1.5">
-                  {isAr ? 'الحجم / السعة' : 'Taille / Volume'}{' '}
-                  <span className="text-[#dc2626]" aria-hidden="true">
+                <p className="block text-[13px] font-extrabold text-[#4A3F35] mb-1.5">
+                  {of.sizeLabel}{' '}
+                  <span className="text-[#C9A86A]" aria-hidden="true">
                     *
                   </span>
                 </p>
@@ -426,18 +424,14 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                   onClick={() => setSizeMenuOpen((prev) => !prev)}
                   className={`w-full h-[46px] px-4 rounded-[12px] border-2 text-[14.5px] font-bold flex items-center justify-between gap-2 cursor-pointer transition-all duration-200 ${
                     selectedSize
-                      ? 'bg-[linear-gradient(135deg,#FFB300_0%,#FFC107_50%,#FFD54F_100%)] border-[#FFB300] text-[#0A1A3A] shadow-[0_6px_18px_rgba(255,179,0,0.34)]'
-                      : 'bg-white hover:bg-[#F2F6FA] border-[#0A439C] text-[#0A439C]'
+                      ? 'bg-[#4A3F35] hover:bg-[#A67C52] border-[#4A3F35] hover:border-[#A67C52] text-white shadow-[0_6px_18px_rgba(74,63,53,0.22)]'
+                      : 'bg-[#FFFFF0] hover:bg-[#E8DCC8]/50 border-[#C9A86A] text-[#4A3F35]'
                   }`}
                 >
                   <span className="font-tabular">
                     {selectedSize
-                      ? isAr
-                        ? `الحجم: ${selectedSize} ✓`
-                        : `Taille: ${selectedSize} ✓`
-                      : isAr
-                        ? 'اختر الحجم / السعة'
-                        : 'Choisir Taille / Volume'}
+                      ? `${of.sizeSelectedPrefix}: ${selectedSize} ✓`
+                      : of.chooseSize}
                   </span>
                   <ChevronDown
                     className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
@@ -449,8 +443,8 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                 {sizeMenuOpen && (
                   <ul
                     role="listbox"
-                    aria-label={isAr ? 'الحجم / السعة' : 'Taille / Volume'}
-                    className="absolute z-30 top-full mt-1.5 inset-x-0 rounded-[12px] bg-white border border-[#44739D]/25 shadow-[0_14px_34px_rgba(10,26,58,0.16)] py-1.5 overflow-hidden"
+                    aria-label={of.sizeLabel}
+                    className="absolute z-30 top-full mt-1.5 inset-x-0 rounded-[12px] bg-[#FFFFFF] border border-[#D9D9D9] shadow-[0_14px_34px_rgba(74,63,53,0.16)] py-1.5 overflow-hidden"
                   >
                     {VOLUME_OPTIONS.map((vol) => {
                       const isActive = selectedSize === vol;
@@ -465,13 +459,13 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                             }}
                             className={`w-full px-4 py-2.5 text-[14px] font-bold font-tabular flex items-center justify-between cursor-pointer transition-colors ${
                               isActive
-                                ? 'bg-[#FFC107]/22 text-[#0A1A3A]'
-                                : 'text-[#172E57] hover:bg-[#F2F6FA]'
+                                ? 'bg-[#E8DCC8] text-[#111111]'
+                                : 'text-[#4A3F35] hover:bg-[#E8DCC8]/45'
                             }`}
                           >
                             <span>{vol}</span>
                             {isActive && (
-                              <Check className="w-4 h-4 text-[#0A439C] shrink-0" />
+                              <Check className="w-4 h-4 text-[#C9A86A] shrink-0" />
                             )}
                           </button>
                         </li>
@@ -485,20 +479,20 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
               <div>
                 <label
                   htmlFor="demande-qty"
-                  className="block text-[13px] font-extrabold text-[#0A439C] mb-1.5"
+                  className="block text-[13px] font-extrabold text-[#4A3F35] mb-1.5"
                 >
                   {t.order.qtyLabel}{' '}
-                  <span className="text-[11px] font-semibold text-[#44739D]">
-                    ({isAr ? 'عدد العبوات' : 'nombre de bidons'})
+                  <span className="text-[11px] font-semibold text-[#8A7A6B]">
+                    ({of.qtyUnitHint})
                   </span>
                 </label>
-                <div className="inline-flex items-center gap-2.5 rounded-[12px] bg-[#F8F9FA] border border-[#44739D]/30 p-1">
+                <div className="inline-flex items-center gap-2.5 rounded-[12px] bg-[#E8DCC8]/55 border border-[#D9D9D9] p-1">
                   <button
                     type="button"
                     onClick={() => setQuantity((prev) => Math.max(1, prev - 1))}
-                    aria-label={isAr ? 'إنقاص الكمية' : 'Diminuer la quantité'}
+                    aria-label={of.qtyDecrease}
                     disabled={quantity <= 1}
-                    className="w-9 h-9 rounded-[9px] bg-white hover:bg-[#F2F6FA] border border-[#44739D]/30 text-[#0A439C] inline-flex items-center justify-center cursor-pointer transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="w-9 h-9 rounded-[9px] bg-[#FFFFFF] hover:bg-[#E8DCC8] border border-[#D9D9D9] text-[#4A3F35] inline-flex items-center justify-center cursor-pointer transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     <Minus className="w-4 h-4" />
                   </button>
@@ -516,99 +510,85 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                           : Math.min(500, parsed)
                       );
                     }}
-                    className="w-14 h-9 text-center bg-white rounded-[9px] border border-[#44739D]/20 text-[15px] font-extrabold font-tabular text-[#111111] focus:outline-none focus:ring-2 focus:ring-[#0A439C]"
+                    className="w-14 h-9 text-center bg-[#FFFFFF] rounded-[9px] border border-[#D9D9D9] text-[15px] font-extrabold font-tabular text-[#111111] focus:outline-none focus:ring-2 focus:ring-[#C9A86A]"
                   />
                   <button
                     type="button"
                     onClick={() => setQuantity((prev) => Math.min(500, prev + 1))}
-                    aria-label={isAr ? 'زيادة الكمية' : 'Augmenter la quantité'}
-                    className="w-9 h-9 rounded-[9px] bg-white hover:bg-[#F2F6FA] border border-[#44739D]/30 text-[#0A439C] inline-flex items-center justify-center cursor-pointer transition-colors"
+                    aria-label={of.qtyIncrease}
+                    className="w-9 h-9 rounded-[9px] bg-[#FFFFFF] hover:bg-[#E8DCC8] border border-[#D9D9D9] text-[#4A3F35] inline-flex items-center justify-center cursor-pointer transition-colors"
                   >
                     <Plus className="w-4 h-4" />
                   </button>
-                  <span className="pe-2.5 text-xs font-bold text-[#172E57] whitespace-nowrap">
+                  <span className="pe-2.5 text-xs font-bold text-[#4A3F35] whitespace-nowrap">
                     {formatBidons(quantity)}
                   </span>
                 </div>
               </div>
 
-              {/* Single Gold Save Button: Enregistrer ce produit */}
+              {/* Single Save Button: Enregistrer ce produit */}
               <div className="pt-1">
                 <button
                   type="button"
                   onClick={handleSaveProduct}
-                  className="w-full h-[48px] px-6 rounded-[12px] bg-[linear-gradient(135deg,#FFB300_0%,#FFC107_50%,#FFD54F_100%)] text-[#0A1A3A] text-[16px] leading-none font-bold cursor-pointer shadow-[0_10px_26px_rgba(255,179,0,0.4)] hover:brightness-105 hover:-translate-y-[2px] hover:shadow-[0_14px_32px_rgba(255,179,0,0.52)] active:translate-y-0 transition-all duration-200"
+                  className="w-full h-[48px] px-6 rounded-full bg-[#4A3F35] hover:bg-[#A67C52] text-white text-[16px] leading-none font-bold cursor-pointer shadow-[0_10px_26px_rgba(74,63,53,0.22)] hover:-translate-y-[2px] hover:shadow-[0_14px_32px_rgba(166,124,82,0.32)] active:translate-y-0 transition-all duration-200"
                 >
-                  {editingId
-                    ? isAr
-                      ? 'تحديث هذا المنتج'
-                      : 'Mettre à jour ce produit'
-                    : isAr
-                      ? 'حفظ هذا المنتج'
-                      : 'Enregistrer ce produit'}
+                  {editingId ? of.updateBtn : of.saveBtn}
                 </button>
               </div>
             </div>
 
             {/* 2. COMPACT TABLE OF SAVED PRODUCTS */}
-            <div className="rounded-[20px] bg-white border border-[#44739D]/20 shadow-[0_6px_24px_rgba(68,115,157,0.07)] overflow-hidden">
-              <div className="px-5 py-3 bg-[#F2F6FA] border-b border-[#44739D]/15 flex items-center justify-between gap-2">
-                <h2 className="text-[14px] font-black text-[#0A439C]">
-                  {isAr ? 'المنتجات المسجلة' : 'Produits enregistrés'}
+            <div className="rounded-[20px] bg-[#FFFFFF] border border-[#D9D9D9] shadow-[0_6px_24px_rgba(74,63,53,0.06)] overflow-hidden">
+              <div className="px-5 py-3 bg-[#E8DCC8]/70 border-b border-[#D9D9D9] flex items-center justify-between gap-2">
+                <h2 className="text-[14px] font-black text-[#4A3F35]">
+                  {of.savedTitle}
                 </h2>
-                <span className="text-[11.5px] font-bold text-[#44739D] font-tabular">
+                <span className="text-[11.5px] font-bold text-[#C9A86A] font-tabular">
                   {savedRows.length}{' '}
-                  {isAr
-                    ? savedRows.length > 1
-                      ? 'منتجات'
-                      : 'منتج'
-                    : savedRows.length > 1
-                      ? 'produits'
-                      : 'produit'}
+                  {savedRows.length > 1 ? of.itemMany : of.itemOne}
                   {savedRows.length > 0 ? ` · ${formatBidons(totalBidons)}` : ''}
                 </span>
               </div>
 
               {savedRows.length === 0 ? (
-                <p className="px-5 py-5 text-xs font-medium text-[#44739D] text-center">
-                  {isAr
-                    ? 'لم يتم تسجيل أي منتج بعد. اختر منتجاً وحجماً ثم اضغط «حفظ هذا المنتج».'
-                    : 'Aucun produit enregistré. Choisissez un produit, une taille et cliquez sur « Enregistrer ce produit ».'}
+                <p className="px-5 py-5 text-xs font-medium text-[#8A7A6B] text-center">
+                  {of.emptySaved}
                 </p>
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full text-start border-collapse">
                     <thead>
-                      <tr className="border-b border-[#44739D]/15 bg-[#F8F9FA] text-[11px] font-extrabold uppercase tracking-wider text-[#0A439C]">
+                      <tr className="border-b border-[#D9D9D9] bg-[#E8DCC8]/40 text-[11px] font-extrabold uppercase tracking-wider text-[#4A3F35]">
                         <th className="py-2.5 px-3 sm:px-4 text-start">
-                          {isAr ? 'المنتج' : 'Produit'}
+                          {of.colProduct}
                         </th>
                         <th className="py-2.5 px-2 sm:px-3 text-center whitespace-nowrap">
-                          {isAr ? 'الحجم' : 'Taille'}
+                          {of.colSize}
                         </th>
                         <th className="py-2.5 px-2 sm:px-3 text-center whitespace-nowrap">
-                          {isAr ? 'الكمية' : 'Quantité'}
+                          {of.colQty}
                         </th>
                         <th className="py-2.5 px-3 sm:px-4 text-end whitespace-nowrap">
-                          {isAr ? 'إجراءات' : 'Actions'}
+                          {of.colActions}
                         </th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#44739D]/12 text-[12.5px]">
+                    <tbody className="divide-y divide-[#D9D9D9] text-[12.5px]">
                       {savedRows.map((row) => {
                         const isBeingEdited = editingId === row.id;
                         return (
                           <tr
                             key={row.id}
                             className={`transition-colors ${
-                              isBeingEdited ? 'bg-[#FFC107]/10' : 'hover:bg-[#F8F9FA]'
+                              isBeingEdited ? 'bg-[#E8DCC8]/55' : 'hover:bg-[#E8DCC8]/25'
                             }`}
                           >
-                            <td className="py-2.5 px-3 sm:px-4 font-bold text-[#172E57] max-w-[180px] sm:max-w-[240px] truncate">
+                            <td className="py-2.5 px-3 sm:px-4 font-bold text-[#4A3F35] max-w-[180px] sm:max-w-[240px] truncate">
                               {row.productLabel}
                             </td>
                             <td className="py-2.5 px-2 sm:px-3 text-center whitespace-nowrap">
-                              <span className="inline-block px-2 py-0.5 rounded bg-[#FFC107]/25 text-[#0A1A3A] text-[11.5px] font-bold font-tabular">
+                              <span className="inline-block px-2 py-0.5 rounded-full bg-[#E8DCC8] text-[#111111] text-[11.5px] font-bold font-tabular border border-[#D9D9D9]">
                                 {row.size}
                               </span>
                             </td>
@@ -620,23 +600,23 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => handleEditRow(row)}
-                                  aria-label={isAr ? 'تعديل' : 'Modifier'}
-                                  className="h-7 px-2.5 rounded-lg bg-white hover:bg-[#F2F6FA] border border-[#0A439C] text-[#0A439C] text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer transition-colors"
+                                  aria-label={of.editAction}
+                                  className="h-7 px-2.5 rounded-full bg-[#4A3F35] hover:bg-[#A67C52] text-white text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer transition-colors"
                                 >
-                                  <Pencil className="w-3 h-3 shrink-0" />
+                                  <Pencil className="w-3 h-3 shrink-0 text-[#C9A86A]" />
                                   <span className="hidden sm:inline">
-                                    {isAr ? 'تعديل' : 'Modifier'}
+                                    {of.editAction}
                                   </span>
                                 </button>
                                 <button
                                   type="button"
                                   onClick={() => handleDeleteRow(row.id)}
-                                  aria-label={isAr ? 'حذف' : 'Supprimer'}
-                                  className="h-7 px-2.5 rounded-lg bg-red-50 hover:bg-red-100 border border-red-200 text-red-600 text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer transition-colors"
+                                  aria-label={of.deleteAction}
+                                  className="h-7 px-2.5 rounded-full bg-[#FFFFFF] hover:bg-[#E8DCC8] border border-[#D9D9D9] text-[#8A7A6B] hover:text-[#4A3F35] text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer transition-colors"
                                 >
                                   <Trash2 className="w-3 h-3 shrink-0" />
                                   <span className="hidden sm:inline">
-                                    {isAr ? 'حذف' : 'Supprimer'}
+                                    {of.deleteAction}
                                   </span>
                                 </button>
                               </div>
@@ -654,12 +634,12 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
             <form
               onSubmit={handleSubmitWhatsApp}
               noValidate
-              className="rounded-[20px] bg-white border border-[#44739D]/20 shadow-[0_8px_28px_rgba(68,115,157,0.08)] p-5 sm:p-7 space-y-4"
+              className="rounded-[20px] bg-[#FFFFFF] border border-[#D9D9D9] shadow-[0_8px_28px_rgba(74,63,53,0.06)] p-5 sm:p-7 space-y-4"
             >
               {submitError && (
                 <div
                   role="alert"
-                  className="rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-bold px-4 py-3"
+                  className="rounded-xl bg-[#E8DCC8]/60 border border-[#C9A86A] text-[#111111] text-xs font-bold px-4 py-3"
                 >
                   {submitError}
                 </div>
@@ -669,7 +649,7 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                 <div>
                   <label
                     htmlFor="demande-name"
-                    className="block text-xs font-bold text-[#0A439C] mb-1.5"
+                    className="block text-xs font-bold text-[#4A3F35] mb-1.5"
                   >
                     {t.order.nameLabel}
                   </label>
@@ -678,14 +658,14 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                     type="text"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full h-11 px-3.5 rounded-xl border border-[#44739D]/30 bg-[#F8F9FA] text-sm text-[#111111] focus:outline-none focus:ring-2 focus:ring-[#0A439C] focus:border-[#0A439C]"
+                    className="w-full h-11 px-3.5 rounded-xl border border-[#D9D9D9] bg-[#FFFFF0] text-sm text-[#4A3F35] focus:outline-none focus:ring-2 focus:ring-[#C9A86A] focus:border-[#C9A86A]"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="demande-phone"
-                    className="block text-xs font-bold text-[#0A439C] mb-1.5"
+                    className="block text-xs font-bold text-[#4A3F35] mb-1.5"
                   >
                     {t.order.phoneLabel}
                   </label>
@@ -694,7 +674,7 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                     type="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="w-full h-11 px-3.5 rounded-xl border border-[#44739D]/30 bg-[#F8F9FA] text-sm font-tabular text-[#111111] focus:outline-none focus:ring-2 focus:ring-[#0A439C] focus:border-[#0A439C]"
+                    className="w-full h-11 px-3.5 rounded-xl border border-[#D9D9D9] bg-[#FFFFF0] text-sm font-tabular text-[#4A3F35] focus:outline-none focus:ring-2 focus:ring-[#C9A86A] focus:border-[#C9A86A]"
                   />
                 </div>
               </div>
@@ -703,7 +683,7 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                 <div>
                   <label
                     htmlFor="demande-city"
-                    className="block text-xs font-bold text-[#0A439C] mb-1.5"
+                    className="block text-xs font-bold text-[#4A3F35] mb-1.5"
                   >
                     {t.order.cityLabel}
                   </label>
@@ -711,15 +691,15 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                     id="demande-city"
                     value={cityId}
                     onChange={(e) => setCityId(e.target.value)}
-                    className="w-full h-11 px-3.5 rounded-xl border border-[#44739D]/30 bg-[#F8F9FA] text-sm text-[#111111] focus:outline-none focus:ring-2 focus:ring-[#0A439C] focus:border-[#0A439C]"
+                    className="w-full h-11 px-3.5 rounded-xl border border-[#D9D9D9] bg-[#FFFFF0] text-sm text-[#4A3F35] focus:outline-none focus:ring-2 focus:ring-[#C9A86A] focus:border-[#C9A86A]"
                   >
                     {CITY_OPTIONS.map((c) => (
                       <option
                         key={c.id}
                         value={c.id}
-                        className="bg-white text-[#111111]"
+                        className="bg-[#FFFFFF] text-[#4A3F35]"
                       >
-                        {isAr ? c.labelAr : c.labelFr}
+                        {getCityLabel(c, lang)}
                       </option>
                     ))}
                   </select>
@@ -728,7 +708,7 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                 <div>
                   <label
                     htmlFor="demande-address"
-                    className="block text-xs font-bold text-[#0A439C] mb-1.5"
+                    className="block text-xs font-bold text-[#4A3F35] mb-1.5"
                   >
                     {t.order.addressLabel}
                   </label>
@@ -738,7 +718,7 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                     value={address}
                     onChange={(e) => setAddress(e.target.value)}
                     placeholder={t.order.addressPlaceholder}
-                    className="w-full h-11 px-3.5 rounded-xl border border-[#44739D]/30 bg-[#F8F9FA] text-sm text-[#111111] placeholder:text-[#44739D]/60 focus:outline-none focus:ring-2 focus:ring-[#0A439C] focus:border-[#0A439C]"
+                    className="w-full h-11 px-3.5 rounded-xl border border-[#D9D9D9] bg-[#FFFFF0] text-sm text-[#4A3F35] placeholder:text-[#8A7A6B]/70 focus:outline-none focus:ring-2 focus:ring-[#C9A86A] focus:border-[#C9A86A]"
                   />
                 </div>
               </div>
@@ -746,7 +726,7 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
               <div>
                 <label
                   htmlFor="demande-message"
-                  className="block text-xs font-bold text-[#0A439C] mb-1.5"
+                  className="block text-xs font-bold text-[#4A3F35] mb-1.5"
                 >
                   {t.order.messageLabel}
                 </label>
@@ -755,47 +735,43 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                   rows={3}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  className="w-full p-3.5 rounded-xl border border-[#44739D]/30 bg-[#F8F9FA] text-sm text-[#111111] focus:outline-none focus:ring-2 focus:ring-[#0A439C] focus:border-[#0A439C]"
+                  className="w-full p-3.5 rounded-xl border border-[#D9D9D9] bg-[#FFFFF0] text-sm text-[#4A3F35] focus:outline-none focus:ring-2 focus:ring-[#C9A86A] focus:border-[#C9A86A]"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full h-[48px] px-6 rounded-[12px] bg-[#25D366] hover:bg-[#1FB858] text-white text-[16px] leading-none font-bold inline-flex items-center justify-center gap-2.5 cursor-pointer shadow-[0_10px_26px_rgba(37,211,102,0.36)] hover:-translate-y-[2px] active:translate-y-0 transition-all duration-200"
+                className="w-full h-[48px] px-6 rounded-full bg-[#25D366] hover:bg-[#1EBE57] text-white text-[16px] leading-none font-bold inline-flex items-center justify-center gap-2.5 cursor-pointer shadow-[0_10px_26px_rgba(37,211,102,0.32)] hover:-translate-y-[2px] active:translate-y-0 transition-all duration-200"
               >
-                <MessageCircle className="w-5 h-5 shrink-0" />
-                <span>
-                  {isAr
-                    ? 'إرسال الطلب عبر واتساب'
-                    : 'Envoyer la demande sur WhatsApp'}
-                </span>
+                <MessageCircle className="w-5 h-5 shrink-0 text-white" />
+                <span>{of.sendWhatsAppBtn}</span>
               </button>
             </form>
           </div>
 
-          <aside className="lg:col-span-5 rounded-[20px] bg-white border border-[#44739D]/25 shadow-[0_8px_30px_rgba(68,115,157,0.08)] p-6 space-y-5">
+          <aside className="lg:col-span-5 rounded-[20px] bg-[#FFFFFF] border border-[#D9D9D9] shadow-[0_8px_30px_rgba(74,63,53,0.06)] p-6 space-y-5">
             <div>
-              <h2 className="text-xl font-black text-[#0A439C]">
+              <h2 className="text-xl font-black text-[#4A3F35]">
                 {t.order.cartTitle}
               </h2>
-              <p className="mt-1.5 text-xs text-[#111111]/70 leading-relaxed">
+              <p className="mt-1.5 text-xs text-[#8A7A6B] leading-relaxed">
                 {t.order.cartNote}
               </p>
             </div>
 
             {items.length === 0 ? (
-              <p className="text-xs text-[#111111]/70 pt-1">
+              <p className="text-xs text-[#8A7A6B] pt-1">
                 {t.order.cartEmpty}
               </p>
             ) : (
               <>
-                <ul className="space-y-3 divide-y divide-[#44739D]/15">
+                <ul className="space-y-3 divide-y divide-[#D9D9D9]">
                   {items.map((it, idx) => (
                     <li
                       key={`${it.product.id}-${it.size}-${idx}`}
                       className="pt-3 first:pt-0 flex items-center gap-3"
                     >
-                      <div className="w-12 h-12 rounded-xl bg-[#F2F6FA] border border-[#44739D]/20 p-1 flex items-center justify-center shrink-0">
+                      <div className="w-12 h-12 rounded-xl bg-[#E8DCC8]/50 border border-[#D9D9D9] p-1 flex items-center justify-center shrink-0">
                         <img
                           src={it.product.image}
                           alt={it.product.catalogTitle ?? it.product.name}
@@ -804,25 +780,25 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                         />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="text-xs font-bold text-[#0A439C] truncate">
+                        <p className="text-xs font-bold text-[#4A3F35] truncate">
                           {it.product.catalogTitle ?? it.product.name}
                         </p>
-                        <p className="text-[11px] font-semibold text-[#44739D]">
+                        <p className="text-[11px] font-semibold text-[#C9A86A]">
                           {it.size} · {t.common.priceOnRequest}
                         </p>
-                        <div className="mt-1 inline-flex items-center gap-2 text-[#111111]">
+                        <div className="mt-1 inline-flex items-center gap-2 text-[#4A3F35]">
                           <button
                             type="button"
                             onClick={() => onUpdateQty(idx, Math.max(1, it.qty - 1))}
-                            className="w-6 h-6 rounded border border-[#44739D]/30 bg-[#F2F6FA] hover:bg-[#44739D]/15 inline-flex items-center justify-center cursor-pointer text-[#0A439C]"
+                            className="w-6 h-6 rounded border border-[#D9D9D9] bg-[#FFFFF0] hover:bg-[#E8DCC8] inline-flex items-center justify-center cursor-pointer text-[#4A3F35]"
                           >
                             <Minus className="w-3 h-3" />
                           </button>
-                          <span className="text-xs font-bold font-tabular">{it.qty}</span>
+                          <span className="text-xs font-bold font-tabular text-[#111111]">{it.qty}</span>
                           <button
                             type="button"
                             onClick={() => onUpdateQty(idx, it.qty + 1)}
-                            className="w-6 h-6 rounded border border-[#44739D]/30 bg-[#F2F6FA] hover:bg-[#44739D]/15 inline-flex items-center justify-center cursor-pointer text-[#0A439C]"
+                            className="w-6 h-6 rounded border border-[#D9D9D9] bg-[#FFFFF0] hover:bg-[#E8DCC8] inline-flex items-center justify-center cursor-pointer text-[#4A3F35]"
                           >
                             <Plus className="w-3 h-3" />
                           </button>
@@ -830,7 +806,7 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                             type="button"
                             onClick={() => onRemoveItem(idx)}
                             aria-label={t.order.removeItem}
-                            className="ms-2 text-[#44739D] hover:text-red-600 cursor-pointer"
+                            className="ms-2 text-[#8A7A6B] hover:text-[#A67C52] cursor-pointer"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -840,10 +816,10 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                   ))}
                 </ul>
 
-                <dl className="pt-4 border-t border-[#44739D]/15 space-y-2 text-xs">
+                <dl className="pt-4 border-t border-[#D9D9D9] space-y-2 text-xs">
                   <div className="flex justify-between">
-                    <dt className="font-extrabold text-[#0A439C]">{t.order.rateLabel}</dt>
-                    <dd className="font-black text-[#0A439C]">
+                    <dt className="font-extrabold text-[#4A3F35]">{t.order.rateLabel}</dt>
+                    <dd className="font-black text-[#C9A86A]">
                       {t.common.priceOnRequest}
                     </dd>
                   </div>
@@ -854,7 +830,7 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
             <button
               type="button"
               onClick={onGoCatalog}
-              className="w-full h-[48px] px-[24px] py-[14px] rounded-[12px] bg-white hover:bg-[#F2F6FA] border-[1.5px] border-[#0A439C] text-[15px] leading-none font-bold text-[#0A439C] cursor-pointer hover:-translate-y-[1px] transition-all duration-200 shadow-sm"
+              className="w-full h-[48px] px-[24px] py-[14px] rounded-full bg-[#4A3F35] hover:bg-[#A67C52] text-[15px] leading-none font-bold text-white cursor-pointer hover:-translate-y-[1px] transition-all duration-200 shadow-sm"
             >
               {t.nav.products}
             </button>
@@ -862,27 +838,25 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
         </div>
       </div>
 
-      {/* Centered green confirmation modal after sending on WhatsApp */}
+      {/* Centered confirmation modal after sending on WhatsApp */}
       {submittedWa && (
         <div
           role="dialog"
           aria-modal="true"
           aria-live="polite"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0A1A3A]/45 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#4A3F35]/45 backdrop-blur-sm"
         >
-          <div className="w-full max-w-[460px] rounded-[22px] bg-white border-2 border-[#22C55E] shadow-[0_24px_64px_rgba(22,163,74,0.25)] p-7 sm:p-8 text-center space-y-5">
-            <div className="mx-auto w-16 h-16 rounded-full bg-[#DCFCE7] border-2 border-[#86EFAC] flex items-center justify-center">
-              <CheckCircle2 className="w-9 h-9 text-[#16A34A]" />
+          <div className="w-full max-w-[460px] rounded-[22px] bg-[#FFFFFF] border-2 border-[#C9A86A] shadow-[0_24px_64px_rgba(74,63,53,0.28)] p-7 sm:p-8 text-center space-y-5">
+            <div className="mx-auto w-16 h-16 rounded-full bg-[#E8DCC8] border-2 border-[#C9A86A] flex items-center justify-center">
+              <CheckCircle2 className="w-9 h-9 text-[#4A3F35]" />
             </div>
 
             <div className="space-y-2.5">
-              <h2 className="font-display text-xl sm:text-2xl font-black text-[#15803D] leading-tight">
-                {isAr ? 'شكراً لك!' : 'Merci !'}
+              <h2 className="font-display text-xl sm:text-2xl font-black text-[#4A3F35] leading-tight">
+                {of.thanksTitle}
               </h2>
-              <p className="text-[14.5px] sm:text-[15px] font-medium text-[#111111]/85 leading-relaxed">
-                {isAr
-                  ? 'شكراً! تم إرسال طلبك بنجاح. سيتواصل معك فريقنا قريباً جداً عبر واتساب لتأكيد طلبك. شكراً لثقتك - MOTORXIA OIL'
-                  : 'Merci! Votre demande a été envoyée avec succès. Notre équipe vous contactera très vite sur WhatsApp pour confirmer votre commande. Merci pour votre confiance - MOTORXIA OIL'}
+              <p className="text-[14.5px] sm:text-[15px] font-medium text-[#8A7A6B] leading-relaxed">
+                {of.thanksBody}
               </p>
             </div>
 
@@ -890,7 +864,7 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
               <button
                 type="button"
                 onClick={handleConfirmReset}
-                className="w-full h-[48px] px-8 rounded-[12px] bg-[#16A34A] hover:bg-[#15803D] text-white text-[16px] font-bold cursor-pointer shadow-[0_10px_24px_rgba(22,163,74,0.32)] hover:-translate-y-[1px] transition-all duration-200"
+                className="w-full h-[48px] px-8 rounded-full bg-[#4A3F35] hover:bg-[#A67C52] text-white text-[16px] font-bold cursor-pointer shadow-[0_10px_24px_rgba(74,63,53,0.22)] hover:-translate-y-[1px] transition-all duration-200"
               >
                 OK
               </button>
@@ -899,12 +873,10 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                 href={submittedWa}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 text-xs font-bold text-[#0A439C] hover:underline pt-1"
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-[#25D366] hover:bg-[#1EBE57] text-white text-xs font-bold shadow-sm transition-colors mt-1"
               >
-                <MessageCircle className="w-3.5 h-3.5 text-[#25D366]" />
-                <span>
-                  {isAr ? 'فتح واتساب مرة أخرى' : 'Ouvrir WhatsApp à nouveau'}
-                </span>
+                <MessageCircle className="w-3.5 h-3.5 text-white shrink-0" />
+                <span>{of.openWaAgain}</span>
               </a>
             </div>
           </div>

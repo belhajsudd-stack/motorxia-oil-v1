@@ -13,32 +13,32 @@ export const ShopHero: React.FC<ShopHeroProps> = ({ onExploreProducts }) => {
 
   return (
     <section
-      aria-label="MOTORXIA OIL Marrakech"
-      className="relative overflow-hidden bg-[linear-gradient(125deg,#FFFFFF_0%,#F8F9FA_34%,#E5EFF7_68%,#BBD2E4_100%)] text-[#111111] border-b border-[#44739D]/20"
+      aria-label="STE BELHAJ SUD Marrakech"
+      className="relative overflow-hidden bg-[#E8DCC8] text-[#4A3F35] border-b border-[#D9D9D9]"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_54%_68%_at_75%_45%,rgba(255,255,255,0.92)_0%,rgba(68,115,157,0.18)_58%,rgba(255,255,255,0)_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_54%_68%_at_75%_45%,rgba(255,255,240,0.92)_0%,rgba(255,255,255,0.45)_58%,rgba(232,220,200,0)_100%)]"
       />
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 lg:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           {/* Copy Column */}
           <div className="lg:col-span-7 text-center lg:text-start">
-            <p className="text-xs sm:text-sm font-semibold text-[#44739D] tracking-wide mb-3">
+            <p className="inline-block px-3.5 py-1.5 rounded-full bg-[#FFFFFF] border border-[#D9D9D9] text-xs sm:text-sm font-semibold text-[#4A3F35] tracking-wide mb-3 shadow-sm">
               Marrakech · Maroc · Paiement à la livraison
             </p>
 
-            <h1 className="font-ar text-[clamp(2rem,4.6vw,3.4rem)] font-extrabold leading-[1.15] text-[#0A439C] text-balance">
+            <h1 className="font-ar text-[clamp(2rem,4.6vw,3.4rem)] font-extrabold leading-[1.15] text-[#4A3F35] text-balance">
               <span className="block" dir="rtl">
-                زيت المحركات الأصلي
+                زيت المحركات <span className="text-[#C9A86A]">الأصلي</span>
               </span>
-              <span className="block font-display text-[clamp(1.5rem,3vw,2.35rem)] font-bold text-[#0A439C] mt-1.5">
-                Livraison Rapide à Marrakech
+              <span className="block font-display text-[clamp(1.5rem,3vw,2.35rem)] font-bold text-[#4A3F35] mt-1.5">
+                Livraison Rapide à <span className="text-[#C9A86A]">Marrakech</span>
               </span>
             </h1>
 
-            <p className="mt-4 text-base sm:text-lg text-[#111111]/80 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            <p className="mt-4 text-base sm:text-lg text-[#8A7A6B] max-w-xl mx-auto lg:mx-0 leading-relaxed">
               Huiles moteur originales 100% garanties. Commandez en 30 secondes
               et payez à la réception.
             </p>
@@ -47,30 +47,30 @@ export const ShopHero: React.FC<ShopHeroProps> = ({ onExploreProducts }) => {
               <button
                 type="button"
                 onClick={onExploreProducts}
-                className="inline-flex items-center gap-2 bg-[linear-gradient(135deg,#FFB300_0%,#FFC107_50%,#FFD54F_100%)] text-[#0A0F1E] font-bold text-[16px] leading-none h-[48px] px-[28px] py-[14px] rounded-[12px] shadow-[0_10px_26px_rgba(255,179,0,0.38)] hover:brightness-105 hover:-translate-y-[2px] hover:shadow-[0_14px_32px_rgba(255,179,0,0.5)] transition-all duration-200 cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-2 bg-[#4A3F35] hover:bg-[#A67C52] text-white font-bold text-[16px] leading-none h-[48px] px-[28px] py-[14px] rounded-full shadow-[0_10px_26px_rgba(74,63,53,0.22)] hover:-translate-y-[2px] hover:shadow-[0_14px_32px_rgba(166,124,82,0.32)] transition-all duration-200 cursor-pointer whitespace-nowrap"
               >
                 <span>Commander · شوف المنتجات</span>
-                <ArrowDown className="w-4 h-4 text-[#0A0F1E] shrink-0" />
+                <ArrowDown className="w-4 h-4 text-[#C9A86A] shrink-0" />
               </button>
 
               <a
                 href={waUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1FB858] text-white font-bold text-[16px] leading-none h-[48px] px-[24px] py-[14px] rounded-[12px] shadow-[0_8px_22px_rgba(37,211,102,0.32)] hover:-translate-y-[2px] transition-all duration-200 whitespace-nowrap"
+                className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1EBE57] text-white font-bold text-[16px] leading-none h-[48px] px-[24px] py-[14px] rounded-full shadow-[0_8px_22px_rgba(37,211,102,0.28)] hover:-translate-y-[2px] transition-all duration-200 whitespace-nowrap"
               >
-                <MessageCircle className="w-4 h-4 shrink-0" />
+                <MessageCircle className="w-4 h-4 shrink-0 text-white" />
                 <span>Commander WhatsApp</span>
               </a>
             </div>
 
-            <div className="mt-7 pt-5 border-t border-[#44739D]/20 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm text-[#111111]/80">
+            <div className="mt-7 pt-5 border-t border-[#D9D9D9] flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm text-[#4A3F35]">
               <span className="inline-flex items-center gap-2">
-                <Truck className="w-4 h-4 text-[#0A439C] shrink-0" />
+                <Truck className="w-4 h-4 text-[#C9A86A] shrink-0" />
                 <span>Marrakech 2 – 4h · Maroc 24 – 48h</span>
               </span>
               <span className="inline-flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-[#0A439C] shrink-0" />
+                <ShieldCheck className="w-4 h-4 text-[#C9A86A] shrink-0" />
                 <span>Produits 100% Originaux</span>
               </span>
             </div>
@@ -82,13 +82,13 @@ export const ShopHero: React.FC<ShopHeroProps> = ({ onExploreProducts }) => {
               src="/assets/motorxia/catalogue-10w40.png"
               alt="MOTORXIA OIL 10W40 5L"
               referrerPolicy="no-referrer"
-              className="w-40 sm:w-52 lg:w-56 h-auto object-contain drop-shadow-[0_24px_28px_rgba(68,115,157,0.22)] select-none"
+              className="w-40 sm:w-52 lg:w-56 h-auto object-contain drop-shadow-[0_24px_28px_rgba(74,63,53,0.18)] select-none"
             />
             <img
               src="/assets/motorxia/catalogue-20w50.png"
               alt="MOTORXIA OIL 20W50 5L"
               referrerPolicy="no-referrer"
-              className="w-36 sm:w-44 lg:w-48 h-auto object-contain drop-shadow-[0_24px_28px_rgba(68,115,157,0.22)] select-none -ml-6 sm:-ml-8"
+              className="w-36 sm:w-44 lg:w-48 h-auto object-contain drop-shadow-[0_24px_28px_rgba(74,63,53,0.18)] select-none -ml-6 sm:-ml-8"
             />
           </div>
         </div>

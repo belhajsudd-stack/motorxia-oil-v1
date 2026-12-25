@@ -4,5 +4,5 @@ export interface BrandItem {
 }
 
 export const brands: BrandItem[] = [
-  { name: 'MOTORXIA OIL', logo: '/assets/motorxia/logo-nobg.png' },
+  { name: 'MOTORXIA OIL', logo: '/assets/aistudio/WhatsApp_Image_2026-12-18_at_17.10.00_1d1788c6.jpeg' },
 ];
