@@ -176,6 +176,29 @@
   -webkit-backface-visibility: hidden;
 }
 
+.header-fade-mask {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.85) 16%,
+    rgba(0, 0, 0, 0.70) 32%,
+    rgba(0, 0, 0, 0.52) 48%,
+    rgba(0, 0, 0, 0.35) 66%,
+    rgba(0, 0, 0, 0.16) 84%,
+    transparent 100%
+  ) !important;
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.85) 16%,
+    rgba(0, 0, 0, 0.70) 32%,
+    rgba(0, 0, 0, 0.52) 48%,
+    rgba(0, 0, 0, 0.35) 66%,
+    rgba(0, 0, 0, 0.16) 84%,
+    transparent 100%
+  ) !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

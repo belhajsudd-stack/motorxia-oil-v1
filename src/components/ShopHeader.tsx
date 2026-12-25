@@ -45,7 +45,11 @@ export const ShopHeader: React.FC<ShopHeaderProps> = ({
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full max-w-full h-[64px] xl:h-[72px] bg-[#FFFFF0]/95 backdrop-blur-md border-b border-[#D9D9D9]">
+    <header className="sticky top-0 z-40 w-full max-w-full h-[64px] xl:h-[72px]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[#FFFFF0]/95 backdrop-blur-md header-fade-mask"
+      />
       <div className="relative z-10 w-full max-w-[1360px] h-full mx-auto px-4 sm:px-[24px] flex items-center justify-between gap-3 xl:gap-6">
         {/* Zone 1: Company Brand Mark */}
         <button
