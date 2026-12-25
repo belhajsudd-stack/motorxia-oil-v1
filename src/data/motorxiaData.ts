@@ -25,6 +25,7 @@ export interface ShopProduct {
   catalogBadge?: string;
   bullets: string[];
   bulletsAr: string[];
+  bulletsEn?: string[];
   performance: string;
   viscosityGrades: string;
   sizes: string[];
@@ -37,12 +38,14 @@ export interface ShopProduct {
   image: string;
   descriptionFr: string;
   descriptionAr: string;
+  descriptionEn?: string;
 }
 
 export interface CityOption {
   id: string;
   labelFr: string;
   labelAr: string;
+  labelEn: string;
   fee: number;
   eta: string;
 }
@@ -569,14 +572,247 @@ export const PILLARS = [
 ];
 
 export const CITY_OPTIONS: CityOption[] = [
-  { id: 'marrakech-express', labelFr: 'Marrakech centre', labelAr: 'مراكش الوسط', fee: 20, eta: '2 – 4h' },
-  { id: 'marrakech-free', labelFr: 'Marrakech centre (Retrait)', labelAr: 'مراكش الوسط (استلام)', fee: 0, eta: 'Immédiat' },
-  { id: 'hors-marrakech', labelFr: 'Outside Marrakech', labelAr: 'خارج مراكش', fee: 50, eta: '24h' },
-  { id: 'casablanca', labelFr: 'Casablanca', labelAr: 'الدار البيضاء', fee: 100, eta: '24 – 48h' },
-  { id: 'agadir', labelFr: 'Agadir', labelAr: 'أكادير', fee: 100, eta: '24h' },
-  { id: 'tanger', labelFr: 'Tanger', labelAr: 'طنجة', fee: 150, eta: '48h' },
-  { id: 'fes', labelFr: 'Fès', labelAr: 'فاس', fee: 150, eta: '48h' },
+  { id: 'marrakech-express', labelFr: 'Marrakech centre', labelAr: 'مراكش الوسط', labelEn: 'Marrakech center', fee: 20, eta: '2 – 4h' },
+  { id: 'marrakech-free', labelFr: 'Marrakech centre (Retrait)', labelAr: 'مراكش الوسط (استلام)', labelEn: 'Marrakech center (Pickup)', fee: 0, eta: 'Immédiat' },
+  { id: 'hors-marrakech', labelFr: 'Hors Marrakech', labelAr: 'خارج مراكش', labelEn: 'Outside Marrakech', fee: 50, eta: '24h' },
+  { id: 'casablanca', labelFr: 'Casablanca', labelAr: 'الدار البيضاء', labelEn: 'Casablanca', fee: 100, eta: '24 – 48h' },
+  { id: 'agadir', labelFr: 'Agadir', labelAr: 'أكادير', labelEn: 'Agadir', fee: 100, eta: '24h' },
+  { id: 'tanger', labelFr: 'Tanger', labelAr: 'طنجة', labelEn: 'Tangier', fee: 150, eta: '48h' },
+  { id: 'fes', labelFr: 'Fès', labelAr: 'فاس', labelEn: 'Fes', fee: 150, eta: '48h' },
 ];
+
+export const PRODUCT_EN_COPY: Record<
+  string,
+  { tagline: string; description: string; bullets: string[] }
+> = {
+  '10w40': {
+    tagline: 'High-performance gasoline and diesel engine oil',
+    description:
+      'High-performance synthetic/semi-synthetic engine oil for gasoline and diesel passenger vehicles. Ensures easy cold starts, optimal fuel economy, and extended drain intervals.',
+    bullets: [
+      'Maximum protection and superior performance',
+      'For all gasoline and diesel passenger cars',
+      'Fuel economy and extended oil change intervals',
+      'Catalytic converter compatible',
+    ],
+  },
+  '5w30': {
+    tagline: 'Next-generation gasoline engine oil',
+    description:
+      'Low-emission next-generation engine oil compliant with API SP ACEA C2/C3. Ideal for modern engines fitted with catalytic converters or particulate filters.',
+    bullets: [
+      'Long-drain stability and consistent performance',
+      'Maximum protection for modern vehicles',
+      'Low emissions and catalytic converter safe',
+      'Improved fuel economy and longer intervals',
+    ],
+  },
+  '20w50': {
+    tagline: 'Modern and classic diesel engine oil',
+    description:
+      'High-temperature multigrade engine oil recommended for older engines, taxis, and long journeys in hot climates. Excellent resistance to oil evaporation.',
+    bullets: [
+      'Stable viscosity with virgin base oil',
+      'Maximum protection for older and modern diesel engines',
+      'Low emissions and strong performance',
+      'Suited for all driving conditions',
+    ],
+  },
+  '15w40': {
+    tagline: 'Extended-drain high-performance diesel engine oil',
+    description:
+      'High-performance diesel engine oil developed for commercial vehicles, heavy trucks, and intensive fleet operations.',
+    bullets: [
+      'Shear-stable viscosity with virgin base oil',
+      'Excellent performance for diesel fleets and trucks',
+      'Extended engine life on long hauls',
+      'Low-emission formulation with extended drain intervals',
+    ],
+  },
+  sae40: {
+    tagline: 'Monograde oil for heavy-duty & stationary engines',
+    description:
+      'Monograde engine oil formulated for heavy commercial vehicles and stationary diesel engines operating under severe conditions.',
+    bullets: [
+      'General transport, quarries, earthmoving & construction',
+      'Naturally aspirated and lightly turbocharged diesel engines',
+      'Compliant with API CH-4 for stationary engines',
+      'Moderate to severe operating conditions',
+    ],
+  },
+  hd50: {
+    tagline: 'Monograde oil for diesel engines',
+    description:
+      'SAE 50 monograde oil formulated for demanding diesel and gasoline engines, delivering strong thermal protection under heavy loads.',
+    bullets: [
+      'Developed for classic cars and light trucks',
+      'Suitable for select heavy-duty truck engines',
+      'Economical lubrication with standard drain intervals',
+      'Proven reliability in daily operation',
+    ],
+  },
+  atf: {
+    tagline: 'High-performance automatic transmission fluid',
+    description:
+      'Modern automatic transmission fluid specification ensuring smooth gear shifts, improved efficiency, and extended drain intervals.',
+    bullets: [
+      'Smoother gear shifts and reduced vibrations',
+      'For 2006+ vehicles (including Hydra-Matic)',
+      'Excellent heat and oxidation stability',
+      'Backward compatible with Dexron-III (H), IIE, IIF',
+    ],
+  },
+  graisse: {
+    tagline: 'Water-resistant multi-purpose grease',
+    description:
+      'High-quality calcium soap multi-purpose grease offering strong water resistance for automotive and industrial applications.',
+    bullets: [
+      'High-quality calcium soap base',
+      'Good resistance to water and moisture',
+      'General-purpose lubrication applications',
+      'Humid environments at moderate temperatures',
+    ],
+  },
+  'graisse-ep3': {
+    tagline: 'Heavy-load & anti-wear multi-purpose grease',
+    description:
+      'Formulated with high-quality calcium soap and EP3 additives for reinforced wear protection under heavy loads.',
+    bullets: [
+      'Calcium soap with Extreme Pressure (EP3) additives',
+      'High load capacity and anti-wear protection',
+      'Good water resistance',
+      'Humid environments at moderate temperatures',
+    ],
+  },
+  'graisse-ep2': {
+    tagline: 'Smooth extreme-pressure multi-purpose grease',
+    description:
+      'Smooth buttery multi-purpose grease with extreme-pressure EP2 additives for durable protection in humid environments.',
+    bullets: [
+      'Smooth butter-like texture with EP2 additives',
+      'Good resistance to water and moisture',
+      'Enhanced load-carrying capacity',
+      'Extra protection against wear',
+    ],
+  },
+  '10w40-200l': {
+    tagline: 'Industrial drum for workshops and fleets',
+    description:
+      'Professional 200L drum format built for garages, oil-change stations, and fleet managers demanding reliability and cost efficiency.',
+    bullets: [
+      'Performance exceeding API SN requirements',
+      'Maximum protection for catalyst-equipped engines',
+      'Fuel economy and extended oil change intervals',
+      'Compatible with unleaded gasoline and diesel',
+    ],
+  },
+  'hydraulics-iso-vg': {
+    tagline: 'Industrial & mobile hydraulic systems fluid',
+    description:
+      'Premium hydraulic fluid range designed for industrial systems and mobile equipment operating under high pressure.',
+    bullets: [
+      'Excellent anti-wear protection for pumps',
+      'Inhibitors against corrosion and water',
+      'Long hydraulic fluid service life',
+      'Reliable high-pressure operation',
+    ],
+  },
+  '5w40-prime': {
+    tagline: 'Extreme-protection synthetic engine oil',
+    description:
+      'MOTORXIA PRIME 5W-40 synthetic engine oil engineered to deliver maximum protection for modern gasoline and diesel engines.',
+    bullets: [
+      'High thermal stability synthetic formula',
+      'Maximum protection for modern gasoline & diesel',
+      'Enhanced engine cleanliness and low wear',
+      'Extended oil change intervals',
+    ],
+  },
+  '10w50': {
+    tagline: 'High-temperature oil for intensive driving',
+    description:
+      'MOTORXIA 10W-50 provides extreme high-temperature protection for demanding gasoline engines, sporty driving, and hot climates.',
+    bullets: [
+      'Ultra-resistant lubricating film at high temperatures',
+      'Ideal for sporty engines and hot climates',
+      'Shear-resistant with reduced oil consumption',
+      'Compliant with API SP · JASO MA2',
+    ],
+  },
+  '80w90': {
+    tagline: 'Extreme-pressure oil for manual gearboxes & axles',
+    description:
+      'MOTORXIA 80W-90 gear and axle oil compliant with API GL-5 EP for durable protection of manual transmissions under heavy loads.',
+    bullets: [
+      'Extreme-pressure (EP) gear protection',
+      'Smooth and quiet gear shifting',
+      'High oxidation and shear resistance',
+      'For manual gearboxes, axles, and differentials',
+    ],
+  },
+  coolant: {
+    tagline: 'Ready-to-use radiator protection formula',
+    description:
+      'Ready-to-use MOTORXIA OIL coolant providing optimal protection against overheating, corrosion, and scale buildup.',
+    bullets: [
+      'Durable protection against engine overheating',
+      'Anti-corrosion and anti-scale radiator protection',
+      'Ready-to-use formula, no dilution needed',
+      'Compatible with gasoline and diesel vehicles',
+    ],
+  },
+};
+
+export const PRODUCT_AR_TAGLINES: Record<string, string> = {
+  '10w40': 'زيت محرك عالي الأداء للبنزين والديزل',
+  '5w30': 'زيت محرك بنزين من الجيل الجديد',
+  '20w50': 'زيت محرك ديزل حديث وكلاسيكي',
+  '15w40': 'زيت محرك ديزل عالي الأداء بفترات تغيير طويلة',
+  sae40: 'زيت أحادي الدرجة للمركبات الثقيلة والمحركات الثابتة',
+  hd50: 'زيت أحادي الدرجة لمحركات الديزل',
+  atf: 'سائل عالي الأداء لناقل الحركة الأوتوماتيكي',
+  graisse: 'شحم متعدد الاستعمالات مقاوم للماء',
+  'graisse-ep3': 'شحم للأحمال العالية ومقاومة التآكل',
+  'graisse-ep2': 'شحم ناعم للضغط العالي متعدد الاستعمالات',
+  '10w40-200l': 'برميل صناعي للكراجات والأساطيل',
+  'hydraulics-iso-vg': 'سائل لأنظمة الهيدروليك الصناعية والمتنقلة',
+  '5w40-prime': 'زيت محرك اصطناعي بحماية قصوى',
+  '10w50': 'زيت للحرارة العالية والقيادة المكثفة',
+  '80w90': 'زيت ضغط عالٍ لعلب السرعة اليدوية والمحاور',
+  coolant: 'تركيبة جاهزة للاستعمال لحماية الرادياتير',
+};
+
+export function getProductBullets(product: ShopProduct, lang: Language): string[] {
+  if (lang === 'ar') return product.bulletsAr;
+  if (lang !== 'fr') {
+    return product.bulletsEn ?? PRODUCT_EN_COPY[product.id]?.bullets ?? product.bullets;
+  }
+  return product.bullets;
+}
+
+export function getProductDescription(product: ShopProduct, lang: Language): string {
+  if (lang === 'ar') return product.descriptionAr;
+  if (lang !== 'fr') {
+    return (
+      product.descriptionEn ??
+      PRODUCT_EN_COPY[product.id]?.description ??
+      product.descriptionFr
+    );
+  }
+  return product.descriptionFr;
+}
+
+export function getProductTagline(product: ShopProduct, lang: Language): string {
+  if (lang === 'ar') return PRODUCT_AR_TAGLINES[product.id] ?? product.tagline;
+  if (lang !== 'fr') return PRODUCT_EN_COPY[product.id]?.tagline ?? product.tagline;
+  return product.tagline;
+}
+
+export function getCityLabel(city: CityOption, lang: Language): string {
+  if (lang === 'ar') return city.labelAr;
+  if (lang === 'fr') return city.labelFr;
+  return city.labelEn;
+}
 
 export function formatMAD(amount: number): string {
   return `${Math.round(amount).toLocaleString('fr-FR')} DH`;

@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { Menu, MessageCircle, ScanBarcode, ShoppingCart, X } from 'lucide-react';
-import { Language, STORE_INFO, buildWhatsAppUrl } from '../data/motorxiaData';
+import { Language, buildWhatsAppUrl } from '../data/motorxiaData';
 import { getTranslations, isRtlLanguage } from '../i18n/translations';
 import { LanguageSelector } from './LanguageSelector';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface ShopHeaderProps {
   lang: Language;
@@ -45,9 +46,7 @@ export const ShopHeader: React.FC<ShopHeaderProps> = ({
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const waUrl = buildWhatsAppUrl(
-    `Salam ${STORE_INFO.brand}, je souhaite des informations sur vos huiles moteur.`
-  );
+  const waUrl = buildWhatsAppUrl(t.extra.whatsappGreeting);
 
   const closeAndRun = (fn: () => void) => {
     setMobileMenuOpen(false);
@@ -81,7 +80,7 @@ export const ShopHeader: React.FC<ShopHeaderProps> = ({
 
         {/* Zone 2: Desktop Single-Line Navigation */}
         <nav
-          aria-label="Navigation principale"
+          aria-label={t.nav.menu}
           className="hidden xl:flex items-center gap-[28px] text-[15px] font-semibold text-[#4A3F35]"
         >
           <button
@@ -179,6 +178,9 @@ export const ShopHeader: React.FC<ShopHeaderProps> = ({
           <div className="hidden xl:flex items-center shrink-0">
             <LanguageSelector lang={lang} onSelectLang={onSelectLang} variant="desktop" />
           </div>
+
+          {/* PWA Install Button (compact icon on xl, icon+label on 2xl) */}
+          <PWAInstallButton lang={lang} variant="header" />
 
           {/* WhatsApp */}
           <a
@@ -281,6 +283,8 @@ export const ShopHeader: React.FC<ShopHeaderProps> = ({
               <ScanBarcode className="w-4 h-4 text-[#C9A86A] shrink-0" />
               <span>{t.nav.scanner}</span>
             </button>
+
+            <PWAInstallButton lang={lang} variant="menu" />
 
             <div>
               <p className="text-[10px] font-bold uppercase tracking-wider text-[#C9A86A] mb-1.5">

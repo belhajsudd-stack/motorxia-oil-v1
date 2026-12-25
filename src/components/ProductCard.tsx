@@ -1,6 +1,11 @@
 import React from 'react';
 import { Check, Plus } from 'lucide-react';
-import { Language, ShopProduct } from '../data/motorxiaData';
+import {
+  Language,
+  ShopProduct,
+  getProductBullets,
+  getProductTagline,
+} from '../data/motorxiaData';
 import { getTranslations, isRtlLanguage } from '../i18n/translations';
 
 interface ProductCardProps {
@@ -18,7 +23,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 }) => {
   const isAr = isRtlLanguage(lang);
   const t = getTranslations(lang);
-  const bullets = (isAr ? product.bulletsAr : product.bullets).slice(0, 4);
+  const bullets = getProductBullets(product, lang).slice(0, 4);
+  const tagline = getProductTagline(product, lang);
+  const promoLabel = product.promoTag
+    ? t.extra.promoTags[product.promoTag] ?? product.promoTag
+    : null;
   const defaultSize = product.sizes[0] ?? '4L';
 
   return (
@@ -39,9 +48,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         aria-label={product.name}
         className="relative w-full h-48 sm:h-52 rounded-[14px] bg-[#FFFFFF] border border-[#D9D9D9] flex items-center justify-center p-3 cursor-pointer overflow-hidden"
       >
-        {product.promoTag && (
+        {promoLabel && (
           <span className="absolute top-2.5 start-2.5 z-10 px-2.5 py-1 rounded-full bg-[#2B2B2B] text-[#C9A86A] text-[9px] font-black uppercase tracking-wider shadow-sm">
-            {product.promoTag}
+            {promoLabel}
           </span>
         )}
         <img
@@ -68,7 +77,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       </p>
 
       <p className="mt-1.5 text-xs text-[#8A7A6B] leading-relaxed line-clamp-2 min-h-[36px]">
-        {product.tagline}
+        {tagline}
       </p>
 
       {/* 4 Champagne Gold Check Benefits */}

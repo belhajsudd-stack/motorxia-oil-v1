@@ -1,6 +1,7 @@
 import React from 'react';
 import { Language, STORE_INFO } from '../data/motorxiaData';
 import { getTranslations } from '../i18n/translations';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface ShopFooterProps {
   lang: Language;
@@ -97,17 +98,21 @@ export const ShopFooter: React.FC<ShopFooterProps> = ({
             <p className="text-[#4A3F35]/80">{t.common.hours}</p>
             <a
               href={`tel:+${STORE_INFO.whatsappNumber}`}
-              className="block pt-1 text-[#A67C52] hover:text-[#4A3F35] hover:underline font-tabular font-bold"
+              dir="ltr"
+              className="inline-block pt-1 text-[#A67C52] hover:text-[#4A3F35] hover:underline font-tabular font-bold"
             >
               {STORE_INFO.phoneDisplay}
             </a>
+            <div className="pt-3">
+              <PWAInstallButton lang={lang} variant="footer" />
+            </div>
           </div>
         </div>
       </div>
 
       <div className="border-t border-[#C9A86A]/40">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#4A3F35]/85 font-medium text-center sm:text-start">
-          <p>© STE BELHAJ SUD - {lang === 'ar' ? 'جميع الحقوق محفوظة' : 'Tous droits réservés'}</p>
+          <p>© STE BELHAJ SUD — {t.footer.rights}</p>
           <p>{t.footer.location}</p>
         </div>
       </div>

@@ -103,6 +103,7 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
 }) => {
   const isAr = isRtlLanguage(lang);
   const t = getTranslations(lang);
+  const vx = t.extra.verifyExtra;
   const cleanCode = code.trim();
   const [menuOpen, setMenuOpen] = useState(false);
   const [showAllSpecs, setShowAllSpecs] = useState(false);
@@ -272,15 +273,15 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
   const directionsUrl = verifiedData?.storeMapUrl || DEFAULT_DIRECTIONS_URL;
 
   const whatsappMessage = verifiedData
-    ? `Salam ${STORE_INFO.brand}, j'ai vérifié le produit ${verifiedData.name} (Code : ${cleanCode}). Je souhaite plus d'informations.`
+    ? `${t.extra.orderForm.waGreeting} ${STORE_INFO.brand}, ${t.extra.whatsappVerifyChecked} ${verifiedData.name} (${t.extra.whatsappVerifyCode} : ${cleanCode}).`
     : cleanCode
-      ? `Salam ${STORE_INFO.brand}, je souhaite vérifier le code QR produit : ${cleanCode}.`
-      : `Salam ${STORE_INFO.brand}, je souhaite vérifier l'authenticité d'un produit MOTORXIA OIL.`;
+      ? `${t.extra.orderForm.waGreeting} ${STORE_INFO.brand}, ${t.extra.whatsappVerifyGeneric} (${t.extra.whatsappVerifyCode} : ${cleanCode})`
+      : `${t.extra.orderForm.waGreeting} ${STORE_INFO.brand}, ${t.extra.whatsappVerifyGeneric}`;
 
   const waUrl = buildWhatsAppUrl(whatsappMessage);
 
   const reportCounterfeitUrl = buildWhatsAppUrl(
-    `Salam ${STORE_INFO.brand}, je souhaite SIGNALER UNE CONTREFAÇON détectée lors du scan QR.\nCode scanné : ${cleanCode || 'N/A'}`
+    `${t.extra.orderForm.waGreeting} ${STORE_INFO.brand}, ${t.extra.whatsappReportFake}\n${t.extra.whatsappVerifyCode} : ${cleanCode || 'N/A'}`
   );
 
   // Full RED error screen (white background + red top bar) when the scanned code is invalid
@@ -308,8 +309,8 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
                 <span className="block font-display text-[16px] sm:text-[19px] font-black italic tracking-[0.04em] text-[#FF6B00] whitespace-nowrap">
                   MOTORXIA OIL
                 </span>
-                <span className="block text-[9px] sm:text-[10px] font-bold text-[#8A7A6B] font-ar mt-0.5 text-end">
-                  زيت المحركات
+                <span className={`block text-[9px] sm:text-[10px] font-bold text-[#8A7A6B] mt-0.5 text-end ${isAr ? 'font-ar' : ''}`}>
+                  {t.extra.brandOilSubtitle}
                 </span>
               </div>
             </button>
@@ -436,7 +437,7 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
                   📸
                 </span>
                 <span className={isAr ? 'font-ar' : ''}>
-                  {isAr ? 'مسح منتج آخر' : 'Scanner un autre produit'}
+                  {vx.scanAnother}
                 </span>
               </button>
 
@@ -448,7 +449,7 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
               >
                 <RotateCcw className="w-4 h-4 shrink-0 text-[#C9A86A]" />
                 <span className={isAr ? 'font-ar' : ''}>
-                  {isAr ? 'إعادة المحاولة برمز آخر' : 'Réessayer avec un autre code'}
+                  {vx.retryAnotherCode}
                 </span>
               </button>
 
@@ -462,7 +463,7 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
                     htmlFor="retry-verify-code"
                     className={`block text-[11px] font-bold uppercase tracking-[0.14em] text-[#4A3F35] ${isAr ? 'font-ar tracking-normal' : ''}`}
                   >
-                    {isAr ? 'أدخل الرمز الجديد' : 'Nouveau code de vérification'}
+                    {vx.newCodeLabel}
                   </label>
                   <div className="flex flex-col sm:flex-row gap-2.5">
                     <input
@@ -492,7 +493,7 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
                   onClick={onVisitWebsite}
                   className={`inline-flex items-center justify-center py-1 px-2 text-[13px] font-semibold text-[#4A3F35] hover:text-[#A67C52] hover:underline cursor-pointer transition-colors ${isAr ? 'font-ar' : ''}`}
                 >
-                  {isAr ? 'العودة إلى الرئيسية' : "Retour à l'accueil"}
+                  {vx.backHome}
                 </button>
               </div>
 
@@ -566,8 +567,8 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
               <span className="block font-display text-[16px] sm:text-[19px] font-black italic tracking-[0.04em] text-[#FF6B00] whitespace-nowrap">
                 MOTORXIA OIL
               </span>
-              <span className="block text-[9px] sm:text-[10px] font-bold text-[#8A7A6B] font-ar mt-0.5 text-end">
-                زيت المحركات
+              <span className={`block text-[9px] sm:text-[10px] font-bold text-[#8A7A6B] mt-0.5 text-end ${isAr ? 'font-ar' : ''}`}>
+                {t.extra.brandOilSubtitle}
               </span>
             </div>
           </button>
@@ -660,7 +661,7 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
                     📸
                   </span>
                   <span className={isAr ? 'font-ar' : ''}>
-                    {isAr ? 'مسح منتج آخر' : 'Scanner un autre produit'}
+                    {vx.scanAnother}
                   </span>
                 </button>
 
@@ -670,7 +671,7 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
                     onClick={onVisitWebsite}
                     className={`inline-flex items-center justify-center py-1 px-2 text-[13px] font-semibold text-[#4A3F35] hover:text-[#A67C52] hover:underline cursor-pointer transition-colors ${isAr ? 'font-ar' : ''}`}
                   >
-                    {isAr ? 'العودة إلى الرئيسية' : "Retour à l'accueil"}
+                    {vx.backHome}
                   </button>
                 </div>
               </div>
@@ -727,7 +728,7 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
                   <div className="flex flex-col items-center justify-center text-[#C9A86A] gap-1">
                     <Package className="w-8 h-8" />
                     <span className="text-[8px] font-bold uppercase tracking-wider text-[#4A3F35]">
-                      Site 2
+                      {vx.site2Badge}
                     </span>
                   </div>
                 )}
@@ -772,15 +773,15 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
 
                 <div className="mt-2 space-y-0.5 text-[10.5px] leading-tight text-[#8A7A6B] font-mono">
                   <p>
-                    <span className="text-[#8A7A6B] font-sans">Réf : </span>
+                    <span className="text-[#8A7A6B] font-sans">{vx.refLabel} : </span>
                     <span className="text-[#4A3F35] font-semibold">{verifiedData?.ref || '—'}</span>
                   </p>
                   <p>
-                    <span className="text-[#8A7A6B] font-sans">Lot : </span>
+                    <span className="text-[#8A7A6B] font-sans">{vx.lotLabel} : </span>
                     <span className="text-[#4A3F35] font-semibold">{verifiedData?.lot || '—'}</span>
                   </p>
                   <p>
-                    <span className="text-[#8A7A6B] font-sans">EXP : </span>
+                    <span className="text-[#8A7A6B] font-sans">{vx.expLabel} : </span>
                     <span className="text-[#4A3F35] font-semibold">{verifiedData?.exp || '—'}</span>
                   </p>
                 </div>
@@ -966,7 +967,7 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
                 href={directionsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Itinéraire"
+                aria-label={t.common.directions}
                 className="col-span-2 sm:col-span-1 rounded-lg overflow-hidden border border-[#D9D9D9] bg-[#E8DCC8]/40 block h-[110px] sm:h-auto sm:min-h-[78px]"
               >
                 <iframe
@@ -1032,7 +1033,7 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
                 </span>
                 <div>
                   <p className="text-[14.5px] font-black leading-tight">{t.common.officialWebsite}</p>
-                  <p className="text-[14px] font-black font-ar leading-tight mt-0.5">الموقع الرسمي</p>
+                  <p className="text-[11px] font-semibold text-[#E8DCC8] leading-tight mt-0.5">{vx.officialSubLabel}</p>
                 </div>
               </div>
               <ChevronRight className={`w-5 h-5 text-white shrink-0 ${isAr ? 'rotate-180' : ''}`} />

@@ -45,6 +45,7 @@ import { FloatingWhatsAppButton } from './components/FloatingWhatsAppButton';
 import { ScannerModal } from './components/ScannerModal';
 import { VerifyPageView } from './components/VerifyPageView';
 import { BrandsMarquee } from './components/BrandsMarquee';
+import { OfflineIndicator } from './components/OfflineIndicator';
 import {
   detectInitialLanguage,
   getTranslations,
@@ -309,7 +310,8 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = isAr ? 'rtl' : 'ltr';
-  }, [lang, isAr]);
+    document.title = t.extra.metaTitle;
+  }, [lang, isAr, t.extra.metaTitle]);
 
   useEffect(() => {
     let active = true;
@@ -903,6 +905,7 @@ export default function App() {
         onOpenVerify={handleOpenVerify}
       />
 
+      <OfflineIndicator lang={lang} />
       <FloatingWhatsAppButton lang={lang} />
     </div>
   );

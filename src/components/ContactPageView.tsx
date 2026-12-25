@@ -42,33 +42,28 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({
   const [errorMsg, setErrorMsg] = useState('');
   const [readyWaUrl, setReadyWaUrl] = useState<string | null>(null);
 
-  const directWaUrl = buildTempWhatsAppUrl(
-    'Salam STE BELHAJ SUD, je souhaite des informations sur vos produits.'
-  );
+  const directWaUrl = buildTempWhatsAppUrl(t.extra.whatsappGreeting);
+  const labels = t.extra.contactForm;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (name.trim().length < 2) {
-      setErrorMsg(
-        isAr ? 'المرجو إدخال الاسم الكامل.' : 'Veuillez saisir votre nom.'
-      );
+      setErrorMsg(labels.errName);
       return;
     }
     if (message.trim().length < 3) {
-      setErrorMsg(
-        isAr ? 'المرجو كتابة رسالتك.' : 'Veuillez écrire votre message.'
-      );
+      setErrorMsg(labels.errMessage);
       return;
     }
     setErrorMsg('');
 
     const waText = [
-      'Nouveau Message — STE BELHAJ SUD',
-      `• Nom : ${name.trim()}`,
-      email.trim() ? `• Email : ${email.trim()}` : '',
-      subject.trim() ? `• Sujet : ${subject.trim()}` : '',
+      t.extra.whatsappContactTitle,
+      `• ${t.extra.whatsappLabelName} : ${name.trim()}`,
+      email.trim() ? `• ${t.extra.whatsappLabelEmail} : ${email.trim()}` : '',
+      subject.trim() ? `• ${t.extra.whatsappLabelSubject} : ${subject.trim()}` : '',
       '',
-      `Message :`,
+      `${t.extra.whatsappLabelMessage} :`,
       message.trim(),
     ]
       .filter(Boolean)
@@ -85,25 +80,6 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-  };
-
-  const labels = {
-    formTitle: isAr ? 'إرسال رسالة' : 'Envoyer un Message',
-    namePlaceholder: isAr ? 'الاسم الكامل' : 'Nom',
-    emailPlaceholder: isAr ? 'البريد الإلكتروني' : 'Email',
-    subjectPlaceholder: isAr ? 'الموضوع' : 'Sujet',
-    messagePlaceholder: isAr ? 'رسالتك...' : 'Message',
-    sendBtn: isAr ? 'إرسال' : 'Envoyer',
-    infoTitle: isAr ? 'معلومات الاتصال' : 'Contact',
-    addressTitle: isAr ? 'العنوان' : 'ADRESSE',
-    phoneTitle: isAr ? 'الهاتف' : 'TÉLÉPHONE',
-    emailTitle: isAr ? 'البريد الإلكتروني' : 'EMAIL',
-    sentTitle: isAr ? 'رسالتك جاهزة على واتساب' : 'Message prêt sur WhatsApp',
-    sentSub: isAr
-      ? 'اضغط على الزر أسفله لمتابعة المحادثة مباشرة مع فريقنا.'
-      : 'Si WhatsApp ne s’est pas ouvert automatiquement, cliquez ci-dessous pour envoyer votre message.',
-    openWaBtn: isAr ? 'فتح واتساب' : 'Ouvrir WhatsApp',
-    newMsgBtn: isAr ? 'إرسال رسالة أخرى' : 'Nouveau message',
   };
 
   return (
@@ -383,7 +359,7 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({
         {/* Clean Location Map Row */}
         <div className="mt-12 relative border border-[#D9D9D9] rounded-[24px] overflow-hidden bg-[#FFFFFF] shadow-[0_10px_32px_rgba(74,63,53,0.08)] min-h-[280px] sm:min-h-[320px]">
           <iframe
-            title="Carte Tikiouine, Agadir, Maroc"
+            title={t.extra.mapTitle}
             src={TIKIOUINE_OSM_EMBED}
             loading="lazy"
             className="absolute inset-0 w-full h-full border-0"

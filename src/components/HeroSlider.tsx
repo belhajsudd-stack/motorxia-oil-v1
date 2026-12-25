@@ -447,7 +447,7 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
               const linkedProduct =
                 products.find((p) => p.id === slide.productId) ?? products[0];
               const slideWaUrl = buildWhatsAppUrl(
-                `Salam ${STORE_INFO.brand}, je souhaite commander MOTORXIA OIL ${slide.titleMain}.`
+                `${t.extra.whatsappHeroOrder} ${slide.titleMain}.`
               );
 
               return (

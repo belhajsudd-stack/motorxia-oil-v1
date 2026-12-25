@@ -268,6 +268,112 @@ export interface SiteTranslations {
     contactTitle: string;
     location: string;
     slogan: string;
+    rights: string;
+  };
+  pwa: {
+    installBtn: string;
+    installShort: string;
+    guideTitle: string;
+    guideSub: string;
+    iosTitle: string;
+    iosStep1: string;
+    iosStep2: string;
+    iosStep3: string;
+    androidTitle: string;
+    androidStep: string;
+    desktopTitle: string;
+    desktopStep: string;
+    offline: string;
+  };
+  extra: {
+    brandOilSubtitle: string;
+    metaTitle: string;
+    whatsappGreeting: string;
+    whatsappOrderTemplate: string;
+    whatsappHeroOrder: string;
+    whatsappContactTitle: string;
+    whatsappLabelName: string;
+    whatsappLabelEmail: string;
+    whatsappLabelSubject: string;
+    whatsappLabelMessage: string;
+    whatsappVerifyChecked: string;
+    whatsappVerifyCode: string;
+    whatsappVerifyGeneric: string;
+    whatsappReportFake: string;
+    mapTitle: string;
+    promoTags: Record<string, string>;
+    typeLabels: Record<string, string>;
+    contactForm: {
+      formTitle: string;
+      namePlaceholder: string;
+      emailPlaceholder: string;
+      subjectPlaceholder: string;
+      messagePlaceholder: string;
+      sendBtn: string;
+      infoTitle: string;
+      addressTitle: string;
+      phoneTitle: string;
+      emailTitle: string;
+      sentTitle: string;
+      sentSub: string;
+      openWaBtn: string;
+      newMsgBtn: string;
+      errName: string;
+      errMessage: string;
+    };
+    orderForm: {
+      editProduct: string;
+      addProduct: string;
+      cancel: string;
+      sizeLabel: string;
+      sizeSelectedPrefix: string;
+      chooseSize: string;
+      qtyUnitHint: string;
+      qtyDecrease: string;
+      qtyIncrease: string;
+      unitOne: string;
+      unitMany: string;
+      updateBtn: string;
+      saveBtn: string;
+      savedTitle: string;
+      itemOne: string;
+      itemMany: string;
+      emptySaved: string;
+      colProduct: string;
+      colSize: string;
+      colQty: string;
+      colActions: string;
+      editAction: string;
+      deleteAction: string;
+      errSize: string;
+      errEmptyOrder: string;
+      sendWhatsAppBtn: string;
+      thanksTitle: string;
+      thanksBody: string;
+      openWaAgain: string;
+      waGreeting: string;
+      waNewOrder: string;
+      waLabelSize: string;
+      waLabelQty: string;
+      waLabelName: string;
+      waLabelPhone: string;
+      waLabelCity: string;
+      waLabelAddress: string;
+      waLabelMessage: string;
+      waClosing: string;
+      waRegards: string;
+    };
+    verifyExtra: {
+      scanAnother: string;
+      retryAnotherCode: string;
+      newCodeLabel: string;
+      backHome: string;
+      refLabel: string;
+      site2Badge: string;
+      lotLabel: string;
+      expLabel: string;
+      officialSubLabel: string;
+    };
   };
 }
 
@@ -309,7 +415,7 @@ const FR: SiteTranslations = {
     verified: 'VÉRIFIÉ',
     directions: 'Itinéraire',
     openInMaps: 'Ouvrir dans Maps',
-    officialWebsite: 'Visit Official Website',
+    officialWebsite: 'Visiter le site officiel',
     hours: 'Lun - Sam : 08h30 - 18h30',
     address: 'N°1207, Tikiouine, Agadir, Maroc',
     locationLabel: 'Tikiouine, Agadir, Maroc',
@@ -491,8 +597,8 @@ const FR: SiteTranslations = {
     downloadPdf: 'Télécharger la fiche complète (PDF)',
     priceLabel: 'Prix',
     verifiedStore: 'Point de vente vérifié',
-    requestProductFr: 'Demande du produit',
-    requestProductAr: 'طلب المنتوج',
+    requestProductFr: 'طلب المنتج',
+    requestProductAr: 'تقديم طلب مباشر',
     chatWhatsApp: 'Discuter sur WhatsApp',
     quickReply: 'Réponse rapide - Conseils & disponibilité',
     authenticityTitle: "Vérification d'authenticité",
@@ -624,14 +730,14 @@ const AR: SiteTranslations = {
       atf: { title: 'ATF', desc: 'ناقل الحركة الأوتوماتيكي و DEX-VI' },
     },
     whyLeft: [
-      'منتج أصلي 100%، موزع معتمد، ماشي سلعة مقلدة',
-      'متوفر دائما في المحل، ستوك موجود في تيكيوين، أكادير، لا انتظار',
-      'جودة ثابتة ومضمونة، جميع المعايير الدولية API, OEM, ACEA, JASO',
+      'منتج أصلي 100%، موزع معتمد.',
+      'متوفر دائماً في المحل، مخزون جاهز في تيكيوين، أكادير دون انتظار.',
+      'جودة ثابتة ومضمونة وفق المعايير الدولية API و OEM و ACEA و JASO.',
     ],
     whyRight: [
-      'تشكيلة واسعة للسيارات، الشاحنات والمركبات الوعرة Off-Road',
-      'مناسب لمناخ المغرب، حماية وأداء في الحرارة والمسافات الطويلة',
-      'ثمن مناسب وجودة عالية، أحسن قيمة مقابل الثمن',
+      'تشكيلة واسعة للسيارات والشاحنات ومركبات الطرق الوعرة.',
+      'مناسب لمناخ المغرب: حماية وأداء عالٍ في الحرارة والمسافات الطويلة.',
+      'سعر مناسب وجودة عالية، أفضل قيمة مقابل الثمن.',
     ],
     pillars: [
       { num: '01.', title: 'الجودة', desc: 'تركيبات مرخصة مطابقة لمعايير ACEA و API SN ومصنعي السيارات.' },
@@ -643,7 +749,7 @@ const AR: SiteTranslations = {
   quality: {
     eyebrow: 'التزام الجودة STE BELHAJ SUD',
     titlePrefix: 'الجودة',
-    subtitle: 'كموزع معتمد، كل منتج من MOTORXIA OIL كيضمن ليك 4 معايير واضحة قبل ما يوصل ليك.',
+    subtitle: 'كموزع معتمد، يلتزم كل منتج من MOTORXIA OIL بأربع ضمانات واضحة قبل وصوله إليك.',
     steps: [
       { title: 'منتج أصلي معتمد', desc: 'منتجات أصلية 100% مطابقة لمعايير API و ACEA و OEM و JASO العالمية.' },
       { title: 'التحقق والتتبع', desc: 'تحقق من الأصالة وتتبع كل وحدة عبر الكود بار EAN-13 ورمز QR.' },
@@ -755,7 +861,7 @@ const AR: SiteTranslations = {
     priceLabel: 'السعر',
     verifiedStore: 'نقطة بيع معتمدة',
     requestProductFr: 'Demande du produit',
-    requestProductAr: 'طلب المنتوج',
+    requestProductAr: 'Direct order form',
     chatWhatsApp: 'تواصل عبر واتساب',
     quickReply: 'رد سريع - استشارة وتوفر المنتج',
     authenticityTitle: 'التحقق من الأصالة',
@@ -767,24 +873,24 @@ const AR: SiteTranslations = {
   },
   faq: {
     eyebrow: 'إجابات سريعة',
-    title: 'الأسئلة اللي كيسولوها الناس',
-    subtitle: 'كل ما كتحتاج تعرفو على اختيار اللزوجة المناسبة، مدة تبديل الزيت، وطريقة التوصيل والأداء.',
+    title: 'الأسئلة الشائعة',
+    subtitle: 'كل ما تحتاج معرفته حول اختيار اللزوجة المناسبة، وموعد تغيير الزيت، وطريقة التوصيل والدفع.',
     items: [
       {
-        q: 'شنو الفرق بين SAE 40 و 20W50؟',
-        a: 'زيت SAE 40 أحادي الدرجة (Monograde) ومستقر في الحرارة للمحركات القديمة، أما 20W50 فهو متعدد الدرجات (Multigrade) سائل في البرد وثقيل في الحرارة.',
+        q: 'ما الفرق بين SAE 40 و 20W50؟',
+        a: 'زيت SAE 40 أحادي الدرجة ومستقر في درجات الحرارة العالية للمحركات القديمة، بينما 20W50 متعدد الدرجات يتميز بالسيولة عند التشغيل البارد والثبات عند الحرارة المرتفعة.',
       },
       {
-        q: 'شحال من مرة خاصني نبدل الزيت؟',
-        a: 'كل 5.000 كم للزيت المعدني، و10.000 كم للزيت الاصطناعي، أو كل 6 أشهر.',
+        q: 'كم مرة يجب تغيير زيت المحرك؟',
+        a: 'كل 5,000 كم للزيت المعدني، و10,000 كم للزيت الاصطناعي، أو كل 6 أشهر.',
       },
       {
-        q: 'واش كديرو التوصيل لجميع المدن؟',
-        a: 'نعم، نوصل لجميع مدن المغرب: 24-48 ساعة لأكادير ومراكش والدار البيضاء، و48-72 ساعة لباقي المدن.',
+        q: 'هل توفرون التوصيل إلى جميع المدن المغربية؟',
+        a: 'نعم، نوصل إلى جميع مدن المغرب: خلال 24 إلى 48 ساعة لأكادير ومراكش والدار البيضاء، وخلال 48 إلى 72 ساعة لباقي المدن.',
       },
       {
-        q: 'كيفاش نخلص الطلبية ديالي؟',
-        a: 'يمكن ليك تخلص كاش عند التوصيل (بعد المعاينة)، ولا عبر تحويل بنكي للطلبات الكبيرة ديال الجملة والموزعين. لا يوجد أداء عبر الإنترنت.',
+        q: 'كيف يمكنني دفع قيمة طلبي؟',
+        a: 'الدفع نقداً عند التوصيل بعد المعاينة، أو عبر التحويل البنكي لطلبات الجملة والموزعين. لا يوجد دفع عبر الإنترنت.',
       },
     ],
   },
@@ -835,7 +941,7 @@ const EN: SiteTranslations = {
     verified: 'VERIFIED',
     directions: 'Directions',
     openInMaps: 'Open in Maps',
-    officialWebsite: 'Visit Official Website',
+    officialWebsite: 'Visitar el sitio oficial',
     hours: 'Mon - Sat: 08:30 - 18:30',
     address: 'No. 1207, Tikiouine, Agadir, Morocco',
     locationLabel: 'Tikiouine, Agadir, Morocco',
@@ -1018,7 +1124,7 @@ const EN: SiteTranslations = {
     priceLabel: 'Price',
     verifiedStore: 'Verified point of sale',
     requestProductFr: 'Request product',
-    requestProductAr: 'طلب المنتوج',
+    requestProductAr: 'Pedido directo',
     chatWhatsApp: 'Chat on WhatsApp',
     quickReply: 'Fast reply - Advice & availability',
     authenticityTitle: 'Authenticity verification',
@@ -1098,7 +1204,7 @@ const ES: SiteTranslations = {
     verified: 'VERIFICADO',
     directions: 'Cómo llegar',
     openInMaps: 'Abrir en Maps',
-    officialWebsite: 'Visit Official Website',
+    officialWebsite: 'Offizielle Website besuchen',
     hours: 'Lun - Sáb: 08:30 - 18:30',
     address: 'N°1207, Tikiouine, Agadir, Marruecos',
     locationLabel: 'Tikiouine, Agadir, Marruecos',
@@ -1281,7 +1387,7 @@ const ES: SiteTranslations = {
     priceLabel: 'Precio',
     verifiedStore: 'Punto de venta verificado',
     requestProductFr: 'Solicitar producto',
-    requestProductAr: 'طلب المنتوج',
+    requestProductAr: 'Direktbestellung',
     chatWhatsApp: 'Chatear en WhatsApp',
     quickReply: 'Respuesta rápida - Consejos y disponibilidad',
     authenticityTitle: 'Verificación de autenticidad',
@@ -1361,7 +1467,7 @@ const DE: SiteTranslations = {
     verified: 'VERIFIZIERT',
     directions: 'Route',
     openInMaps: 'In Maps öffnen',
-    officialWebsite: 'Visit Official Website',
+    officialWebsite: 'Visita il sito ufficiale',
     hours: 'Mo - Sa: 08:30 - 18:30',
     address: 'Nr. 1207, Tikiouine, Agadir, Marokko',
     locationLabel: 'Tikiouine, Agadir, Marokko',
@@ -1544,7 +1650,7 @@ const DE: SiteTranslations = {
     priceLabel: 'Preis',
     verifiedStore: 'Verifizierter Händler',
     requestProductFr: 'Produkt anfragen',
-    requestProductAr: 'طلب المنتوج',
+    requestProductAr: 'Ordine diretto',
     chatWhatsApp: 'Auf WhatsApp chatten',
     quickReply: 'Schnelle Antwort - Beratung & Verfügbarkeit',
     authenticityTitle: 'Echtheitsprüfung',
@@ -1624,7 +1730,7 @@ const IT: SiteTranslations = {
     verified: 'VERIFICATO',
     directions: 'Indicazioni',
     openInMaps: 'Apri in Maps',
-    officialWebsite: 'Visit Official Website',
+    officialWebsite: 'Visitar o site oficial',
     hours: 'Lun - Sab: 08:30 - 18:30',
     address: 'N°1207, Tikiouine, Agadir, Marocco',
     locationLabel: 'Tikiouine, Agadir, Marocco',
@@ -1807,7 +1913,7 @@ const IT: SiteTranslations = {
     priceLabel: 'Prezzo',
     verifiedStore: 'Punto vendita verificato',
     requestProductFr: 'Richiedi prodotto',
-    requestProductAr: 'طلب المنتوج',
+    requestProductAr: 'Pedido direto',
     chatWhatsApp: 'Chatta su WhatsApp',
     quickReply: 'Risposta rapida - Consigli e disponibilità',
     authenticityTitle: 'Verifica autenticità',
@@ -1887,7 +1993,7 @@ const PT: SiteTranslations = {
     verified: 'VERIFICADO',
     directions: 'Direções',
     openInMaps: 'Abrir no Maps',
-    officialWebsite: 'Visit Official Website',
+    officialWebsite: 'Resmi web sitesini ziyaret et',
     hours: 'Seg - Sáb: 08:30 - 18:30',
     address: 'N°1207, Tikiouine, Agadir, Marrocos',
     locationLabel: 'Tikiouine, Agadir, Marrocos',
@@ -2070,7 +2176,7 @@ const PT: SiteTranslations = {
     priceLabel: 'Preço',
     verifiedStore: 'Ponto de venda verificado',
     requestProductFr: 'Pedir produto',
-    requestProductAr: 'طلب المنتوج',
+    requestProductAr: 'Doğrudan sipariş',
     chatWhatsApp: 'Conversar no WhatsApp',
     quickReply: 'Resposta rápida - Conselhos e disponibilidade',
     authenticityTitle: 'Verificação de autenticidade',
@@ -2375,17 +2481,405 @@ const TR: SiteTranslations = {
   },
 };
 
+type BaseTranslations = Omit<SiteTranslations, 'footer' | 'pwa' | 'extra'> & {
+  footer: Omit<SiteTranslations['footer'], 'rights'>;
+};
+
+const FR_EXTRA: Pick<SiteTranslations, 'pwa' | 'extra'> & { footerRights: string } = {
+  footerRights: 'Tous droits réservés',
+  pwa: {
+    installBtn: "Installer l'application",
+    installShort: 'Installer',
+    guideTitle: "Installer l'application",
+    guideSub: 'STE BELHAJ SUD — Accès rapide sur PC et mobile',
+    iosTitle: 'Sur iPhone / iPad (Safari)',
+    iosStep1: 'Appuyez sur le bouton Partager en bas de votre navigateur.',
+    iosStep2: 'Faites défiler et sélectionnez « Sur l’écran d’accueil ».',
+    iosStep3: 'Appuyez sur « Ajouter » en haut à droite pour installer l’icône.',
+    androidTitle: 'Sur Android (Chrome)',
+    androidStep: 'Appuyez sur le menu ⋮ en haut à droite, puis sélectionnez « Installer l’application » ou « Ajouter à l’écran d’accueil ».',
+    desktopTitle: 'Sur PC / Mac (Chrome ou Edge)',
+    desktopStep: 'Cliquez sur l’icône d’installation dans la barre d’adresse en haut à droite, puis confirmez « Installer ».',
+    offline: 'Mode hors ligne — contenu mis en cache',
+  },
+  extra: {
+    brandOilSubtitle: 'Huiles moteur',
+    metaTitle: 'MOTORXIA OIL — La puissance qui protège votre moteur',
+    whatsappGreeting: 'Salam STE BELHAJ SUD, je souhaite des informations sur vos huiles moteur.',
+    whatsappOrderTemplate: 'Je souhaite commander',
+    whatsappHeroOrder: 'je souhaite commander MOTORXIA OIL',
+    whatsappContactTitle: 'Nouveau Message — STE BELHAJ SUD',
+    whatsappLabelName: 'Nom',
+    whatsappLabelEmail: 'Email',
+    whatsappLabelSubject: 'Sujet',
+    whatsappLabelMessage: 'Message',
+    whatsappVerifyChecked: "j'ai vérifié le produit",
+    whatsappVerifyCode: 'Code',
+    whatsappVerifyGeneric: "je souhaite vérifier l'authenticité d'un produit MOTORXIA OIL.",
+    whatsappReportFake: 'je souhaite SIGNALER UNE CONTREFAÇON détectée lors du scan QR.',
+    mapTitle: 'Carte Tikiouine, Agadir, Maroc',
+    promoTags: {
+      'N°1 Vente': 'N°1 Vente',
+      Nouveau: 'Nouveau',
+      Populaire: 'Populaire',
+      Classique: 'Classique',
+    },
+    typeLabels: {
+      Synthétique: 'Synthétique',
+      'Semi-Synthétique': 'Semi-Synthétique',
+      Minérale: 'Minérale',
+      Essence: 'Essence',
+      Diesel: 'Diesel',
+      Moto: 'Moto',
+      Transmission: 'Transmission',
+      Graisse: 'Graisse',
+    },
+    contactForm: {
+      formTitle: 'Envoyer un Message',
+      namePlaceholder: 'Nom',
+      emailPlaceholder: 'Email',
+      subjectPlaceholder: 'Sujet',
+      messagePlaceholder: 'Message',
+      sendBtn: 'Envoyer',
+      infoTitle: 'Contact',
+      addressTitle: 'ADRESSE',
+      phoneTitle: 'TÉLÉPHONE',
+      emailTitle: 'EMAIL',
+      sentTitle: 'Message prêt sur WhatsApp',
+      sentSub: 'Si WhatsApp ne s’est pas ouvert automatiquement, cliquez ci-dessous pour envoyer votre message.',
+      openWaBtn: 'Ouvrir WhatsApp',
+      newMsgBtn: 'Nouveau message',
+      errName: 'Veuillez saisir votre nom.',
+      errMessage: 'Veuillez écrire votre message.',
+    },
+    orderForm: {
+      editProduct: 'Modifier le produit',
+      addProduct: 'Ajouter un produit',
+      cancel: 'Annuler',
+      sizeLabel: 'Taille / Volume',
+      sizeSelectedPrefix: 'Taille',
+      chooseSize: 'Choisir Taille / Volume',
+      qtyUnitHint: 'nombre de bidons',
+      qtyDecrease: 'Diminuer la quantité',
+      qtyIncrease: 'Augmenter la quantité',
+      unitOne: 'bidon',
+      unitMany: 'bidons',
+      updateBtn: 'Mettre à jour ce produit',
+      saveBtn: 'Enregistrer ce produit',
+      savedTitle: 'Produits enregistrés',
+      itemOne: 'produit',
+      itemMany: 'produits',
+      emptySaved: 'Aucun produit enregistré. Choisissez un produit, une taille et cliquez sur « Enregistrer ce produit ».',
+      colProduct: 'Produit',
+      colSize: 'Taille',
+      colQty: 'Quantité',
+      colActions: 'Actions',
+      editAction: 'Modifier',
+      deleteAction: 'Supprimer',
+      errSize: 'Veuillez sélectionner une Taille / Volume (1L, 1.8L, 4L, 5L, 20L ou 200L).',
+      errEmptyOrder: 'Veuillez enregistrer au moins un produit ou en ajouter au panier avant d’envoyer la demande.',
+      sendWhatsAppBtn: 'Envoyer la demande sur WhatsApp',
+      thanksTitle: 'Merci !',
+      thanksBody: 'Merci ! Votre demande a été envoyée avec succès. Notre équipe vous contactera très vite sur WhatsApp pour confirmer votre commande. Merci pour votre confiance — STE BELHAJ SUD',
+      openWaAgain: 'Ouvrir WhatsApp à nouveau',
+      waGreeting: 'Bonjour',
+      waNewOrder: 'Nouvelle commande :',
+      waLabelSize: 'Taille',
+      waLabelQty: 'Quantité',
+      waLabelName: 'Nom',
+      waLabelPhone: 'Téléphone',
+      waLabelCity: 'Ville',
+      waLabelAddress: 'Adresse',
+      waLabelMessage: 'Message',
+      waClosing: 'Merci de confirmer la disponibilité et le prix.',
+      waRegards: 'Cordialement',
+    },
+    verifyExtra: {
+      scanAnother: 'Scanner un autre produit',
+      retryAnotherCode: 'Réessayer avec un autre code',
+      newCodeLabel: 'Nouveau code de vérification',
+      backHome: "Retour à l'accueil",
+      refLabel: 'Réf',
+      site2Badge: 'Site 2',
+      lotLabel: 'Lot',
+      expLabel: 'EXP',
+      officialSubLabel: 'Tikiouine, Agadir',
+    },
+  },
+};
+
+const AR_EXTRA: Pick<SiteTranslations, 'pwa' | 'extra'> & { footerRights: string } = {
+  footerRights: 'جميع الحقوق محفوظة',
+  pwa: {
+    installBtn: 'تثبيت التطبيق',
+    installShort: 'تثبيت',
+    guideTitle: 'تثبيت التطبيق',
+    guideSub: 'STE BELHAJ SUD — وصول سريع على الهاتف والحاسوب',
+    iosTitle: 'على آيفون / آيباد (Safari)',
+    iosStep1: 'اضغط على زر المشاركة أسفل المتصفح.',
+    iosStep2: 'مرّر للأسفل واختر «إضافة إلى الشاشة الرئيسية».',
+    iosStep3: 'اضغط على «إضافة» في الأعلى لتثبيت أيقونة التطبيق.',
+    androidTitle: 'على أندرويد (Chrome)',
+    androidStep: 'اضغط على القائمة ⋮ في الأعلى، ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».',
+    desktopTitle: 'على الحاسوب (Chrome أو Edge)',
+    desktopStep: 'انقر على أيقونة التثبيت في شريط العنوان أعلى المتصفح، ثم أكد «تثبيت».',
+    offline: 'وضع عدم الاتصال — يتم عرض البيانات المحفوظة',
+  },
+  extra: {
+    brandOilSubtitle: 'زيوت المحركات',
+    metaTitle: 'MOTORXIA OIL — القوة التي تحمي محركك',
+    whatsappGreeting: 'السلام عليكم STE BELHAJ SUD، أرغب في الحصول على معلومات حول زيوت المحركات لديكم.',
+    whatsappOrderTemplate: 'أرغب في طلب',
+    whatsappHeroOrder: 'أرغب في طلب MOTORXIA OIL',
+    whatsappContactTitle: 'رسالة جديدة — STE BELHAJ SUD',
+    whatsappLabelName: 'الاسم',
+    whatsappLabelEmail: 'البريد الإلكتروني',
+    whatsappLabelSubject: 'الموضوع',
+    whatsappLabelMessage: 'الرسالة',
+    whatsappVerifyChecked: 'لقد تحققت من المنتج',
+    whatsappVerifyCode: 'الرمز',
+    whatsappVerifyGeneric: 'أرغب في التحقق من أصالة منتج MOTORXIA OIL.',
+    whatsappReportFake: 'أرغب في الإبلاغ عن منتج مقلّد تم اكتشافه أثناء فحص رمز QR.',
+    mapTitle: 'خريطة تيكيوين، أكادير، المغرب',
+    promoTags: {
+      'N°1 Vente': 'الأكثر مبيعاً',
+      Nouveau: 'جديد',
+      Populaire: 'شائع',
+      Classique: 'كلاسيكي',
+    },
+    typeLabels: {
+      Synthétique: 'اصطناعي',
+      'Semi-Synthétique': 'نصف اصطناعي',
+      Minérale: 'معدني',
+      Essence: 'بنزين',
+      Diesel: 'ديزل',
+      Moto: 'دراجات نارية',
+      Transmission: 'ناقل الحركة',
+      Graisse: 'شحم',
+    },
+    contactForm: {
+      formTitle: 'إرسال رسالة',
+      namePlaceholder: 'الاسم الكامل',
+      emailPlaceholder: 'البريد الإلكتروني',
+      subjectPlaceholder: 'الموضوع',
+      messagePlaceholder: 'رسالتك...',
+      sendBtn: 'إرسال',
+      infoTitle: 'معلومات الاتصال',
+      addressTitle: 'العنوان',
+      phoneTitle: 'الهاتف',
+      emailTitle: 'البريد الإلكتروني',
+      sentTitle: 'رسالتك جاهزة على واتساب',
+      sentSub: 'إذا لم يُفتح واتساب تلقائياً، اضغط على الزر أسفله لإرسال رسالتك.',
+      openWaBtn: 'فتح واتساب',
+      newMsgBtn: 'رسالة جديدة',
+      errName: 'يرجى إدخال الاسم الكامل.',
+      errMessage: 'يرجى كتابة رسالتك.',
+    },
+    orderForm: {
+      editProduct: 'تعديل المنتج',
+      addProduct: 'إضافة منتج',
+      cancel: 'إلغاء',
+      sizeLabel: 'الحجم / السعة',
+      sizeSelectedPrefix: 'الحجم',
+      chooseSize: 'اختر الحجم / السعة',
+      qtyUnitHint: 'عدد العبوات',
+      qtyDecrease: 'إنقاص الكمية',
+      qtyIncrease: 'زيادة الكمية',
+      unitOne: 'عبوة',
+      unitMany: 'عبوات',
+      updateBtn: 'تحديث هذا المنتج',
+      saveBtn: 'حفظ هذا المنتج',
+      savedTitle: 'المنتجات المسجلة',
+      itemOne: 'منتج',
+      itemMany: 'منتجات',
+      emptySaved: 'لم يتم تسجيل أي منتج بعد. اختر منتجاً وحجماً ثم اضغط «حفظ هذا المنتج».',
+      colProduct: 'المنتج',
+      colSize: 'الحجم',
+      colQty: 'الكمية',
+      colActions: 'إجراءات',
+      editAction: 'تعديل',
+      deleteAction: 'حذف',
+      errSize: 'يرجى اختيار الحجم / السعة (1L أو 1.8L أو 4L أو 5L أو 20L أو 200L).',
+      errEmptyOrder: 'يرجى تسجيل منتج واحد على الأقل أو إضافته إلى السلة قبل الإرسال.',
+      sendWhatsAppBtn: 'إرسال الطلب عبر واتساب',
+      thanksTitle: 'شكراً لك!',
+      thanksBody: 'شكراً لك! تم إرسال طلبك بنجاح. سيتواصل معك فريقنا قريباً عبر واتساب لتأكيد طلبك. شكراً لثقتك — STE BELHAJ SUD',
+      openWaAgain: 'فتح واتساب مرة أخرى',
+      waGreeting: 'مرحباً',
+      waNewOrder: 'طلب جديد:',
+      waLabelSize: 'الحجم',
+      waLabelQty: 'الكمية',
+      waLabelName: 'الاسم',
+      waLabelPhone: 'الهاتف',
+      waLabelCity: 'المدينة',
+      waLabelAddress: 'العنوان',
+      waLabelMessage: 'الرسالة',
+      waClosing: 'يرجى تأكيد التوفر والسعر.',
+      waRegards: 'مع التحية',
+    },
+    verifyExtra: {
+      scanAnother: 'مسح منتج آخر',
+      retryAnotherCode: 'إعادة المحاولة برمز آخر',
+      newCodeLabel: 'أدخل الرمز الجديد',
+      backHome: 'العودة إلى الرئيسية',
+      refLabel: 'المرجع',
+      site2Badge: 'الموقع 2',
+      lotLabel: 'الدفعة',
+      expLabel: 'تاريخ الصلاحية',
+      officialSubLabel: 'تيكيوين، أكادير',
+    },
+  },
+};
+
+const EN_EXTRA: Pick<SiteTranslations, 'pwa' | 'extra'> & { footerRights: string } = {
+  footerRights: 'All rights reserved',
+  pwa: {
+    installBtn: 'Install app',
+    installShort: 'Install',
+    guideTitle: 'Install the app',
+    guideSub: 'STE BELHAJ SUD — Quick access on PC and mobile',
+    iosTitle: 'On iPhone / iPad (Safari)',
+    iosStep1: 'Tap the Share button at the bottom of your browser.',
+    iosStep2: 'Scroll down and select "Add to Home Screen".',
+    iosStep3: 'Tap "Add" in the top right to install the icon.',
+    androidTitle: 'On Android (Chrome)',
+    androidStep: 'Tap the ⋮ menu in the top right, then select "Install app" or "Add to Home screen".',
+    desktopTitle: 'On PC / Mac (Chrome or Edge)',
+    desktopStep: 'Click the install icon in the address bar at the top right, then confirm "Install".',
+    offline: 'Offline mode — showing cached content',
+  },
+  extra: {
+    brandOilSubtitle: 'Engine oils',
+    metaTitle: 'MOTORXIA OIL — The power that protects your engine',
+    whatsappGreeting: 'Hello STE BELHAJ SUD, I would like information about your engine oils.',
+    whatsappOrderTemplate: 'I would like to order',
+    whatsappHeroOrder: 'I would like to order MOTORXIA OIL',
+    whatsappContactTitle: 'New Message — STE BELHAJ SUD',
+    whatsappLabelName: 'Name',
+    whatsappLabelEmail: 'Email',
+    whatsappLabelSubject: 'Subject',
+    whatsappLabelMessage: 'Message',
+    whatsappVerifyChecked: 'I verified the product',
+    whatsappVerifyCode: 'Code',
+    whatsappVerifyGeneric: 'I would like to verify the authenticity of a MOTORXIA OIL product.',
+    whatsappReportFake: 'I would like to REPORT A COUNTERFEIT detected during a QR scan.',
+    mapTitle: 'Map of Tikiouine, Agadir, Morocco',
+    promoTags: {
+      'N°1 Vente': '#1 Seller',
+      Nouveau: 'New',
+      Populaire: 'Popular',
+      Classique: 'Classic',
+    },
+    typeLabels: {
+      Synthétique: 'Synthetic',
+      'Semi-Synthétique': 'Semi-Synthetic',
+      Minérale: 'Mineral',
+      Essence: 'Gasoline',
+      Diesel: 'Diesel',
+      Moto: 'Motorcycle',
+      Transmission: 'Transmission',
+      Graisse: 'Grease',
+    },
+    contactForm: {
+      formTitle: 'Send a Message',
+      namePlaceholder: 'Full Name',
+      emailPlaceholder: 'Email',
+      subjectPlaceholder: 'Subject',
+      messagePlaceholder: 'Message',
+      sendBtn: 'Send',
+      infoTitle: 'Contact',
+      addressTitle: 'ADDRESS',
+      phoneTitle: 'PHONE',
+      emailTitle: 'EMAIL',
+      sentTitle: 'Message ready on WhatsApp',
+      sentSub: 'If WhatsApp did not open automatically, click below to send your message.',
+      openWaBtn: 'Open WhatsApp',
+      newMsgBtn: 'New message',
+      errName: 'Please enter your name.',
+      errMessage: 'Please write your message.',
+    },
+    orderForm: {
+      editProduct: 'Edit product',
+      addProduct: 'Add a product',
+      cancel: 'Cancel',
+      sizeLabel: 'Size / Volume',
+      sizeSelectedPrefix: 'Size',
+      chooseSize: 'Choose Size / Volume',
+      qtyUnitHint: 'number of cans',
+      qtyDecrease: 'Decrease quantity',
+      qtyIncrease: 'Increase quantity',
+      unitOne: 'can',
+      unitMany: 'cans',
+      updateBtn: 'Update this product',
+      saveBtn: 'Save this product',
+      savedTitle: 'Saved products',
+      itemOne: 'product',
+      itemMany: 'products',
+      emptySaved: 'No products saved yet. Choose a product, a size, and click "Save this product".',
+      colProduct: 'Product',
+      colSize: 'Size',
+      colQty: 'Quantity',
+      colActions: 'Actions',
+      editAction: 'Edit',
+      deleteAction: 'Delete',
+      errSize: 'Please select a Size / Volume (1L, 1.8L, 4L, 5L, 20L or 200L).',
+      errEmptyOrder: 'Please save at least one product or add one to your cart before sending.',
+      sendWhatsAppBtn: 'Send inquiry on WhatsApp',
+      thanksTitle: 'Thank you!',
+      thanksBody: 'Thank you! Your inquiry has been sent successfully. Our team will contact you shortly on WhatsApp to confirm your order. Thank you for your trust — STE BELHAJ SUD',
+      openWaAgain: 'Open WhatsApp again',
+      waGreeting: 'Hello',
+      waNewOrder: 'New order:',
+      waLabelSize: 'Size',
+      waLabelQty: 'Quantity',
+      waLabelName: 'Name',
+      waLabelPhone: 'Phone',
+      waLabelCity: 'City',
+      waLabelAddress: 'Address',
+      waLabelMessage: 'Message',
+      waClosing: 'Please confirm availability and price.',
+      waRegards: 'Best regards',
+    },
+    verifyExtra: {
+      scanAnother: 'Scan another product',
+      retryAnotherCode: 'Retry with another code',
+      newCodeLabel: 'New verification code',
+      backHome: 'Back to home',
+      refLabel: 'Ref',
+      site2Badge: 'Site 2',
+      lotLabel: 'Lot',
+      expLabel: 'EXP',
+      officialSubLabel: 'Tikiouine, Agadir',
+    },
+  },
+};
+
+function mergeTranslation(
+  base: BaseTranslations,
+  ext: Pick<SiteTranslations, 'pwa' | 'extra'> & { footerRights: string }
+): SiteTranslations {
+  return {
+    ...base,
+    footer: {
+      ...base.footer,
+      rights: ext.footerRights,
+    },
+    pwa: ext.pwa,
+    extra: ext.extra,
+  };
+}
+
 export const TRANSLATIONS: Record<Language, SiteTranslations> = {
-  fr: FR,
-  ar: AR,
-  en: EN,
-  es: ES,
-  de: DE,
-  it: IT,
-  pt: PT,
-  tr: TR,
+  fr: mergeTranslation(FR, FR_EXTRA),
+  ar: mergeTranslation(AR, AR_EXTRA),
+  en: mergeTranslation(EN, EN_EXTRA),
+  es: mergeTranslation(ES, EN_EXTRA),
+  de: mergeTranslation(DE, EN_EXTRA),
+  it: mergeTranslation(IT, EN_EXTRA),
+  pt: mergeTranslation(PT, EN_EXTRA),
+  tr: mergeTranslation(TR, EN_EXTRA),
 };
 
 export function getTranslations(lang: Language): SiteTranslations {
-  return TRANSLATIONS[lang] ?? FR;
+  return TRANSLATIONS[lang] ?? TRANSLATIONS.fr;
 }

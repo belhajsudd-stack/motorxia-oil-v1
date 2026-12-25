@@ -15,6 +15,7 @@ import {
   STORE_INFO,
   ShopProduct,
   buildWhatsAppUrl,
+  getCityLabel,
 } from '../data/motorxiaData';
 import { getTranslations, isRtlLanguage } from '../i18n/translations';
 
@@ -63,6 +64,7 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
 }) => {
   const isAr = isRtlLanguage(lang);
   const t = getTranslations(lang);
+  const of = t.extra.orderForm;
 
   const cleanProducts = useMemo(() => {
     const seen = new Set<string>();
@@ -133,8 +135,7 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
 
   const formatBidons = (qty: number) => {
     const n = Math.max(1, qty);
-    if (isAr) return `${n} ${n > 1 ? 'عبوات' : 'عبوة'}`;
-    return `${n} ${n > 1 ? 'bidons' : 'bidon'}`;
+    return `${n} ${n > 1 ? of.unitMany : of.unitOne}`;
   };
 
   const resetTopForm = () => {
@@ -157,11 +158,7 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
     }, 220);
 
     if (!selectedSize) {
-      setItemError(
-        isAr
-          ? 'يرجى اختيار الحجم / السعة قبل حفظ المنتج.'
-          : 'Veuillez sélectionner une Taille / Volume (1L, 1.8L, 4L, 5L, 20L ou 200L).'
-      );
+      setItemError(of.errSize);
       return;
     }
 
@@ -277,11 +274,7 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
     const mergedProducts = Array.from(mergedMap.values());
 
     if (mergedProducts.length === 0) {
-      setSubmitError(
-        isAr
-          ? 'يرجى تسجيل منتج واحد على الأقل أو إضافته إلى السلة قبل الإرسال عبر واتساب.'
-          : 'Veuillez enregistrer au moins un produit ou en ajouter au panier avant d’envoyer la demande.'
-      );
+      setSubmitError(of.errEmptyOrder);
       return;
     }
     if (name.trim().length < 2) {
@@ -295,24 +288,24 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
     setSubmitError('');
 
     const numberedLines = mergedProducts.map((entry, idx) => {
-      const qtyWord = entry.qty > 1 ? 'bidons' : 'bidon';
-      return `${idx + 1}. ${entry.label}, Taille: ${entry.size}, Quantité: ${entry.qty} ${qtyWord}`;
+      const qtyWord = entry.qty > 1 ? of.unitMany : of.unitOne;
+      return `${idx + 1}. ${entry.label}, ${of.waLabelSize}: ${entry.size}, ${of.waLabelQty}: ${entry.qty} ${qtyWord}`;
     });
 
     const waText = [
-      `Bonjour ${STORE_INFO.brand},`,
+      `${of.waGreeting} ${STORE_INFO.brand},`,
       ``,
-      `Nouvelle commande:`,
+      of.waNewOrder,
       ...numberedLines,
       ``,
-      `Nom: ${name.trim()}`,
-      `Téléphone: ${phone.trim()}`,
-      `Ville: ${city.labelFr}`,
-      ...(address.trim() ? [`Adresse: ${address.trim()}`] : []),
-      ...(message.trim() ? [`Message: ${message.trim()}`] : []),
+      `${of.waLabelName}: ${name.trim()}`,
+      `${of.waLabelPhone}: ${phone.trim()}`,
+      `${of.waLabelCity}: ${getCityLabel(city, lang)}`,
+      ...(address.trim() ? [`${of.waLabelAddress}: ${address.trim()}`] : []),
+      ...(message.trim() ? [`${of.waLabelMessage}: ${message.trim()}`] : []),
       ``,
-      `Merci de confirmer la disponibilité et le prix.`,
-      `Cordialement`,
+      of.waClosing,
+      of.waRegards,
     ].join('\n');
 
     const waUrl = buildWhatsAppUrl(waText);
@@ -364,13 +357,7 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
             >
               <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#D9D9D9]">
                 <h2 className="text-[15px] font-black text-[#4A3F35]">
-                  {editingId
-                    ? isAr
-                      ? 'تعديل المنتج'
-                      : 'Modifier le produit'
-                    : isAr
-                      ? 'إضافة منتج إلى الطلب'
-                      : 'Ajouter un produit'}
+                  {editingId ? of.editProduct : of.addProduct}
                 </h2>
                 {editingId && (
                   <button
@@ -378,7 +365,7 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                     onClick={resetTopForm}
                     className="text-xs font-bold text-[#C9A86A] hover:text-[#A67C52] hover:underline cursor-pointer"
                   >
-                    {isAr ? 'إلغاء' : 'Annuler'}
+                    {of.cancel}
                   </button>
                 )}
               </div>
@@ -424,7 +411,7 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
               {/* Taille / Volume (un seul bouton déroulant) */}
               <div ref={sizeDropdownRef} className="relative">
                 <p className="block text-[13px] font-extrabold text-[#4A3F35] mb-1.5">
-                  {isAr ? 'الحجم / السعة' : 'Taille / Volume'}{' '}
+                  {of.sizeLabel}{' '}
                   <span className="text-[#C9A86A]" aria-hidden="true">
                     *
                   </span>
@@ -443,12 +430,8 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                 >
                   <span className="font-tabular">
                     {selectedSize
-                      ? isAr
-                        ? `الحجم: ${selectedSize} ✓`
-                        : `Taille: ${selectedSize} ✓`
-                      : isAr
-                        ? 'اختر الحجم / السعة'
-                        : 'Choisir Taille / Volume'}
+                      ? `${of.sizeSelectedPrefix}: ${selectedSize} ✓`
+                      : of.chooseSize}
                   </span>
                   <ChevronDown
                     className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
@@ -460,7 +443,7 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                 {sizeMenuOpen && (
                   <ul
                     role="listbox"
-                    aria-label={isAr ? 'الحجم / السعة' : 'Taille / Volume'}
+                    aria-label={of.sizeLabel}
                     className="absolute z-30 top-full mt-1.5 inset-x-0 rounded-[12px] bg-[#FFFFFF] border border-[#D9D9D9] shadow-[0_14px_34px_rgba(74,63,53,0.16)] py-1.5 overflow-hidden"
                   >
                     {VOLUME_OPTIONS.map((vol) => {
@@ -500,14 +483,14 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                 >
                   {t.order.qtyLabel}{' '}
                   <span className="text-[11px] font-semibold text-[#8A7A6B]">
-                    ({isAr ? 'عدد العبوات' : 'nombre de bidons'})
+                    ({of.qtyUnitHint})
                   </span>
                 </label>
                 <div className="inline-flex items-center gap-2.5 rounded-[12px] bg-[#E8DCC8]/55 border border-[#D9D9D9] p-1">
                   <button
                     type="button"
                     onClick={() => setQuantity((prev) => Math.max(1, prev - 1))}
-                    aria-label={isAr ? 'إنقاص الكمية' : 'Diminuer la quantité'}
+                    aria-label={of.qtyDecrease}
                     disabled={quantity <= 1}
                     className="w-9 h-9 rounded-[9px] bg-[#FFFFFF] hover:bg-[#E8DCC8] border border-[#D9D9D9] text-[#4A3F35] inline-flex items-center justify-center cursor-pointer transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                   >
@@ -532,7 +515,7 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setQuantity((prev) => Math.min(500, prev + 1))}
-                    aria-label={isAr ? 'زيادة الكمية' : 'Augmenter la quantité'}
+                    aria-label={of.qtyIncrease}
                     className="w-9 h-9 rounded-[9px] bg-[#FFFFFF] hover:bg-[#E8DCC8] border border-[#D9D9D9] text-[#4A3F35] inline-flex items-center justify-center cursor-pointer transition-colors"
                   >
                     <Plus className="w-4 h-4" />
@@ -550,13 +533,7 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                   onClick={handleSaveProduct}
                   className="w-full h-[48px] px-6 rounded-full bg-[#4A3F35] hover:bg-[#A67C52] text-white text-[16px] leading-none font-bold cursor-pointer shadow-[0_10px_26px_rgba(74,63,53,0.22)] hover:-translate-y-[2px] hover:shadow-[0_14px_32px_rgba(166,124,82,0.32)] active:translate-y-0 transition-all duration-200"
                 >
-                  {editingId
-                    ? isAr
-                      ? 'تحديث هذا المنتج'
-                      : 'Mettre à jour ce produit'
-                    : isAr
-                      ? 'حفظ هذا المنتج'
-                      : 'Enregistrer ce produit'}
+                  {editingId ? of.updateBtn : of.saveBtn}
                 </button>
               </div>
             </div>
@@ -565,26 +542,18 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
             <div className="rounded-[20px] bg-[#FFFFFF] border border-[#D9D9D9] shadow-[0_6px_24px_rgba(74,63,53,0.06)] overflow-hidden">
               <div className="px-5 py-3 bg-[#E8DCC8]/70 border-b border-[#D9D9D9] flex items-center justify-between gap-2">
                 <h2 className="text-[14px] font-black text-[#4A3F35]">
-                  {isAr ? 'المنتجات المسجلة' : 'Produits enregistrés'}
+                  {of.savedTitle}
                 </h2>
                 <span className="text-[11.5px] font-bold text-[#C9A86A] font-tabular">
                   {savedRows.length}{' '}
-                  {isAr
-                    ? savedRows.length > 1
-                      ? 'منتجات'
-                      : 'منتج'
-                    : savedRows.length > 1
-                      ? 'produits'
-                      : 'produit'}
+                  {savedRows.length > 1 ? of.itemMany : of.itemOne}
                   {savedRows.length > 0 ? ` · ${formatBidons(totalBidons)}` : ''}
                 </span>
               </div>
 
               {savedRows.length === 0 ? (
                 <p className="px-5 py-5 text-xs font-medium text-[#8A7A6B] text-center">
-                  {isAr
-                    ? 'لم يتم تسجيل أي منتج بعد. اختر منتجاً وحجماً ثم اضغط «حفظ هذا المنتج».'
-                    : 'Aucun produit enregistré. Choisissez un produit, une taille et cliquez sur « Enregistrer ce produit ».'}
+                  {of.emptySaved}
                 </p>
               ) : (
                 <div className="overflow-x-auto">
@@ -592,16 +561,16 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                     <thead>
                       <tr className="border-b border-[#D9D9D9] bg-[#E8DCC8]/40 text-[11px] font-extrabold uppercase tracking-wider text-[#4A3F35]">
                         <th className="py-2.5 px-3 sm:px-4 text-start">
-                          {isAr ? 'المنتج' : 'Produit'}
+                          {of.colProduct}
                         </th>
                         <th className="py-2.5 px-2 sm:px-3 text-center whitespace-nowrap">
-                          {isAr ? 'الحجم' : 'Taille'}
+                          {of.colSize}
                         </th>
                         <th className="py-2.5 px-2 sm:px-3 text-center whitespace-nowrap">
-                          {isAr ? 'الكمية' : 'Quantité'}
+                          {of.colQty}
                         </th>
                         <th className="py-2.5 px-3 sm:px-4 text-end whitespace-nowrap">
-                          {isAr ? 'إجراءات' : 'Actions'}
+                          {of.colActions}
                         </th>
                       </tr>
                     </thead>
@@ -631,23 +600,23 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => handleEditRow(row)}
-                                  aria-label={isAr ? 'تعديل' : 'Modifier'}
+                                  aria-label={of.editAction}
                                   className="h-7 px-2.5 rounded-full bg-[#4A3F35] hover:bg-[#A67C52] text-white text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer transition-colors"
                                 >
                                   <Pencil className="w-3 h-3 shrink-0 text-[#C9A86A]" />
                                   <span className="hidden sm:inline">
-                                    {isAr ? 'تعديل' : 'Modifier'}
+                                    {of.editAction}
                                   </span>
                                 </button>
                                 <button
                                   type="button"
                                   onClick={() => handleDeleteRow(row.id)}
-                                  aria-label={isAr ? 'حذف' : 'Supprimer'}
+                                  aria-label={of.deleteAction}
                                   className="h-7 px-2.5 rounded-full bg-[#FFFFFF] hover:bg-[#E8DCC8] border border-[#D9D9D9] text-[#8A7A6B] hover:text-[#4A3F35] text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer transition-colors"
                                 >
                                   <Trash2 className="w-3 h-3 shrink-0" />
                                   <span className="hidden sm:inline">
-                                    {isAr ? 'حذف' : 'Supprimer'}
+                                    {of.deleteAction}
                                   </span>
                                 </button>
                               </div>
@@ -730,7 +699,7 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                         value={c.id}
                         className="bg-[#FFFFFF] text-[#4A3F35]"
                       >
-                        {isAr ? c.labelAr : c.labelFr}
+                        {getCityLabel(c, lang)}
                       </option>
                     ))}
                   </select>
@@ -775,11 +744,7 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                 className="w-full h-[48px] px-6 rounded-full bg-[#25D366] hover:bg-[#1EBE57] text-white text-[16px] leading-none font-bold inline-flex items-center justify-center gap-2.5 cursor-pointer shadow-[0_10px_26px_rgba(37,211,102,0.32)] hover:-translate-y-[2px] active:translate-y-0 transition-all duration-200"
               >
                 <MessageCircle className="w-5 h-5 shrink-0 text-white" />
-                <span>
-                  {isAr
-                    ? 'إرسال الطلب عبر واتساب'
-                    : 'Envoyer la demande sur WhatsApp'}
-                </span>
+                <span>{of.sendWhatsAppBtn}</span>
               </button>
             </form>
           </div>
@@ -888,12 +853,10 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
 
             <div className="space-y-2.5">
               <h2 className="font-display text-xl sm:text-2xl font-black text-[#4A3F35] leading-tight">
-                {isAr ? 'شكراً لك!' : 'Merci !'}
+                {of.thanksTitle}
               </h2>
               <p className="text-[14.5px] sm:text-[15px] font-medium text-[#8A7A6B] leading-relaxed">
-                {isAr
-                  ? 'شكراً! تم إرسال طلبك بنجاح. سيتواصل معك فريقنا قريباً جداً عبر واتساب لتأكيد طلبك. شكراً لثقتك - STE BELHAJ SUD'
-                  : 'Merci! Votre demande a été envoyée avec succès. Notre équipe vous contactera très vite sur WhatsApp pour confirmer votre commande. Merci pour votre confiance - STE BELHAJ SUD'}
+                {of.thanksBody}
               </p>
             </div>
 
@@ -913,9 +876,7 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                 className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-[#25D366] hover:bg-[#1EBE57] text-white text-xs font-bold shadow-sm transition-colors mt-1"
               >
                 <MessageCircle className="w-3.5 h-3.5 text-white shrink-0" />
-                <span>
-                  {isAr ? 'فتح واتساب مرة أخرى' : 'Ouvrir WhatsApp à nouveau'}
-                </span>
+                <span>{of.openWaAgain}</span>
               </a>
             </div>
           </div>

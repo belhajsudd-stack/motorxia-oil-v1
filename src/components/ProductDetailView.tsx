@@ -13,6 +13,8 @@ import {
   STORE_INFO,
   ShopProduct,
   buildWhatsAppUrl,
+  getProductBullets,
+  getProductDescription,
 } from '../data/motorxiaData';
 import { ProductCard } from './ProductCard';
 import { getTranslations, isRtlLanguage } from '../i18n/translations';
@@ -42,7 +44,14 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
   const [quantity, setQuantity] = useState(1);
 
   const waUrl = buildWhatsAppUrl(
-    `Salam ${STORE_INFO.brand},\nبغيت نطلب:\n• Produit: ${product.name}\n• Format: ${selectedSize}\n• Quantité: ${quantity}\n• Code: ${product.barcode}`
+    [
+      `${t.extra.orderForm.waGreeting} ${STORE_INFO.brand},`,
+      t.extra.whatsappOrderTemplate,
+      `• ${t.order.productLabel}: ${product.name}`,
+      `• ${t.extra.orderForm.waLabelSize}: ${selectedSize}`,
+      `• ${t.extra.orderForm.waLabelQty}: ${quantity}`,
+      `• ${t.productDetail.code}: ${product.barcode}`,
+    ].join('\n')
   );
 
   return (
@@ -55,7 +64,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
         >
           <ArrowLeft className={`w-4 h-4 shrink-0 text-[#C9A86A] ${isAr ? 'rotate-180' : ''}`} />
           <span className={isAr ? 'font-ar' : ''}>
-            {isAr ? 'رجوع' : t.common.backToProducts}
+            {t.common.backToProducts}
           </span>
         </button>
 
@@ -93,11 +102,11 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
               </div>
 
               <p className="mt-4 text-sm text-[#8A7A6B] leading-relaxed">
-                {isAr ? product.descriptionAr : product.descriptionFr}
+                {getProductDescription(product, lang)}
               </p>
 
               <ul className="mt-5 space-y-2 text-xs text-[#4A3F35]/90">
-                {(isAr ? product.bulletsAr : product.bullets).map((b) => (
+                {getProductBullets(product, lang).map((b) => (
                   <li key={b} className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-[#C9A86A] shrink-0 mt-0.5" />
                     <span>{b}</span>

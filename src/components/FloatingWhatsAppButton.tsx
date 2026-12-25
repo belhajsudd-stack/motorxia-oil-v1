@@ -21,9 +21,7 @@ interface FloatingWhatsAppButtonProps {
 
 export const FloatingWhatsAppButton: React.FC<FloatingWhatsAppButtonProps> = ({ lang }) => {
   const t = getTranslations(lang);
-  const waUrl = buildTempWhatsAppUrl(
-    'Salam STE BELHAJ SUD, je souhaite des informations sur vos produits.'
-  );
+  const waUrl = buildTempWhatsAppUrl(t.extra.whatsappGreeting);
 
   return (
     <a

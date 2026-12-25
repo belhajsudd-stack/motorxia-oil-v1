@@ -284,7 +284,7 @@ export const NosProduitsView: React.FC<NosProduitsViewProps> = ({
             <option value="Tous">{t.catalog.type} ({t.common.all})</option>
             {SELECT_TYPES.map((tp) => (
               <option key={tp} value={tp}>
-                {tp}
+                {t.extra.typeLabels[tp] ?? tp}
               </option>
             ))}
           </select>

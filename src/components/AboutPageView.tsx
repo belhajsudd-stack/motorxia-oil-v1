@@ -134,7 +134,7 @@ export const AboutPageView: React.FC<AboutPageViewProps> = ({
             </div>
 
             <p className="mt-5 text-xs font-semibold text-[#8A7A6B] tracking-wide">
-              STE BELHAJ SUD — Tikiouine · Agadir · Maroc
+              STE BELHAJ SUD — {t.common.locationLabel}
             </p>
           </div>
         </div>
