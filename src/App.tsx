@@ -193,15 +193,15 @@ const RIGHT_ICONS = [Sparkles, Globe, Truck, FlaskConical];
 function renderCategoryIcon(icon: (typeof CATEGORY_CARDS)[number]['icon']) {
   switch (icon) {
     case 'oil':
-      return <Droplets className="w-5 h-5 text-[#8A6F4D]" />;
+      return <Droplets className="w-5 h-5 text-[#C9A86A]" />;
     case 'gear':
-      return <Wrench className="w-5 h-5 text-[#8A6F4D]" />;
+      return <Wrench className="w-5 h-5 text-[#C9A86A]" />;
     case 'grease':
-      return <Cog className="w-5 h-5 text-[#8A6F4D]" />;
+      return <Cog className="w-5 h-5 text-[#C9A86A]" />;
     case 'coolant':
-      return <Snowflake className="w-5 h-5 text-[#8A6F4D]" />;
+      return <Snowflake className="w-5 h-5 text-[#C9A86A]" />;
     case 'atf':
-      return <Gauge className="w-5 h-5 text-[#8A6F4D]" />;
+      return <Gauge className="w-5 h-5 text-[#C9A86A]" />;
   }
 }
 
@@ -502,9 +502,9 @@ export default function App() {
       {toastMsg && (
         <div
           role="status"
-          className="fixed inset-x-4 bottom-24 sm:inset-x-auto sm:bottom-24 sm:right-5 z-50 flex items-center justify-between gap-3 rounded-[14px] bg-[#FFFDD0] text-[#4A3F35] px-4 py-3 shadow-[0_14px_38px_rgba(74,63,53,0.16)] border border-[#EADFC8] text-xs font-semibold"
+          className="fixed inset-x-4 bottom-24 sm:inset-x-auto sm:bottom-24 sm:right-5 z-50 flex items-center justify-between gap-3 rounded-[14px] bg-[#FFFFFF] text-[#4A3F35] px-4 py-3 shadow-[0_14px_38px_rgba(74,63,53,0.16)] border border-[#D9D9D9] text-xs font-semibold"
         >
-          <CheckCircle2 className="w-4 h-4 text-[#8A6F4D] shrink-0" />
+          <CheckCircle2 className="w-4 h-4 text-[#C9A86A] shrink-0" />
           <span>{toastMsg}</span>
           <button
             type="button"
@@ -512,7 +512,7 @@ export default function App() {
               setToastMsg(null);
               handleGoOrder();
             }}
-            className="text-[#4A3F35] hover:text-[#8A6F4D] hover:underline whitespace-nowrap cursor-pointer font-bold"
+            className="text-[#4A3F35] hover:text-[#A67C52] hover:underline whitespace-nowrap cursor-pointer font-bold"
           >
             {t.nav.viewCart}
           </button>
@@ -538,7 +538,7 @@ export default function App() {
               <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9">
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8A6F4D] mb-1.5">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#C9A86A] mb-1.5">
                       {t.home.fullRange}
                     </p>
                     <h2 className="font-display text-2xl sm:text-[34px] font-black text-[#4A3F35] tracking-tight">
@@ -548,7 +548,7 @@ export default function App() {
                           return (
                             <>
                               {words.slice(0, -1).join(' ')}{' '}
-                              <span className="text-[#8A6F4D]">{words[words.length - 1]}</span>
+                              <span className="text-[#C9A86A]">{words[words.length - 1]}</span>
                             </>
                           );
                         }
@@ -560,7 +560,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => handleGoCatalog('ALL')}
-                    className="h-[44px] px-6 rounded-full bg-[#4A3F35] hover:bg-[#8A6F4D] text-[14px] leading-none font-bold text-white shadow-sm hover:-translate-y-[1px] cursor-pointer transition-all duration-200 whitespace-nowrap self-start sm:self-end"
+                    className="h-[44px] px-6 rounded-full bg-[#4A3F35] hover:bg-[#A67C52] text-[14px] leading-none font-bold text-white shadow-sm hover:-translate-y-[1px] cursor-pointer transition-all duration-200 whitespace-nowrap self-start sm:self-end"
                   >
                     {t.common.viewAll}
                   </button>
@@ -574,15 +574,15 @@ export default function App() {
                         key={cat.id}
                         type="button"
                         onClick={() => handleGoCatalog(cat.id)}
-                        className="group text-start rounded-[20px] bg-[#FFFDD0] border border-[#EADFC8] hover:border-[#8A6F4D] shadow-[0_4px_18px_rgba(74,63,53,0.06)] hover:shadow-[0_14px_30px_rgba(74,63,53,0.12)] p-5 transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col items-start min-h-[146px]"
+                        className="group text-start rounded-[20px] bg-[#FFFFFF] border border-[#D9D9D9] hover:border-[#C9A86A] shadow-[0_4px_18px_rgba(74,63,53,0.06)] hover:shadow-[0_14px_30px_rgba(74,63,53,0.12)] p-5 transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col items-start min-h-[146px]"
                       >
-                        <span className="w-11 h-11 rounded-xl bg-[#F5F5DC] border border-[#EADFC8] inline-flex items-center justify-center mb-4 transition-transform duration-200 group-hover:scale-105">
+                        <span className="w-11 h-11 rounded-xl bg-[#E8DCC8]/55 border border-[#D9D9D9] inline-flex items-center justify-center mb-4 transition-transform duration-200 group-hover:scale-105">
                           {renderCategoryIcon(cat.icon)}
                         </span>
-                        <span className="text-sm font-extrabold text-[#4A3F35] group-hover:text-[#8A6F4D] transition-colors leading-snug">
+                        <span className="text-sm font-extrabold text-[#4A3F35] group-hover:text-[#A67C52] transition-colors leading-snug">
                           {catCopy?.title ?? cat.title}
                         </span>
-                        <span className="mt-1.5 text-xs text-[#6B5D4F] leading-snug">
+                        <span className="mt-1.5 text-xs text-[#8A7A6B] leading-snug">
                           {catCopy?.desc ?? cat.desc}
                         </span>
                       </button>
@@ -592,12 +592,12 @@ export default function App() {
               </div>
             </section>
 
-            {/* 3. Nos Viscosités Populaires — Light Beige */}
-            <section dir={isAr ? 'rtl' : 'ltr'} className="bg-[#F5F5DC] py-16 sm:py-20 border-t border-[#EADFC8]">
+            {/* 3. Nos Viscosités Populaires — Beige */}
+            <section dir={isAr ? 'rtl' : 'ltr'} className="bg-[#E8DCC8] py-16 sm:py-20 border-t border-[#D9D9D9]">
               <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8A6F4D] mb-1.5">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#C9A86A] mb-1.5">
                       {t.home.motorOilsLabel}
                     </p>
                     <h2 className="font-display text-2xl sm:text-[36px] font-black text-[#4A3F35] tracking-tight leading-tight">
@@ -607,14 +607,14 @@ export default function App() {
                           return (
                             <>
                               {words.slice(0, -1).join(' ')}{' '}
-                              <span className="text-[#8A6F4D]">{words[words.length - 1]}</span>
+                              <span className="text-[#C9A86A]">{words[words.length - 1]}</span>
                             </>
                           );
                         }
                         return t.home.popularTitle;
                       })()}
                     </h2>
-                    <p className="mt-2 text-sm text-[#6B5D4F]">
+                    <p className="mt-2 text-sm text-[#8A7A6B]">
                       {t.home.popularSubtitle}
                     </p>
                   </div>
@@ -622,10 +622,10 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => handleGoCatalog('ALL')}
-                    className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#4A3F35] hover:text-[#8A6F4D] transition-colors cursor-pointer whitespace-nowrap self-start sm:self-end"
+                    className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#4A3F35] hover:text-[#A67C52] transition-colors cursor-pointer whitespace-nowrap self-start sm:self-end"
                   >
                     <span>{t.home.viewAllProducts}</span>
-                    {isAr ? <ArrowLeft className="w-4 h-4" /> : <ArrowRight className="w-4 h-4" />}
+                    {isAr ? <ArrowLeft className="w-4 h-4 text-[#C9A86A]" /> : <ArrowRight className="w-4 h-4 text-[#C9A86A]" />}
                   </button>
                 </div>
 
@@ -674,156 +674,156 @@ export default function App() {
                             onClick={() => scrollToPopularSlide(idx)}
                             aria-label={`Produit ${idx + 1}: ${product.name}`}
                             className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                              idx === mobilePopularIdx
-                                ? 'w-7 bg-[#4A3F35]'
-                                : 'w-2 bg-[#8A6F4D]/35'
-                            }`}
-                          />
-                        ))}
+                                idx === mobilePopularIdx
+                                  ? 'w-7 bg-[#4A3F35]'
+                                  : 'w-2 bg-[#C9A86A]/45'
+                              }`}
+                            />
+                          ))}
+                        </div>
                       </div>
-                    </div>
-                  </>
-                ) : (
-                  <div className="rounded-[20px] border border-dashed border-[#8A6F4D]/50 bg-[#FFFDD0] px-6 py-16 text-center shadow-sm">
-                    <span className="mx-auto mb-4 w-14 h-14 rounded-2xl bg-[#F5F5DC] border border-[#EADFC8] shadow-sm inline-flex items-center justify-center">
-                      <Package className="w-7 h-7 text-[#8A6F4D]" />
-                    </span>
-                    <p className={`text-base sm:text-lg font-extrabold text-[#4A3F35] max-w-xl mx-auto ${isAr ? 'font-ar' : ''}`}>
-                      {t.home.popularEmptyTitle}
-                    </p>
-                    <p className={`mt-2 text-xs sm:text-sm text-[#6B5D4F] max-w-lg mx-auto ${isAr ? 'font-ar' : ''}`}>
-                      {t.home.popularEmptySub}
-                    </p>
-                  </div>
-                )}
-              </div>
-            </section>
-
-            {/* 4. Qualité — 4-step quality control */}
-            <QualitySystemSection lang={lang} />
-
-            {/* 5. Pourquoi MOTORXIA OIL — Light Beige background + Cream cards */}
-            <section
-              id="pourquoi"
-              dir={isAr ? 'rtl' : 'ltr'}
-              className="bg-[#F5F5DC] py-16 sm:py-20 border-t border-[#EADFC8]"
-            >
-              <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-                  <div>
-                    <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8A6F4D] mb-1.5">
-                      {t.home.industrialStandards}
-                    </p>
-                    <h2 className="font-display text-2xl sm:text-[36px] font-black text-[#4A3F35] tracking-tight">
-                      {(() => {
-                        const words = t.home.whyTitle.trim().split(' ');
-                        if (words.length > 1) {
-                          return (
-                            <>
-                              {words.slice(0, -1).join(' ')}{' '}
-                              <span className="text-[#8A6F4D]">{words[words.length - 1]}</span>
-                            </>
-                          );
-                        }
-                        return t.home.whyTitle;
-                      })()}
-                    </h2>
-                  </div>
-
-                  <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#8A6F4D] whitespace-nowrap self-start sm:self-end">
-                    API · OEM · ACEA · JASO
-                  </span>
-                </div>
-
-                <div className="relative grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-x-10">
-                  <div
-                    aria-hidden="true"
-                    className="hidden md:block absolute left-1/2 top-2 bottom-2 w-px bg-[#EADFC8] -translate-x-1/2"
-                  />
-
-                  {(() => {
-                    const leftTexts =
-                      t.home.whyLeft.length > 0
-                        ? t.home.whyLeft
-                        : WHY_LEFT.map((i) => i.text);
-                    const rightTexts =
-                      t.home.whyRight.length > 0
-                        ? t.home.whyRight
-                        : WHY_RIGHT.map((i) => i.text);
-                    const allWhy = [
-                      ...leftTexts.map((text, idx) => ({
-                        key: `wl-${idx}`,
-                        text,
-                        Icon: LEFT_ICONS[idx % LEFT_ICONS.length],
-                      })),
-                      ...rightTexts.map((text, idx) => ({
-                        key: `wr-${idx}`,
-                        text,
-                        Icon: RIGHT_ICONS[idx % RIGHT_ICONS.length],
-                      })),
-                    ];
-                    const mid = Math.ceil(allWhy.length / 2);
-                    const col1 = allWhy.slice(0, mid);
-                    const col2 = allWhy.slice(mid);
-
-                    return (
-                      <>
-                        <div className="space-y-3.5">
-                          {col1.map(({ key, text, Icon }) => (
-                            <div
-                              key={key}
-                              className="flex items-center justify-between gap-4 rounded-[16px] bg-[#FFFDD0] border border-[#EADFC8] shadow-[0_4px_16px_rgba(74,63,53,0.05)] px-5 py-4"
-                            >
-                              <p className="text-xs sm:text-[13px] font-semibold text-[#4A3F35] leading-snug">
-                                {text}
-                              </p>
-                              <span className="w-9 h-9 rounded-full bg-[#F5F5DC] border border-[#EADFC8] text-[#8A6F4D] inline-flex items-center justify-center shrink-0">
-                                <Icon className="w-4 h-4" />
-                              </span>
-                            </div>
-                          ))}
-                        </div>
-
-                        <div className="space-y-3.5">
-                          {col2.map(({ key, text, Icon }) => (
-                            <div
-                              key={key}
-                              className="flex items-center gap-4 rounded-[16px] bg-[#FFFDD0] border border-[#EADFC8] shadow-[0_4px_16px_rgba(74,63,53,0.05)] px-5 py-4"
-                            >
-                              <span className="w-9 h-9 rounded-full bg-[#F5F5DC] border border-[#EADFC8] text-[#8A6F4D] inline-flex items-center justify-center shrink-0">
-                                <Icon className="w-4 h-4" />
-                              </span>
-                              <p className="text-xs sm:text-[13px] font-semibold text-[#4A3F35] leading-snug">
-                                {text}
-                              </p>
-                            </div>
-                          ))}
-                        </div>
-                      </>
-                    );
-                  })()}
-                </div>
-
-                {/* 4 Pillar Cards */}
-                <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                  {(t.home.pillars.length === PILLARS.length ? t.home.pillars : PILLARS).map((pillar) => (
-                    <div
-                      key={pillar.num}
-                      className="rounded-[20px] bg-[#FFFDD0] border border-[#EADFC8] shadow-[0_4px_18px_rgba(74,63,53,0.06)] p-6 flex flex-col justify-start min-h-[140px]"
-                    >
-                      <span className="inline-flex items-center gap-1.5 text-xs font-black text-[#8A6F4D] font-tabular">
-                        <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#8A6F4D]" />
-                        {pillar.num}
+                    </>
+                  ) : (
+                    <div className="rounded-[20px] border border-dashed border-[#C9A86A]/60 bg-[#FFFFFF] px-6 py-16 text-center shadow-sm">
+                      <span className="mx-auto mb-4 w-14 h-14 rounded-2xl bg-[#E8DCC8]/55 border border-[#D9D9D9] shadow-sm inline-flex items-center justify-center">
+                        <Package className="w-7 h-7 text-[#C9A86A]" />
                       </span>
-                      <h3 className="mt-1.5 text-lg font-extrabold text-[#4A3F35]">
-                        {pillar.title}
-                      </h3>
-                      <p className="mt-2 text-xs text-[#6B5D4F] leading-relaxed">
-                        {pillar.desc}
+                      <p className={`text-base sm:text-lg font-extrabold text-[#4A3F35] max-w-xl mx-auto ${isAr ? 'font-ar' : ''}`}>
+                        {t.home.popularEmptyTitle}
+                      </p>
+                      <p className={`mt-2 text-xs sm:text-sm text-[#8A7A6B] max-w-lg mx-auto ${isAr ? 'font-ar' : ''}`}>
+                        {t.home.popularEmptySub}
                       </p>
                     </div>
-                  ))}
+                  )}
                 </div>
+              </section>
+
+              {/* 4. Qualité — 4-step quality control */}
+              <QualitySystemSection lang={lang} />
+
+              {/* 5. Pourquoi MOTORXIA OIL — Beige background + White cards */}
+              <section
+                id="pourquoi"
+                dir={isAr ? 'rtl' : 'ltr'}
+                className="bg-[#E8DCC8] py-16 sm:py-20 border-t border-[#D9D9D9]"
+              >
+                <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
+                  <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                    <div>
+                      <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#C9A86A] mb-1.5">
+                        {t.home.industrialStandards}
+                      </p>
+                      <h2 className="font-display text-2xl sm:text-[36px] font-black text-[#4A3F35] tracking-tight">
+                        {(() => {
+                          const words = t.home.whyTitle.trim().split(' ');
+                          if (words.length > 1) {
+                            return (
+                              <>
+                                {words.slice(0, -1).join(' ')}{' '}
+                                <span className="text-[#C9A86A]">{words[words.length - 1]}</span>
+                              </>
+                            );
+                          }
+                          return t.home.whyTitle;
+                        })()}
+                      </h2>
+                    </div>
+
+                    <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#C9A86A] whitespace-nowrap self-start sm:self-end">
+                      API · OEM · ACEA · JASO
+                    </span>
+                  </div>
+
+                  <div className="relative grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-x-10">
+                    <div
+                      aria-hidden="true"
+                      className="hidden md:block absolute left-1/2 top-2 bottom-2 w-px bg-[#D9D9D9] -translate-x-1/2"
+                    />
+
+                    {(() => {
+                      const leftTexts =
+                        t.home.whyLeft.length > 0
+                          ? t.home.whyLeft
+                          : WHY_LEFT.map((i) => i.text);
+                      const rightTexts =
+                        t.home.whyRight.length > 0
+                          ? t.home.whyRight
+                          : WHY_RIGHT.map((i) => i.text);
+                      const allWhy = [
+                        ...leftTexts.map((text, idx) => ({
+                          key: `wl-${idx}`,
+                          text,
+                          Icon: LEFT_ICONS[idx % LEFT_ICONS.length],
+                        })),
+                        ...rightTexts.map((text, idx) => ({
+                          key: `wr-${idx}`,
+                          text,
+                          Icon: RIGHT_ICONS[idx % RIGHT_ICONS.length],
+                        })),
+                      ];
+                      const mid = Math.ceil(allWhy.length / 2);
+                      const col1 = allWhy.slice(0, mid);
+                      const col2 = allWhy.slice(mid);
+
+                      return (
+                        <>
+                          <div className="space-y-3.5">
+                            {col1.map(({ key, text, Icon }) => (
+                              <div
+                                key={key}
+                                className="flex items-center justify-between gap-4 rounded-[16px] bg-[#FFFFFF] border border-[#D9D9D9] shadow-[0_4px_16px_rgba(74,63,53,0.05)] px-5 py-4"
+                              >
+                                <p className="text-xs sm:text-[13px] font-semibold text-[#4A3F35] leading-snug">
+                                  {text}
+                                </p>
+                                <span className="w-9 h-9 rounded-full bg-[#E8DCC8]/55 border border-[#D9D9D9] text-[#C9A86A] inline-flex items-center justify-center shrink-0">
+                                  <Icon className="w-4 h-4" />
+                                </span>
+                              </div>
+                            ))}
+                          </div>
+
+                          <div className="space-y-3.5">
+                            {col2.map(({ key, text, Icon }) => (
+                              <div
+                                key={key}
+                                className="flex items-center gap-4 rounded-[16px] bg-[#FFFFFF] border border-[#D9D9D9] shadow-[0_4px_16px_rgba(74,63,53,0.05)] px-5 py-4"
+                              >
+                                <span className="w-9 h-9 rounded-full bg-[#E8DCC8]/55 border border-[#D9D9D9] text-[#C9A86A] inline-flex items-center justify-center shrink-0">
+                                  <Icon className="w-4 h-4" />
+                                </span>
+                                <p className="text-xs sm:text-[13px] font-semibold text-[#4A3F35] leading-snug">
+                                  {text}
+                                </p>
+                              </div>
+                            ))}
+                          </div>
+                        </>
+                      );
+                    })()}
+                  </div>
+
+                  {/* 4 Pillar Cards */}
+                  <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    {(t.home.pillars.length === PILLARS.length ? t.home.pillars : PILLARS).map((pillar) => (
+                      <div
+                        key={pillar.num}
+                        className="rounded-[20px] bg-[#FFFFFF] border border-[#D9D9D9] shadow-[0_4px_18px_rgba(74,63,53,0.06)] p-6 flex flex-col justify-start min-h-[140px]"
+                      >
+                        <span className="inline-flex items-center gap-1.5 text-xs font-black text-[#C9A86A] font-tabular">
+                          <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#C9A86A]" />
+                          {pillar.num}
+                        </span>
+                        <h3 className="mt-1.5 text-lg font-extrabold text-[#4A3F35]">
+                          {pillar.title}
+                        </h3>
+                        <p className="mt-2 text-xs text-[#8A7A6B] leading-relaxed">
+                          {pillar.desc}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
               </div>
             </section>
 

@@ -5,15 +5,17 @@
     --font-display: "Plus Jakarta Sans", "Cairo", sans-serif;
     --font-body: "Plus Jakarta Sans", "Cairo", sans-serif;
     --font-mono: "JetBrains Mono", monospace;
+    --mx-white: #FFFFFF;
     --mx-ivory: #FFFFF0;
     --mx-cream: #FFFDD0;
-    --mx-oatmeal: #E8DCC8;
-    --mx-sand: #F5F5DC;
-    --mx-border: #EADFC8;
-    --mx-pink-beige: #F2D8C9;
-    --mx-dark-beige: #8A6F4D;
-    --mx-taupe: #6B5D4F;
-    --mx-espresso: #4A3F35;
+    --mx-beige: #E8DCC8;
+    --mx-gold: #C9A86A;
+    --mx-bronze: #A67C52;
+    --mx-brown: #4A3F35;
+    --mx-taupe: #8A7A6B;
+    --mx-silver: #D9D9D9;
+    --mx-charcoal: #2B2B2B;
+    --mx-black: #111111;
     --mx-brand-orange: #FF6B00;
     --mx-bg: #FFFFF0;
     --mx-text: #4A3F35;
@@ -122,6 +124,56 @@
 
 .animate-bottle-reveal {
   animation: bottleReveal 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes heroBadgePulse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translate3d(0, 0, 0) scale(1.045);
+    opacity: 0.92;
+  }
+}
+
+.hero-cine-enter {
+  transition:
+    transform 1000ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 1000ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.hero-cine-exit {
+  transition:
+    transform 800ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.hero-cine-dragging {
+  transition: none !important;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.hero-cine-badge-pulse {
+  animation: heroBadgePulse 2.8s cubic-bezier(0.4, 0, 0.6, 1) 1.5s infinite;
+  will-change: transform, opacity;
+}
+
+.hero-slide-transition {
+  transition:
+    transform 1000ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 1000ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {

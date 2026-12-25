@@ -80,11 +80,11 @@ export const BrandsMarquee: React.FC<BrandsMarqueeProps> = ({ lang = 'fr' }) => 
   return (
     <section
       id="marques"
-      className="py-16 sm:py-20 bg-[#FFFFF0] border-t border-[#EADFC8] text-center"
+      className="py-16 sm:py-20 bg-[#FFFFF0] border-t border-[#D9D9D9] text-center"
     >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         <p
-          className={`text-xs font-bold text-[#8A6F4D] ${
+          className={`text-xs font-bold text-[#C9A86A] ${
             isRtl ? 'tracking-normal' : 'uppercase tracking-[0.18em]'
           }`}
         >
@@ -93,15 +93,15 @@ export const BrandsMarquee: React.FC<BrandsMarqueeProps> = ({ lang = 'fr' }) => 
 
         <h2 className="font-display text-2xl sm:text-[36px] font-black text-[#4A3F35] tracking-tight mt-2">
           {titleHead}
-          <span className="text-[#8A6F4D]">{titleAccent}</span>
+          <span className="text-[#C9A86A]">{titleAccent}</span>
         </h2>
 
         <span
           aria-hidden="true"
-          className="inline-block w-12 h-1 rounded-full bg-[#8A6F4D] mt-4"
+          className="inline-block w-12 h-1 rounded-full bg-[#C9A86A] mt-4"
         />
 
-        <p className="text-sm sm:text-[15px] text-[#6B5D4F] mt-4 max-w-2xl mx-auto leading-relaxed">
+        <p className="text-sm sm:text-[15px] text-[#8A7A6B] mt-4 max-w-2xl mx-auto leading-relaxed">
           {copy.subtitle}
         </p>
 

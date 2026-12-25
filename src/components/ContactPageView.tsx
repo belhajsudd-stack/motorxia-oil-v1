@@ -111,10 +111,10 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({
       dir={isAr ? 'rtl' : 'ltr'}
       className="w-full bg-[#FFFFF0] text-[#4A3F35] min-h-[76vh] pb-16"
     >
-      {/* Page Header: Oatmeal dissolving into Ivory */}
-      <div className="w-full bg-[linear-gradient(180deg,#E8DCC8_0%,#E8DCC8_65%,#F5F5DC_88%,#FFFFF0_100%)] pt-14 sm:pt-16 pb-10 sm:pb-12">
+      {/* Page Header: Beige dissolving into Ivory */}
+      <div className="w-full bg-[linear-gradient(180deg,#E8DCC8_0%,#E8DCC8_65%,#FFFFF0_100%)] pt-14 sm:pt-16 pb-10 sm:pb-12">
         <div className="max-w-[1160px] mx-auto px-4 sm:px-6 text-center sm:text-start">
-          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#8A6F4D] mb-2">
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#A67C52] mb-2">
             {t.contact.eyebrow}
           </p>
           <h1 className="font-display text-3xl sm:text-[42px] font-black text-[#4A3F35] tracking-tight leading-tight">
@@ -124,22 +124,22 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({
                 return (
                   <>
                     {words.slice(0, -1).join(' ')}{' '}
-                    <span className="text-[#8A6F4D]">{words[words.length - 1]}</span>
+                    <span className="text-[#C9A86A]">{words[words.length - 1]}</span>
                   </>
                 );
               }
               return t.contact.title;
             })()}
           </h1>
-          <div className="mt-3 mx-auto sm:mx-0 h-1 w-16 rounded-full bg-[#8A6F4D]" />
+          <div className="mt-3 mx-auto sm:mx-0 h-1 w-16 rounded-full bg-[#C9A86A]" />
         </div>
       </div>
 
       {/* Main Contact Split: Form on top (mobile) / left (desktop), Info below / right */}
       <div className="max-w-[1160px] mx-auto px-4 sm:px-6 -mt-2">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          {/* LEFT: Cream Form Card */}
-          <div className="order-1 lg:col-span-7 rounded-[24px] bg-[#FFFDD0] border border-[#EADFC8] shadow-[0_14px_42px_rgba(74,63,53,0.08)] p-7 sm:p-11">
+          {/* LEFT: White Form Card */}
+          <div className="order-1 lg:col-span-7 rounded-[24px] bg-[#FFFFFF] border border-[#D9D9D9] shadow-[0_14px_42px_rgba(74,63,53,0.08)] p-7 sm:p-11">
             <h2 className="font-display text-2xl sm:text-[32px] font-black text-[#4A3F35] tracking-tight leading-tight">
               {(() => {
                 const words = labels.formTitle.trim().split(' ');
@@ -147,7 +147,7 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({
                   return (
                     <>
                       {words.slice(0, -1).join(' ')}{' '}
-                      <span className="text-[#8A6F4D]">{words[words.length - 1]}</span>
+                      <span className="text-[#C9A86A]">{words[words.length - 1]}</span>
                     </>
                   );
                 }
@@ -156,12 +156,12 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({
             </h2>
 
             {readyWaUrl ? (
-              <div className="mt-8 rounded-2xl bg-[#FFFFF0] border border-[#EADFC8] p-7 text-center space-y-4">
-                <CheckCircle2 className="w-11 h-11 text-[#8A6F4D] mx-auto" />
+              <div className="mt-8 rounded-2xl bg-[#FFFFF0] border border-[#D9D9D9] p-7 text-center space-y-4">
+                <CheckCircle2 className="w-11 h-11 text-[#C9A86A] mx-auto" />
                 <h3 className="font-display text-xl font-extrabold text-[#4A3F35]">
                   {labels.sentTitle}
                 </h3>
-                <p className="text-sm text-[#6B5D4F] max-w-md mx-auto leading-relaxed">
+                <p className="text-sm text-[#8A7A6B] max-w-md mx-auto leading-relaxed">
                   {labels.sentSub}
                 </p>
                 <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -169,9 +169,9 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({
                     href={readyWaUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full sm:w-auto h-[48px] px-[28px] py-[14px] rounded-full inline-flex items-center justify-center gap-2 bg-[#4A3F35] hover:bg-[#8A6F4D] text-white text-[15px] leading-none font-bold shadow-[0_8px_22px_rgba(74,63,53,0.20)] hover:-translate-y-[2px] transition-all duration-200 whitespace-nowrap"
+                    className="w-full sm:w-auto h-[48px] px-[28px] py-[14px] rounded-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1EBE57] text-white text-[15px] leading-none font-bold shadow-[0_8px_22px_rgba(37,211,102,0.28)] hover:-translate-y-[2px] transition-all duration-200 whitespace-nowrap"
                   >
-                    <MessageCircle className="w-4 h-4 shrink-0" />
+                    <MessageCircle className="w-4 h-4 shrink-0 text-white" />
                     <span>{labels.openWaBtn}</span>
                   </a>
                   <button
@@ -181,7 +181,7 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({
                       setMessage('');
                       setSubject('');
                     }}
-                    className="w-full sm:w-auto h-[48px] px-6 rounded-full bg-[#FFFDD0] hover:bg-[#F5F5DC] border-[1.5px] border-[#4A3F35] text-[#4A3F35] text-[14px] leading-none font-bold cursor-pointer transition-colors"
+                    className="w-full sm:w-auto h-[48px] px-6 rounded-full bg-[#4A3F35] hover:bg-[#A67C52] text-white text-[14px] leading-none font-bold cursor-pointer transition-colors"
                   >
                     {labels.newMsgBtn}
                   </button>
@@ -192,7 +192,7 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({
                 {errorMsg && (
                   <div
                     role="alert"
-                    className="rounded-xl bg-[#F2D8C9]/60 border border-[#8A6F4D] text-[#4A3F35] text-xs font-bold px-4 py-3"
+                    className="rounded-xl bg-[#E8DCC8]/70 border border-[#C9A86A] text-[#111111] text-xs font-bold px-4 py-3"
                   >
                     {errorMsg}
                   </div>
@@ -210,7 +210,7 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder={labels.namePlaceholder}
-                      className="w-full bg-transparent text-[15px] text-[#4A3F35] placeholder:text-[#8A6F4D]/70 pb-3 pt-1 border-0 border-b-[1.5px] border-[#EADFC8] focus:border-[#8A6F4D] focus:outline-none transition-colors duration-200"
+                      className="w-full bg-transparent text-[15px] text-[#4A3F35] placeholder:text-[#8A7A6B] pb-3 pt-1 border-0 border-b-[1.5px] border-[#D9D9D9] focus:border-[#C9A86A] focus:outline-none transition-colors duration-200"
                     />
                   </div>
 
@@ -224,7 +224,7 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder={labels.emailPlaceholder}
-                      className="w-full bg-transparent text-[15px] text-[#4A3F35] placeholder:text-[#8A6F4D]/70 pb-3 pt-1 border-0 border-b-[1.5px] border-[#EADFC8] focus:border-[#8A6F4D] focus:outline-none transition-colors duration-200"
+                      className="w-full bg-transparent text-[15px] text-[#4A3F35] placeholder:text-[#8A7A6B] pb-3 pt-1 border-0 border-b-[1.5px] border-[#D9D9D9] focus:border-[#C9A86A] focus:outline-none transition-colors duration-200"
                     />
                   </div>
                 </div>
@@ -240,7 +240,7 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
                     placeholder={labels.subjectPlaceholder}
-                    className="w-full bg-transparent text-[15px] text-[#4A3F35] placeholder:text-[#8A6F4D]/70 pb-3 pt-1 border-0 border-b-[1.5px] border-[#EADFC8] focus:border-[#8A6F4D] focus:outline-none transition-colors duration-200"
+                    className="w-full bg-transparent text-[15px] text-[#4A3F35] placeholder:text-[#8A7A6B] pb-3 pt-1 border-0 border-b-[1.5px] border-[#D9D9D9] focus:border-[#C9A86A] focus:outline-none transition-colors duration-200"
                   />
                 </div>
 
@@ -255,18 +255,18 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder={labels.messagePlaceholder}
-                    className="w-full bg-transparent text-[15px] text-[#4A3F35] placeholder:text-[#8A6F4D]/70 pb-3 pt-1 border-0 border-b-[1.5px] border-[#EADFC8] focus:border-[#8A6F4D] focus:outline-none resize-none transition-colors duration-200"
+                    className="w-full bg-transparent text-[15px] text-[#4A3F35] placeholder:text-[#8A7A6B] pb-3 pt-1 border-0 border-b-[1.5px] border-[#D9D9D9] focus:border-[#C9A86A] focus:outline-none resize-none transition-colors duration-200"
                   />
                 </div>
 
-                {/* Single Focal-Point Espresso Submit Button */}
+                {/* Single Focal-Point Dark Brown Submit Button */}
                 <div className="pt-2 flex flex-wrap items-center gap-4">
                   <button
                     type="submit"
-                    className="h-[48px] px-[34px] py-[14px] rounded-full inline-flex items-center justify-center gap-2 bg-[#4A3F35] hover:bg-[#8A6F4D] text-white text-[16px] leading-none font-bold shadow-[0_10px_26px_rgba(74,63,53,0.22)] hover:-translate-y-[2px] hover:shadow-[0_14px_32px_rgba(138,111,77,0.28)] active:translate-y-0 cursor-pointer transition-all duration-200 whitespace-nowrap"
+                    className="h-[48px] px-[34px] py-[14px] rounded-full inline-flex items-center justify-center gap-2 bg-[#4A3F35] hover:bg-[#A67C52] text-white text-[16px] leading-none font-bold shadow-[0_10px_26px_rgba(74,63,53,0.22)] hover:-translate-y-[2px] hover:shadow-[0_14px_32px_rgba(166,124,82,0.32)] active:translate-y-0 cursor-pointer transition-all duration-200 whitespace-nowrap"
                   >
                     <span>{labels.sendBtn}</span>
-                    <Send className={`w-4 h-4 text-white shrink-0 ${isAr ? 'rotate-180' : ''}`} />
+                    <Send className={`w-4 h-4 text-[#C9A86A] shrink-0 ${isAr ? 'rotate-180' : ''}`} />
                   </button>
                 </div>
               </form>
@@ -279,7 +279,7 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({
               <h2 className="font-display text-2xl sm:text-[32px] font-black text-[#4A3F35] tracking-tight leading-tight">
                 {labels.infoTitle}
               </h2>
-              <p className="mt-2.5 text-sm text-[#6B5D4F] leading-relaxed max-w-md">
+              <p className="mt-2.5 text-sm text-[#8A7A6B] leading-relaxed max-w-md">
                 {t.contact.note}
               </p>
             </div>
@@ -287,32 +287,32 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({
             <div className="space-y-6">
               {/* ADRESSE */}
               <div className="flex items-start gap-4">
-                <span className="w-10 h-10 rounded-xl bg-[#FFFDD0] border border-[#EADFC8] shadow-sm inline-flex items-center justify-center shrink-0 mt-0.5">
-                  <MapPin className="w-4 h-4 text-[#8A6F4D]" />
+                <span className="w-10 h-10 rounded-xl bg-[#FFFFFF] border border-[#D9D9D9] shadow-sm inline-flex items-center justify-center shrink-0 mt-0.5">
+                  <MapPin className="w-4 h-4 text-[#C9A86A]" />
                 </span>
                 <div>
-                  <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#8A6F4D]">
+                  <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#C9A86A]">
                     {labels.addressTitle}
                   </p>
                   <p className="mt-1 text-[16px] font-bold text-[#4A3F35] leading-snug">
                     {t.common.address}
                   </p>
-                  <p className="mt-1 inline-flex items-center gap-1.5 text-xs font-medium text-[#6B5D4F]">
-                    <Clock className="w-3.5 h-3.5 text-[#8A6F4D]" />
+                  <p className="mt-1 inline-flex items-center gap-1.5 text-xs font-medium text-[#8A7A6B]">
+                    <Clock className="w-3.5 h-3.5 text-[#C9A86A]" />
                     <span>{t.common.hours}</span>
                   </p>
                 </div>
               </div>
 
-              <div className="h-px bg-[#EADFC8]" />
+              <div className="h-px bg-[#D9D9D9]" />
 
               {/* TÉLÉPHONE */}
               <div className="flex items-start gap-4">
-                <span className="w-10 h-10 rounded-xl bg-[#FFFDD0] border border-[#EADFC8] shadow-sm inline-flex items-center justify-center shrink-0 mt-0.5">
-                  <Phone className="w-4 h-4 text-[#8A6F4D]" />
+                <span className="w-10 h-10 rounded-xl bg-[#FFFFFF] border border-[#D9D9D9] shadow-sm inline-flex items-center justify-center shrink-0 mt-0.5">
+                  <Phone className="w-4 h-4 text-[#C9A86A]" />
                 </span>
                 <div>
-                  <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#8A6F4D]">
+                  <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#C9A86A]">
                     {labels.phoneTitle}
                   </p>
                   <div className="mt-1 space-y-1">
@@ -321,14 +321,14 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({
                       target="_blank"
                       rel="noopener noreferrer"
                       dir="ltr"
-                      className="block text-[16px] font-bold text-[#4A3F35] hover:text-[#8A6F4D] font-tabular transition-colors text-start"
+                      className="block text-[16px] font-bold text-[#4A3F35] hover:text-[#A67C52] font-tabular transition-colors text-start"
                     >
                       {TEMP_CONTACT.whatsappDisplay}
                     </a>
                     <a
                       href={TEMP_CONTACT.phoneHref}
                       dir="ltr"
-                      className="block text-[14px] font-semibold text-[#6B5D4F] hover:text-[#4A3F35] font-tabular transition-colors text-start"
+                      className="block text-[14px] font-semibold text-[#8A7A6B] hover:text-[#4A3F35] font-tabular transition-colors text-start"
                     >
                       {TEMP_CONTACT.whatsappLocal}
                     </a>
@@ -336,20 +336,20 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({
                 </div>
               </div>
 
-              <div className="h-px bg-[#EADFC8]" />
+              <div className="h-px bg-[#D9D9D9]" />
 
               {/* EMAIL */}
               <div className="flex items-start gap-4">
-                <span className="w-10 h-10 rounded-xl bg-[#FFFDD0] border border-[#EADFC8] shadow-sm inline-flex items-center justify-center shrink-0 mt-0.5">
-                  <Mail className="w-4 h-4 text-[#8A6F4D]" />
+                <span className="w-10 h-10 rounded-xl bg-[#FFFFFF] border border-[#D9D9D9] shadow-sm inline-flex items-center justify-center shrink-0 mt-0.5">
+                  <Mail className="w-4 h-4 text-[#C9A86A]" />
                 </span>
                 <div>
-                  <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#8A6F4D]">
+                  <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#C9A86A]">
                     {labels.emailTitle}
                   </p>
                   <a
                     href={`mailto:${TEMP_EMAIL}`}
-                    className="mt-1 block text-[16px] font-bold text-[#4A3F35] hover:text-[#8A6F4D] transition-colors break-all"
+                    className="mt-1 block text-[16px] font-bold text-[#4A3F35] hover:text-[#A67C52] transition-colors break-all"
                   >
                     {TEMP_EMAIL}
                   </a>
@@ -363,16 +363,16 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({
                 href={directWaUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="h-[44px] px-5 rounded-full inline-flex items-center justify-center gap-2 bg-[#4A3F35] hover:bg-[#8A6F4D] text-white text-[14px] leading-none font-bold shadow-[0_6px_18px_rgba(74,63,53,0.18)] hover:-translate-y-[1px] transition-all duration-200 whitespace-nowrap"
+                className="h-[44px] px-5 rounded-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1EBE57] text-white text-[14px] leading-none font-bold shadow-[0_6px_18px_rgba(37,211,102,0.28)] hover:-translate-y-[1px] transition-all duration-200 whitespace-nowrap"
               >
-                <MessageCircle className="w-4 h-4 shrink-0" />
+                <MessageCircle className="w-4 h-4 shrink-0 text-white" />
                 <span>WhatsApp</span>
               </a>
 
               <button
                 type="button"
                 onClick={onGoOrder}
-                className="h-[44px] px-5 rounded-full bg-[#FFFDD0] hover:bg-[#F5F5DC] border-[1.5px] border-[#4A3F35] text-[#4A3F35] text-[14px] leading-none font-bold shadow-sm hover:-translate-y-[1px] cursor-pointer transition-all duration-200 whitespace-nowrap"
+                className="h-[44px] px-5 rounded-full bg-[#F2E6D0]/85 hover:bg-[#C9A86A] backdrop-blur-sm border border-[#C9A86A] text-[#4A3F35] hover:text-white text-[14px] leading-none font-bold shadow-[0_4px_14px_rgba(201,168,106,0.18)] hover:-translate-y-[1px] cursor-pointer transition-all duration-200 whitespace-nowrap"
               >
                 {t.common.orderProducts}
               </button>
@@ -381,7 +381,7 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({
         </div>
 
         {/* Clean Location Map Row */}
-        <div className="mt-12 relative border border-[#EADFC8] rounded-[24px] overflow-hidden bg-[#FFFDD0] shadow-[0_10px_32px_rgba(74,63,53,0.08)] min-h-[280px] sm:min-h-[320px]">
+        <div className="mt-12 relative border border-[#D9D9D9] rounded-[24px] overflow-hidden bg-[#FFFFFF] shadow-[0_10px_32px_rgba(74,63,53,0.08)] min-h-[280px] sm:min-h-[320px]">
           <iframe
             title="Carte Tikiouine, Agadir, Maroc"
             src={TIKIOUINE_OSM_EMBED}
@@ -389,11 +389,11 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({
             className="absolute inset-0 w-full h-full border-0"
           />
 
-          <div className="relative z-10 m-4 inline-block max-w-[260px] rounded-2xl bg-[#FFFFF0]/95 backdrop-blur-xl shadow-lg border border-[#EADFC8] p-4">
+          <div className="relative z-10 m-4 inline-block max-w-[260px] rounded-2xl bg-[#FFFFFF]/95 backdrop-blur-xl shadow-lg border border-[#D9D9D9] p-4">
             <p className="text-sm font-extrabold text-[#4A3F35] leading-snug">
               STE BELHAJ SUD — Tikiouine
             </p>
-            <p className="text-[11px] text-[#6B5D4F] mt-0.5">
+            <p className="text-[11px] text-[#8A7A6B] mt-0.5">
               {t.common.locationLabel}
             </p>
             <div className="mt-3 flex items-center gap-2">
@@ -401,9 +401,9 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({
                 href={TIKIOUINE_MAP_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#4A3F35] hover:bg-[#8A6F4D] text-white text-[11px] font-bold px-3.5 py-1.5 transition-all"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#4A3F35] hover:bg-[#A67C52] text-white text-[11px] font-bold px-3.5 py-1.5 transition-all"
               >
-                <ExternalLink className="w-3.5 h-3.5" />
+                <ExternalLink className="w-3.5 h-3.5 text-[#C9A86A]" />
                 <span>{t.common.openInMaps}</span>
               </a>
               <a
@@ -411,7 +411,7 @@ export const ContactPageView: React.FC<ContactPageViewProps> = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={t.common.directions}
-                className="w-8 h-8 rounded-full border border-[#EADFC8] bg-[#FFFDD0] hover:bg-[#4A3F35] text-[#4A3F35] hover:text-white inline-flex items-center justify-center transition-colors shrink-0"
+                className="w-8 h-8 rounded-full bg-[#4A3F35] hover:bg-[#A67C52] text-white inline-flex items-center justify-center transition-colors shrink-0"
               >
                 <Navigation className="w-3.5 h-3.5" />
               </a>

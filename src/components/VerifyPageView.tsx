@@ -290,8 +290,8 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
         dir={isAr ? 'rtl' : 'ltr'}
         className="min-h-screen w-full bg-[#FFFFF0] text-[#4A3F35] flex flex-col"
       >
-        {/* Brand Header (Ivory with Beige border) */}
-        <header className="relative z-20 w-full bg-[#FFFFF0] border-b border-[#EADFC8] shadow-sm">
+        {/* Brand Header (Ivory with Silver Grey border) */}
+        <header className="relative z-20 w-full bg-[#FFFFF0] border-b border-[#D9D9D9] shadow-sm">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 min-h-[72px] lg:min-h-[88px] py-2.5 flex items-center justify-between gap-3">
             <button
               type="button"
@@ -308,7 +308,7 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
                 <span className="block font-display text-[16px] sm:text-[19px] font-black italic tracking-[0.04em] text-[#FF6B00] whitespace-nowrap">
                   MOTORXIA OIL
                 </span>
-                <span className="block text-[9px] sm:text-[10px] font-bold text-[#6B5D4F] font-ar mt-0.5 text-end">
+                <span className="block text-[9px] sm:text-[10px] font-bold text-[#8A7A6B] font-ar mt-0.5 text-end">
                   زيت المحركات
                 </span>
               </div>
@@ -318,7 +318,7 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
               type="button"
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-label={t.nav.menu}
-              className="w-9 h-9 rounded-full hover:bg-[#F5F5DC] inline-flex items-center justify-center text-[#4A3F35] cursor-pointer transition-colors"
+              className="w-9 h-9 rounded-full hover:bg-[#E8DCC8] inline-flex items-center justify-center text-[#4A3F35] cursor-pointer transition-colors"
             >
               {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -326,7 +326,7 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
           </div>
 
           {menuOpen && (
-            <div className="absolute top-full inset-x-0 bg-[#FFFFF0] border-b border-[#EADFC8] shadow-xl">
+            <div className="absolute top-full inset-x-0 bg-[#FFFFFF] border-b border-[#D9D9D9] shadow-xl">
               <div className="max-w-3xl mx-auto px-4 sm:px-6 py-3 flex flex-col gap-2 text-xs font-bold text-[#4A3F35]">
                 <button
                   type="button"
@@ -334,7 +334,7 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
                     setMenuOpen(false);
                     onVisitWebsite();
                   }}
-                  className="text-start py-2 px-3 rounded-lg hover:bg-[#F5F5DC] cursor-pointer"
+                  className="text-start py-2 px-3 rounded-lg hover:bg-[#E8DCC8]/60 cursor-pointer"
                 >
                   {t.common.officialWebsite}
                 </button>
@@ -344,12 +344,12 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
                     setMenuOpen(false);
                     onRescan();
                   }}
-                  className="text-start py-2 px-3 rounded-lg hover:bg-[#F5F5DC] cursor-pointer"
+                  className="text-start py-2 px-3 rounded-lg hover:bg-[#E8DCC8]/60 cursor-pointer"
                 >
                   {t.verify.rescanAnother}
                 </button>
-                <div className="pt-2 border-t border-[#EADFC8]">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#8A6F4D] mb-1.5 px-1">
+                <div className="pt-2 border-t border-[#D9D9D9]">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#C9A86A] mb-1.5 px-1">
                     {t.nav.language}
                   </p>
                   <LanguageSelector
@@ -376,7 +376,7 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
 
         {/* Center Red Warning Content (Zero product data) */}
         <div className="flex-1 w-full max-w-2xl mx-auto px-4 sm:px-6 py-5 sm:py-8 flex flex-col justify-between gap-5">
-            <div className="rounded-2xl bg-[#FFFDD0] border-2 border-red-300 p-6 text-center shadow-[0_12px_32px_rgba(74,63,53,0.08)] space-y-4">
+            <div className="rounded-2xl bg-[#FFFFFF] border-2 border-red-300 p-6 text-center shadow-[0_12px_32px_rgba(74,63,53,0.08)] space-y-4">
               {/* Large Red Icon */}
               <div className="mx-auto w-24 h-24 rounded-full bg-red-100 border-4 border-red-200 flex items-center justify-center shadow-[0_0_32px_rgba(220,38,38,0.22)]">
                 <ShieldX className="w-12 h-12 text-[#dc2626]" />
@@ -400,7 +400,7 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
               </div>
 
               {/* Scanned Code Display */}
-              <div className="rounded-xl bg-[#F5F5DC] border border-red-200 px-4 py-3 flex items-center justify-between gap-2">
+              <div className="rounded-xl bg-[#E8DCC8]/40 border border-red-200 px-4 py-3 flex items-center justify-between gap-2">
                 <div className="text-start min-w-0">
                   <p className="text-[10px] font-bold uppercase tracking-wider text-red-600">
                     {t.verify.scannedCode}
@@ -412,7 +412,7 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
                 <button
                   type="button"
                   onClick={handleCopyCode}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#FFFFF0] hover:bg-[#F5F5DC] border border-red-200 text-[10px] font-bold text-red-700 cursor-pointer shrink-0 transition-colors"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#FFFFFF] hover:bg-[#E8DCC8]/50 border border-red-200 text-[10px] font-bold text-red-700 cursor-pointer shrink-0 transition-colors"
                 >
                   <Copy className="w-3 h-3" />
                   <span>{copied ? t.common.copied : t.common.copy}</span>
@@ -430,7 +430,7 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
                   setRetryCode('');
                   onRescan();
                 }}
-                className="w-full h-[48px] px-6 rounded-full bg-[#4A3F35] hover:bg-[#8A6F4D] text-white text-[16px] font-bold leading-none shadow-[0_10px_28px_rgba(74,63,53,0.22)] hover:-translate-y-[2px] hover:shadow-[0_14px_34px_rgba(138,111,77,0.32)] active:translate-y-0 inline-flex items-center justify-center gap-2.5 cursor-pointer transition-all duration-200"
+                className="w-full h-[48px] px-6 rounded-full bg-[#4A3F35] hover:bg-[#A67C52] text-white text-[16px] font-bold leading-none shadow-[0_10px_28px_rgba(74,63,53,0.22)] hover:-translate-y-[2px] hover:shadow-[0_14px_34px_rgba(166,124,82,0.32)] active:translate-y-0 inline-flex items-center justify-center gap-2.5 cursor-pointer transition-all duration-200"
               >
                 <span aria-hidden="true" className="text-[18px] leading-none">
                   📸
@@ -444,9 +444,9 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
               <button
                 type="button"
                 onClick={handleOpenRetry}
-                className="w-full h-[48px] px-6 rounded-full bg-[#FFFDD0] hover:bg-[#F5F5DC] border-2 border-[#4A3F35] text-[#4A3F35] text-[16px] font-bold leading-none shadow-[0_4px_14px_rgba(74,63,53,0.08)] hover:-translate-y-[1px] active:translate-y-0 inline-flex items-center justify-center gap-2 cursor-pointer transition-all duration-200"
+                className="w-full h-[48px] px-6 rounded-full bg-[#4A3F35] hover:bg-[#A67C52] text-white text-[16px] font-bold leading-none shadow-[0_4px_14px_rgba(74,63,53,0.14)] hover:-translate-y-[1px] active:translate-y-0 inline-flex items-center justify-center gap-2 cursor-pointer transition-all duration-200"
               >
-                <RotateCcw className="w-4 h-4 shrink-0 text-[#8A6F4D]" />
+                <RotateCcw className="w-4 h-4 shrink-0 text-[#C9A86A]" />
                 <span className={isAr ? 'font-ar' : ''}>
                   {isAr ? 'إعادة المحاولة برمز آخر' : 'Réessayer avec un autre code'}
                 </span>
@@ -456,7 +456,7 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
               {retryOpen && (
                 <form
                   onSubmit={handleRetrySubmit}
-                  className="rounded-2xl bg-[#FFFDD0] border border-[#EADFC8] p-3.5 shadow-[0_6px_18px_rgba(74,63,53,0.06)] space-y-2.5"
+                  className="rounded-2xl bg-[#FFFFFF] border border-[#D9D9D9] p-3.5 shadow-[0_6px_18px_rgba(74,63,53,0.06)] space-y-2.5"
                 >
                   <label
                     htmlFor="retry-verify-code"
@@ -473,11 +473,11 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
                       onChange={(e) => setRetryCode(e.target.value)}
                       placeholder={t.scanner.codePlaceholder}
                       dir="ltr"
-                      className="flex-1 h-[46px] px-3.5 rounded-[12px] bg-[#FFFFF0] border border-[#EADFC8] text-[#4A3F35] font-mono text-sm placeholder:font-sans placeholder:text-[#6B5D4F]/70 focus:outline-none focus:ring-2 focus:ring-[#8A6F4D] focus:border-[#8A6F4D]"
+                      className="flex-1 h-[46px] px-3.5 rounded-[12px] bg-[#FFFFF0] border border-[#D9D9D9] text-[#4A3F35] font-mono text-sm placeholder:font-sans placeholder:text-[#8A7A6B]/70 focus:outline-none focus:ring-2 focus:ring-[#C9A86A] focus:border-[#C9A86A]"
                     />
                     <button
                       type="submit"
-                      className="h-[46px] px-6 rounded-full bg-[#8A6F4D] hover:bg-[#6B5D4F] text-white text-[14px] font-bold cursor-pointer whitespace-nowrap transition-colors"
+                      className="h-[46px] px-6 rounded-full bg-[#4A3F35] hover:bg-[#A67C52] text-white text-[14px] font-bold cursor-pointer whitespace-nowrap transition-colors"
                     >
                       {t.scanner.validate}
                     </button>
@@ -490,14 +490,14 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
                 <button
                   type="button"
                   onClick={onVisitWebsite}
-                  className={`inline-flex items-center justify-center py-1 px-2 text-[13px] font-semibold text-[#4A3F35] hover:text-[#8A6F4D] hover:underline cursor-pointer transition-colors ${isAr ? 'font-ar' : ''}`}
+                  className={`inline-flex items-center justify-center py-1 px-2 text-[13px] font-semibold text-[#4A3F35] hover:text-[#A67C52] hover:underline cursor-pointer transition-colors ${isAr ? 'font-ar' : ''}`}
                 >
                   {isAr ? 'العودة إلى الرئيسية' : "Retour à l'accueil"}
                 </button>
               </div>
 
               {/* Support actions: Signaler une contrefaçon & WhatsApp */}
-              <div className="pt-2 border-t border-[#EADFC8] space-y-2.5">
+              <div className="pt-2 border-t border-[#D9D9D9] space-y-2.5">
                 <a
                   href={reportCounterfeitUrl}
                   target="_blank"
@@ -519,17 +519,17 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
                   href={waUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full rounded-full bg-[#8A6F4D] hover:bg-[#6B5D4F] text-white px-4 py-3 shadow-[0_8px_22px_rgba(138,111,77,0.26)] flex items-center justify-between gap-3 hover:-translate-y-[2px] transition-all duration-200"
+                  className="w-full rounded-full bg-[#25D366] hover:bg-[#1EBE57] text-white px-4 py-3 shadow-[0_8px_22px_rgba(37,211,102,0.28)] flex items-center justify-between gap-3 hover:-translate-y-[2px] transition-all duration-200"
                 >
                   <div className="flex items-center gap-3 text-start">
-                    <span className="w-10 h-10 rounded-full border-2 border-[#F2D8C9] inline-flex items-center justify-center shrink-0">
-                      <MessageCircle className="w-5 h-5 text-[#F2D8C9]" />
+                    <span className="w-10 h-10 rounded-full border-2 border-white/85 inline-flex items-center justify-center shrink-0">
+                      <MessageCircle className="w-5 h-5 text-white" />
                     </span>
                     <div>
                       <p className="text-[14px] font-black leading-tight">
                         WhatsApp
                       </p>
-                      <p className="text-[10.5px] text-white/90 leading-tight mt-0.5">
+                      <p className="text-[10.5px] text-white/95 leading-tight mt-0.5">
                         {t.verify.whatsappHelp}
                       </p>
                     </div>
@@ -548,8 +548,8 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
       dir={isAr ? 'rtl' : 'ltr'}
       className="min-h-screen w-full bg-[#FFFFF0] text-[#4A3F35] flex flex-col"
     >
-      {/* 1. Full-width Brand Header (Ivory with Beige border) */}
-      <header className="relative z-20 w-full bg-[#FFFFF0] border-b border-[#EADFC8] shadow-sm mb-3">
+      {/* 1. Full-width Brand Header (Ivory with Silver Grey border) */}
+      <header className="relative z-20 w-full bg-[#FFFFF0] border-b border-[#D9D9D9] shadow-sm mb-3">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 min-h-[72px] lg:min-h-[88px] py-2.5 flex items-center justify-between gap-3">
           <button
             type="button"
@@ -566,7 +566,7 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
               <span className="block font-display text-[16px] sm:text-[19px] font-black italic tracking-[0.04em] text-[#FF6B00] whitespace-nowrap">
                 MOTORXIA OIL
               </span>
-              <span className="block text-[9px] sm:text-[10px] font-bold text-[#6B5D4F] font-ar mt-0.5 text-end">
+              <span className="block text-[9px] sm:text-[10px] font-bold text-[#8A7A6B] font-ar mt-0.5 text-end">
                 زيت المحركات
               </span>
             </div>
@@ -576,7 +576,7 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-label={t.nav.menu}
-            className="w-9 h-9 rounded-full hover:bg-[#F5F5DC] inline-flex items-center justify-center text-[#4A3F35] cursor-pointer transition-colors"
+            className="w-9 h-9 rounded-full hover:bg-[#E8DCC8] inline-flex items-center justify-center text-[#4A3F35] cursor-pointer transition-colors"
           >
             {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -584,7 +584,7 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
         </div>
 
         {menuOpen && (
-          <div className="absolute top-full inset-x-0 bg-[#FFFFF0] border-b border-[#EADFC8] shadow-xl">
+          <div className="absolute top-full inset-x-0 bg-[#FFFFFF] border-b border-[#D9D9D9] shadow-xl">
             <div className="max-w-3xl mx-auto px-4 sm:px-6 py-3 flex flex-col gap-2 text-xs font-bold text-[#4A3F35]">
               <button
                 type="button"
@@ -592,7 +592,7 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
                   setMenuOpen(false);
                   onVisitWebsite();
                 }}
-                className="text-start py-2 px-3 rounded-lg hover:bg-[#F5F5DC] cursor-pointer"
+                className="text-start py-2 px-3 rounded-lg hover:bg-[#E8DCC8]/60 cursor-pointer"
               >
                 {t.common.officialWebsite}
               </button>
@@ -602,12 +602,12 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
                   setMenuOpen(false);
                   onGoOrder();
                 }}
-                className="text-start py-2 px-3 rounded-lg hover:bg-[#F5F5DC] cursor-pointer"
+                className="text-start py-2 px-3 rounded-lg hover:bg-[#E8DCC8]/60 cursor-pointer"
               >
                 {t.verify.requestProductFr}
               </button>
-              <div className="pt-2 border-t border-[#EADFC8]">
-                <p className="text-[10px] font-bold uppercase tracking-wider text-[#8A6F4D] mb-1.5 px-1">
+              <div className="pt-2 border-t border-[#D9D9D9]">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-[#C9A86A] mb-1.5 px-1">
                   {t.nav.language}
                 </p>
                 <LanguageSelector
@@ -654,7 +654,7 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
                 <button
                   type="button"
                   onClick={onRescan}
-                  className="w-full h-[48px] px-6 rounded-full bg-[#4A3F35] hover:bg-[#8A6F4D] text-white text-[16px] font-bold leading-none shadow-[0_10px_28px_rgba(74,63,53,0.22)] hover:-translate-y-[2px] hover:shadow-[0_14px_34px_rgba(138,111,77,0.32)] active:translate-y-0 inline-flex items-center justify-center gap-2.5 cursor-pointer transition-all duration-200"
+                  className="w-full h-[48px] px-6 rounded-full bg-[#4A3F35] hover:bg-[#A67C52] text-white text-[16px] font-bold leading-none shadow-[0_10px_28px_rgba(74,63,53,0.22)] hover:-translate-y-[2px] hover:shadow-[0_14px_34px_rgba(166,124,82,0.32)] active:translate-y-0 inline-flex items-center justify-center gap-2.5 cursor-pointer transition-all duration-200"
                 >
                   <span aria-hidden="true" className="text-[18px] leading-none">
                     📸
@@ -668,7 +668,7 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
                   <button
                     type="button"
                     onClick={onVisitWebsite}
-                    className={`inline-flex items-center justify-center py-1 px-2 text-[13px] font-semibold text-[#4A3F35] hover:text-[#8A6F4D] hover:underline cursor-pointer transition-colors ${isAr ? 'font-ar' : ''}`}
+                    className={`inline-flex items-center justify-center py-1 px-2 text-[13px] font-semibold text-[#4A3F35] hover:text-[#A67C52] hover:underline cursor-pointer transition-colors ${isAr ? 'font-ar' : ''}`}
                   >
                     {isAr ? 'العودة إلى الرئيسية' : "Retour à l'accueil"}
                   </button>
@@ -678,13 +678,13 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
           )}
 
           {status.state === 'loading' && (
-            <div className="w-full rounded-xl border border-[#EADFC8] bg-[#FFFDD0] px-3.5 py-2.5 flex items-center gap-2.5">
-              <Loader2 className="w-5 h-5 text-[#8A6F4D] animate-spin shrink-0" />
+            <div className="w-full rounded-xl border border-[#D9D9D9] bg-[#FFFFFF] px-3.5 py-2.5 flex items-center gap-2.5">
+              <Loader2 className="w-5 h-5 text-[#C9A86A] animate-spin shrink-0" />
               <div>
                 <p className="text-[13px] font-extrabold text-[#4A3F35] leading-tight">
                   {t.verify.verifying}
                 </p>
-                <p dir="ltr" className="text-[11px] font-mono text-[#6B5D4F] text-start">
+                <p dir="ltr" className="text-[11px] font-mono text-[#8A7A6B] text-start">
                   {cleanCode}
                 </p>
               </div>
@@ -692,9 +692,9 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
           )}
 
           {(status.state === 'awaiting_site2' || status.state === 'error' || status.state === 'missing_code') && (
-            <div className="w-full rounded-xl border border-[#8A6F4D] bg-[#F2D8C9]/50 px-3.5 py-2.5 flex items-center justify-between gap-3">
+            <div className="w-full rounded-xl border border-[#C9A86A] bg-[#E8DCC8]/55 px-3.5 py-2.5 flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <AlertTriangle className="w-5 h-5 text-[#8A6F4D] shrink-0" />
+                <AlertTriangle className="w-5 h-5 text-[#C9A86A] shrink-0" />
                 <div>
                   <p className="text-[13px] font-extrabold text-[#4A3F35] leading-tight">
                     {status.state === 'missing_code'
@@ -703,19 +703,19 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
                         ? t.verify.site2Error
                         : t.verify.awaitingSite2}
                   </p>
-                  <p className="text-[11px] text-[#6B5D4F] leading-tight mt-0.5">
+                  <p className="text-[11px] text-[#8A7A6B] leading-tight mt-0.5">
                     {t.verify.awaitingSite2Sub}
                   </p>
                 </div>
               </div>
-              <ChevronRight className={`w-4 h-4 text-[#8A6F4D] shrink-0 ${isAr ? 'rotate-180' : ''}`} />
+              <ChevronRight className={`w-4 h-4 text-[#C9A86A] shrink-0 ${isAr ? 'rotate-180' : ''}`} />
             </div>
           )}
 
           {/* 3. Product Summary Card */}
-          <div className="rounded-2xl bg-[#FFFDD0] border border-[#EADFC8] p-3.5 shadow-[0_4px_16px_rgba(74,63,53,0.06)]">
+          <div className="rounded-2xl bg-[#FFFFFF] border border-[#D9D9D9] p-3.5 shadow-[0_4px_16px_rgba(74,63,53,0.06)]">
             <div className="flex items-start gap-3">
-              <div className="w-[88px] h-[108px] rounded-xl bg-[#F5F5DC] border border-[#EADFC8] flex items-center justify-center p-1.5 shrink-0 overflow-hidden">
+              <div className="w-[88px] h-[108px] rounded-xl bg-[#E8DCC8]/40 border border-[#D9D9D9] flex items-center justify-center p-1.5 shrink-0 overflow-hidden">
                 {verifiedData?.image ? (
                   <img
                     src={verifiedData.image}
@@ -724,7 +724,7 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
                     className="max-h-full max-w-full object-contain"
                   />
                 ) : (
-                  <div className="flex flex-col items-center justify-center text-[#8A6F4D] gap-1">
+                  <div className="flex flex-col items-center justify-center text-[#C9A86A] gap-1">
                     <Package className="w-8 h-8" />
                     <span className="text-[8px] font-bold uppercase tracking-wider text-[#4A3F35]">
                       Site 2
@@ -735,7 +735,7 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
 
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[12px] font-extrabold text-[#8A6F4D]">
+                  <span className="text-[12px] font-extrabold text-[#C9A86A]">
                     {verifiedData?.brand || 'MOTORXIA OIL'}
                   </span>
 
@@ -745,7 +745,7 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
                       {t.common.verified}
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#F2D8C9] border border-[#EADFC8] text-[9px] font-bold text-[#4A3F35] whitespace-nowrap shrink-0">
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#E8DCC8] border border-[#D9D9D9] text-[9px] font-bold text-[#111111] whitespace-nowrap shrink-0">
                       {t.common.pending}
                     </span>
                   )}
@@ -754,33 +754,33 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
                 <h1 className="mt-0.5 text-[15px] font-black text-[#4A3F35] leading-tight truncate">
                   {verifiedData?.name || t.verify.site2ProductPlaceholder}
                 </h1>
-                <p className="text-[11px] text-[#6B5D4F] mt-0.5">
+                <p className="text-[11px] text-[#8A7A6B] mt-0.5">
                   {verifiedData?.type || '—'}
                 </p>
 
                 <div className="mt-1.5 flex flex-wrap gap-1">
-                  <span className="px-2 py-0.5 rounded bg-[#F5F5DC] border border-[#EADFC8] text-[10px] font-bold text-[#4A3F35]">
+                  <span className="px-2 py-0.5 rounded bg-[#E8DCC8]/55 border border-[#D9D9D9] text-[10px] font-bold text-[#4A3F35]">
                     {verifiedData?.size || '—'}
                   </span>
-                  <span className="px-2 py-0.5 rounded bg-[#F5F5DC] border border-[#EADFC8] text-[10px] font-bold text-[#4A3F35]">
+                  <span className="px-2 py-0.5 rounded bg-[#E8DCC8]/55 border border-[#D9D9D9] text-[10px] font-bold text-[#4A3F35]">
                     {verifiedData?.viscosity || '—'}
                   </span>
-                  <span className="px-2 py-0.5 rounded bg-[#F5F5DC] border border-[#EADFC8] text-[10px] font-bold text-[#4A3F35]">
+                  <span className="px-2 py-0.5 rounded bg-[#E8DCC8]/55 border border-[#D9D9D9] text-[10px] font-bold text-[#4A3F35]">
                     {verifiedData?.norm || '—'}
                   </span>
                 </div>
 
-                <div className="mt-2 space-y-0.5 text-[10.5px] leading-tight text-[#6B5D4F] font-mono">
+                <div className="mt-2 space-y-0.5 text-[10.5px] leading-tight text-[#8A7A6B] font-mono">
                   <p>
-                    <span className="text-[#6B5D4F] font-sans">Réf : </span>
+                    <span className="text-[#8A7A6B] font-sans">Réf : </span>
                     <span className="text-[#4A3F35] font-semibold">{verifiedData?.ref || '—'}</span>
                   </p>
                   <p>
-                    <span className="text-[#6B5D4F] font-sans">Lot : </span>
+                    <span className="text-[#8A7A6B] font-sans">Lot : </span>
                     <span className="text-[#4A3F35] font-semibold">{verifiedData?.lot || '—'}</span>
                   </p>
                   <p>
-                    <span className="text-[#6B5D4F] font-sans">EXP : </span>
+                    <span className="text-[#8A7A6B] font-sans">EXP : </span>
                     <span className="text-[#4A3F35] font-semibold">{verifiedData?.exp || '—'}</span>
                   </p>
                 </div>
@@ -791,11 +791,11 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
           {/* 4. Fiche technique Card */}
           <div
             id="verify-specs-card"
-            className="rounded-2xl bg-[#FFFDD0] border border-[#EADFC8] p-3.5 shadow-[0_4px_16px_rgba(74,63,53,0.06)]"
+            className="rounded-2xl bg-[#FFFFFF] border border-[#D9D9D9] p-3.5 shadow-[0_4px_16px_rgba(74,63,53,0.06)]"
           >
-            <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#EADFC8]">
+            <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#D9D9D9]">
               <div className="flex items-center gap-2">
-                <FileText className="w-4 h-4 text-[#8A6F4D]" />
+                <FileText className="w-4 h-4 text-[#C9A86A]" />
                 <h2 className="text-[13.5px] font-extrabold text-[#4A3F35]">
                   {t.verify.specsTitle}
                 </h2>
@@ -803,41 +803,41 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
               <button
                 type="button"
                 onClick={() => setShowAllSpecs((prev) => !prev)}
-                className="inline-flex items-center gap-0.5 text-[11px] font-bold text-[#4A3F35] hover:text-[#8A6F4D] cursor-pointer"
+                className="inline-flex items-center gap-0.5 text-[11px] font-bold text-[#4A3F35] hover:text-[#A67C52] cursor-pointer"
               >
                 <span>{showAllSpecs ? t.verify.collapse : t.verify.showAll}</span>
                 <ChevronRight className={`w-3.5 h-3.5 ${isAr ? 'rotate-180' : ''}`} />
               </button>
             </div>
 
-            <div className="divide-y divide-[#EADFC8] text-[12px]">
+            <div className="divide-y divide-[#D9D9D9] text-[12px]">
               <div className="py-2 grid grid-cols-[1fr_1.1fr] items-center gap-2">
-                <span className="inline-flex items-center gap-2 text-[#6B5D4F]">
-                  <Droplets className="w-3.5 h-3.5 text-[#8A6F4D] shrink-0" />
+                <span className="inline-flex items-center gap-2 text-[#8A7A6B]">
+                  <Droplets className="w-3.5 h-3.5 text-[#C9A86A] shrink-0" />
                   {t.verify.viscosity}
                 </span>
                 <span className="font-bold text-[#4A3F35]">{verifiedData?.viscosity || '—'}</span>
               </div>
 
               <div className="py-2 grid grid-cols-[1fr_1.1fr] items-center gap-2">
-                <span className="inline-flex items-center gap-2 text-[#6B5D4F]">
-                  <BadgeCheck className="w-3.5 h-3.5 text-[#8A6F4D] shrink-0" />
+                <span className="inline-flex items-center gap-2 text-[#8A7A6B]">
+                  <BadgeCheck className="w-3.5 h-3.5 text-[#C9A86A] shrink-0" />
                   {t.verify.norm}
                 </span>
                 <span className="font-bold text-[#4A3F35]">{verifiedData?.norm || '—'}</span>
               </div>
 
               <div className="py-2 grid grid-cols-[1fr_1.1fr] items-center gap-2">
-                <span className="inline-flex items-center gap-2 text-[#6B5D4F]">
-                  <Gauge className="w-3.5 h-3.5 text-[#8A6F4D] shrink-0" />
+                <span className="inline-flex items-center gap-2 text-[#8A7A6B]">
+                  <Gauge className="w-3.5 h-3.5 text-[#C9A86A] shrink-0" />
                   {t.verify.type}
                 </span>
                 <span className="font-bold text-[#4A3F35]">{verifiedData?.type || '—'}</span>
               </div>
 
               <div className="py-2 grid grid-cols-[1fr_1.1fr] items-center gap-2">
-                <span className="inline-flex items-center gap-2 text-[#6B5D4F]">
-                  <Car className="w-3.5 h-3.5 text-[#8A6F4D] shrink-0" />
+                <span className="inline-flex items-center gap-2 text-[#8A7A6B]">
+                  <Car className="w-3.5 h-3.5 text-[#C9A86A] shrink-0" />
                   {t.verify.application}
                 </span>
                 <span className="font-bold text-[#4A3F35]">{verifiedData?.application || '—'}</span>
@@ -846,11 +846,11 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
               {showAllSpecs && (
                 <>
                   <div className="py-2 grid grid-cols-[1fr_1.1fr] items-center gap-2">
-                    <span className="text-[#6B5D4F]">Lot</span>
+                    <span className="text-[#8A7A6B]">Lot</span>
                     <span className="font-mono font-bold text-[#4A3F35]">{verifiedData?.lot || '—'}</span>
                   </div>
                   <div className="py-2 grid grid-cols-[1fr_1.1fr] items-center gap-2">
-                    <span className="text-[#6B5D4F]">EXP</span>
+                    <span className="text-[#8A7A6B]">EXP</span>
                     <span className="font-mono font-bold text-[#4A3F35]">{verifiedData?.exp || '—'}</span>
                   </div>
                 </>
@@ -862,9 +862,9 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
                 href={verifiedData.pdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-2.5 w-full h-9 rounded-full bg-[#FFFFF0] hover:bg-[#4A3F35] hover:text-white border border-[#8A6F4D] text-[#4A3F35] text-[11.5px] font-bold inline-flex items-center justify-center gap-1.5 transition-colors"
+                className="mt-2.5 w-full h-9 rounded-full bg-[#4A3F35] hover:bg-[#A67C52] text-white text-[11.5px] font-bold inline-flex items-center justify-center gap-1.5 transition-colors"
               >
-                <Download className="w-3.5 h-3.5" />
+                <Download className="w-3.5 h-3.5 text-[#C9A86A]" />
                 <span>
                   {t.verify.downloadPdf}
                 </span>
@@ -873,7 +873,7 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
               <button
                 type="button"
                 disabled
-                className="mt-2.5 w-full h-9 rounded-full bg-[#F5F5DC] border border-[#EADFC8] text-[#6B5D4F]/70 text-[11.5px] font-bold inline-flex items-center justify-center gap-1.5 cursor-not-allowed"
+                className="mt-2.5 w-full h-9 rounded-full bg-[#E8DCC8]/55 border border-[#D9D9D9] text-[#8A7A6B]/80 text-[11.5px] font-bold inline-flex items-center justify-center gap-1.5 cursor-not-allowed"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>
@@ -884,12 +884,12 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
           </div>
 
           {/* 5. Prix conseillé Card */}
-          <div className="rounded-2xl bg-[#FFFDD0] border border-[#EADFC8] px-3.5 py-3 shadow-[0_4px_16px_rgba(74,63,53,0.06)] flex items-center justify-between gap-3">
+          <div className="rounded-2xl bg-[#FFFFFF] border border-[#D9D9D9] px-3.5 py-3 shadow-[0_4px_16px_rgba(74,63,53,0.06)] flex items-center justify-between gap-3">
             <div>
-              <p className="text-[11px] font-semibold text-[#6B5D4F] leading-none">
+              <p className="text-[11px] font-semibold text-[#8A7A6B] leading-none">
                 {t.verify.priceLabel}
               </p>
-              <p className="mt-1.5 text-[18px] font-black text-[#4A3F35] leading-none">
+              <p className="mt-1.5 text-[18px] font-black text-[#C9A86A] leading-none">
                 {t.common.priceOnRequest}
               </p>
             </div>
@@ -912,22 +912,22 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
                   : t.common.available}
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-[#F2D8C9] text-[#4A3F35] border border-[#EADFC8]">
-                <span className="w-2 h-2 rounded-full bg-[#8A6F4D]" />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-[#E8DCC8] text-[#111111] border border-[#D9D9D9]">
+                <span className="w-2 h-2 rounded-full bg-[#C9A86A]" />
                 {t.common.pending}
               </span>
             )}
           </div>
 
           {/* 6. Point de vente vérifié Card */}
-          <div className="rounded-2xl bg-[#FFFDD0] border border-[#EADFC8] p-3.5 shadow-[0_4px_16px_rgba(74,63,53,0.06)] space-y-2.5">
+          <div className="rounded-2xl bg-[#FFFFFF] border border-[#D9D9D9] p-3.5 shadow-[0_4px_16px_rgba(74,63,53,0.06)] space-y-2.5">
             <div className="flex items-center gap-1.5 text-[12px] font-extrabold text-[#4A3F35]">
-              <MapPin className="w-4 h-4 text-[#8A6F4D]" />
+              <MapPin className="w-4 h-4 text-[#C9A86A]" />
               <span>{t.verify.verifiedStore}</span>
             </div>
 
             <div className="grid grid-cols-[76px_1fr] sm:grid-cols-[88px_1fr_110px] gap-2.5 items-stretch">
-              <div className="rounded-lg overflow-hidden border border-[#EADFC8] bg-[#F5F5DC]">
+              <div className="rounded-lg overflow-hidden border border-[#D9D9D9] bg-[#E8DCC8]/40">
                 <img
                   src={storefrontAgadirImg}
                   alt={storeName}
@@ -935,18 +935,18 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
                 />
               </div>
 
-              <div className="min-w-0 flex flex-col justify-center space-y-1 text-[10.5px] text-[#6B5D4F] leading-tight">
+              <div className="min-w-0 flex flex-col justify-center space-y-1 text-[10.5px] text-[#8A7A6B] leading-tight">
                 <p className="text-[12px] font-black text-[#4A3F35] truncate">{storeName}</p>
                 <p className="flex items-start gap-1">
-                  <MapPin className="w-3 h-3 text-[#8A6F4D] shrink-0 mt-0.5" />
+                  <MapPin className="w-3 h-3 text-[#C9A86A] shrink-0 mt-0.5" />
                   <span className="truncate">{storeAddress}</span>
                 </p>
                 <p className="flex items-center gap-1">
-                  <Clock className="w-3 h-3 text-[#8A6F4D] shrink-0" />
+                  <Clock className="w-3 h-3 text-[#C9A86A] shrink-0" />
                   <span className="truncate">{storeHours}</span>
                 </p>
                 <p className="flex items-center gap-1 font-mono">
-                  <Phone className="w-3 h-3 text-[#8A6F4D] shrink-0" />
+                  <Phone className="w-3 h-3 text-[#C9A86A] shrink-0" />
                   <a href={`tel:${storePhone.replace(/\s+/g, '')}`} className="truncate hover:underline">
                     {storePhone}
                   </a>
@@ -955,7 +955,7 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
                   href={directionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-0.5 font-bold text-[#4A3F35] hover:text-[#8A6F4D] hover:underline pt-0.5"
+                  className="inline-flex items-center gap-0.5 font-bold text-[#4A3F35] hover:text-[#A67C52] hover:underline pt-0.5"
                 >
                   <span>{t.common.directions}</span>
                   <ChevronRight className={`w-3 h-3 ${isAr ? 'rotate-180' : ''}`} />
@@ -967,7 +967,7 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Itinéraire"
-                className="col-span-2 sm:col-span-1 rounded-lg overflow-hidden border border-[#EADFC8] bg-[#F5F5DC] block h-[110px] sm:h-auto sm:min-h-[78px]"
+                className="col-span-2 sm:col-span-1 rounded-lg overflow-hidden border border-[#D9D9D9] bg-[#E8DCC8]/40 block h-[110px] sm:h-auto sm:min-h-[78px]"
               >
                 <iframe
                   title={storeName}
@@ -981,14 +981,14 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
 
           {/* 7. Three Exact Full-Width Buttons */}
           <div className="space-y-2 pt-0.5">
-            {/* Primary Espresso: Demande du produit / طلب المنتوج */}
+            {/* Ethereal Champagne Gold: Demande du produit / طلب المنتوج */}
             <button
               type="button"
               onClick={onGoOrder}
-              className="w-full min-h-[54px] rounded-full bg-[#4A3F35] hover:bg-[#8A6F4D] text-white px-5 py-3 shadow-[0_10px_26px_rgba(74,63,53,0.22)] hover:-translate-y-[2px] hover:shadow-[0_14px_32px_rgba(138,111,77,0.32)] flex items-center justify-between gap-3 cursor-pointer transition-all duration-200"
+              className="group w-full min-h-[54px] rounded-full bg-[#F2E6D0]/85 hover:bg-[#C9A86A] backdrop-blur-sm border border-[#C9A86A] text-[#4A3F35] hover:text-white px-5 py-3 shadow-[0_8px_24px_rgba(201,168,106,0.22)] hover:-translate-y-[2px] flex items-center justify-between gap-3 cursor-pointer transition-all duration-200"
             >
               <div className="flex items-center gap-3 text-start">
-                <span className="w-10 h-10 rounded-full border-2 border-[#F2D8C9] text-[#F2D8C9] inline-flex items-center justify-center shrink-0">
+                <span className="w-10 h-10 rounded-full border-2 border-[#C9A86A] group-hover:border-white text-[#4A3F35] group-hover:text-white inline-flex items-center justify-center shrink-0 transition-colors">
                   <ShoppingCart className="w-5 h-5" />
                 </span>
                 <div>
@@ -996,23 +996,23 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
                   <p className="text-[14px] font-bold font-ar leading-tight mt-0.5">{t.verify.requestProductAr}</p>
                 </div>
               </div>
-              <ChevronRight className={`w-5 h-5 text-white shrink-0 ${isAr ? 'rotate-180' : ''}`} />
+              <ChevronRight className={`w-5 h-5 text-[#4A3F35] group-hover:text-white shrink-0 transition-colors ${isAr ? 'rotate-180' : ''}`} />
             </button>
 
-            {/* Dark Beige: Discuter sur WhatsApp */}
+            {/* WhatsApp Green: Discuter sur WhatsApp */}
             <a
               href={waUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full min-h-[54px] rounded-full bg-[#8A6F4D] hover:bg-[#6B5D4F] text-white px-5 py-3 shadow-[0_8px_22px_rgba(138,111,77,0.26)] hover:-translate-y-[2px] flex items-center justify-between gap-3 transition-all duration-200"
+              className="w-full min-h-[54px] rounded-full bg-[#25D366] hover:bg-[#1EBE57] text-white px-5 py-3 shadow-[0_8px_22px_rgba(37,211,102,0.28)] hover:-translate-y-[2px] flex items-center justify-between gap-3 transition-all duration-200"
             >
               <div className="flex items-center gap-3 text-start">
-                <span className="w-10 h-10 rounded-full border-2 border-[#F2D8C9] inline-flex items-center justify-center shrink-0">
-                  <MessageCircle className="w-5 h-5 text-[#F2D8C9]" />
+                <span className="w-10 h-10 rounded-full border-2 border-white/85 inline-flex items-center justify-center shrink-0">
+                  <MessageCircle className="w-5 h-5 text-white" />
                 </span>
                 <div>
                   <p className="text-[14.5px] font-black leading-tight">{t.verify.chatWhatsApp}</p>
-                  <p className="text-[10.5px] text-white/90 leading-tight mt-0.5">
+                  <p className="text-[10.5px] text-white/95 leading-tight mt-0.5">
                     {t.verify.quickReply}
                   </p>
                 </div>
@@ -1020,14 +1020,14 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
               <ChevronRight className={`w-5 h-5 text-white shrink-0 ${isAr ? 'rotate-180' : ''}`} />
             </a>
 
-            {/* Cream & Espresso: Visit Official Website / الموقع الرسمي */}
+            {/* Dark Brown: Visit Official Website / الموقع الرسمي */}
             <button
               type="button"
               onClick={onVisitWebsite}
-              className="w-full rounded-full bg-[#FFFDD0] hover:bg-[#F5F5DC] border-2 border-[#4A3F35] text-[#4A3F35] px-4 py-2.5 shadow-[0_6px_16px_rgba(74,63,53,0.08)] flex items-center justify-between gap-3 cursor-pointer transition-all"
+              className="w-full rounded-full bg-[#4A3F35] hover:bg-[#A67C52] text-white px-4 py-2.5 shadow-[0_6px_16px_rgba(74,63,53,0.14)] flex items-center justify-between gap-3 cursor-pointer transition-all"
             >
               <div className="flex items-center gap-3 text-start">
-                <span className="w-10 h-10 rounded-full border-2 border-[#EADFC8] bg-[#FFFFF0] text-[#8A6F4D] inline-flex items-center justify-center shrink-0">
+                <span className="w-10 h-10 rounded-full border-2 border-[#C9A86A] text-[#C9A86A] inline-flex items-center justify-center shrink-0">
                   <Globe className="w-5 h-5" />
                 </span>
                 <div>
@@ -1035,30 +1035,30 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
                   <p className="text-[14px] font-black font-ar leading-tight mt-0.5">الموقع الرسمي</p>
                 </div>
               </div>
-              <ChevronRight className={`w-5 h-5 text-[#4A3F35] shrink-0 ${isAr ? 'rotate-180' : ''}`} />
+              <ChevronRight className={`w-5 h-5 text-white shrink-0 ${isAr ? 'rotate-180' : ''}`} />
             </button>
           </div>
 
           {/* 8. Bottom Authenticity Footer Card */}
-          <div className="rounded-2xl bg-[#FFFDD0] border border-[#EADFC8] px-3.5 py-3 flex flex-wrap items-center justify-between gap-2.5 shadow-[0_4px_16px_rgba(74,63,53,0.06)]">
+          <div className="rounded-2xl bg-[#FFFFFF] border border-[#D9D9D9] px-3.5 py-3 flex flex-wrap items-center justify-between gap-2.5 shadow-[0_4px_16px_rgba(74,63,53,0.06)]">
             <div className="flex items-start gap-2 min-w-0">
-              <ShieldCheck className="w-5 h-5 text-[#8A6F4D] shrink-0 mt-0.5" />
+              <ShieldCheck className="w-5 h-5 text-[#C9A86A] shrink-0 mt-0.5" />
               <div className="min-w-0">
                 <p className="text-[11px] font-extrabold text-[#4A3F35] leading-tight">
                   {t.verify.authenticityTitle}
                 </p>
-                <p className="text-[9.5px] text-[#6B5D4F] leading-snug mt-0.5">
+                <p className="text-[9.5px] text-[#8A7A6B] leading-snug mt-0.5">
                   {status.state === 'authentic' ? (
                     <>
                       {t.verify.registeredMsg}{' '}
-                      <a href={waUrl} target="_blank" rel="noopener noreferrer" className="underline text-[#4A3F35] hover:text-[#8A6F4D] font-semibold">
+                      <a href={waUrl} target="_blank" rel="noopener noreferrer" className="underline text-[#4A3F35] hover:text-[#A67C52] font-semibold">
                         {t.verify.reportIt}
                       </a>
                     </>
                   ) : (
                     <>
                       {t.verify.awaitingFooterMsg}{' '}
-                      <a href={waUrl} target="_blank" rel="noopener noreferrer" className="underline text-[#4A3F35] hover:text-[#8A6F4D] font-semibold">
+                      <a href={waUrl} target="_blank" rel="noopener noreferrer" className="underline text-[#4A3F35] hover:text-[#A67C52] font-semibold">
                         {t.verify.reportIt}
                       </a>
                     </>
@@ -1071,9 +1071,9 @@ export const VerifyPageView: React.FC<VerifyPageViewProps> = ({
               type="button"
               onClick={handleCopyCode}
               title={t.verify.copyCodeTitle}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[#FFFFF0] hover:bg-[#F5F5DC] border border-[#EADFC8] text-[10px] font-mono font-bold text-[#4A3F35] cursor-pointer shrink-0 transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[#FFFFF0] hover:bg-[#E8DCC8] border border-[#D9D9D9] text-[10px] font-mono font-bold text-[#4A3F35] cursor-pointer shrink-0 transition-colors whitespace-nowrap"
             >
-              <Copy className="w-3 h-3 text-[#8A6F4D] shrink-0" />
+              <Copy className="w-3 h-3 text-[#C9A86A] shrink-0" />
               <span>{copied ? t.common.copied : `${t.verify.codePrefix} ${cleanCode || '—'}`}</span>
             </button>
           </div>

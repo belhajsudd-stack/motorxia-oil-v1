@@ -22,7 +22,7 @@ export const ShopFooter: React.FC<ShopFooterProps> = ({
   return (
     <footer
       id="contact"
-      className="w-full max-w-full overflow-x-clip bg-[#4A3F35] border-t border-[#8A6F4D]/40 text-white"
+      className="w-full max-w-full overflow-x-clip bg-[#E8DCC8] border-t border-[#C9A86A]/55 text-[#4A3F35]"
     >
       <div className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 py-12 sm:py-14 grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10">
         {/* Left: Logo + Description */}
@@ -33,18 +33,18 @@ export const ShopFooter: React.FC<ShopFooterProps> = ({
               alt="STE BELHAJ SUD"
               className="h-16 w-auto object-contain bg-transparent select-none shrink-0"
             />
-            <span className="font-brand font-extrabold tracking-[0.04em] text-lg sm:text-xl text-white leading-none">
+            <span className="font-brand font-extrabold tracking-[0.04em] text-lg sm:text-xl text-[#4A3F35] leading-none">
               STE <span className="text-[#FF6B00]">BELHAJ</span> SUD
             </span>
           </div>
-          <p className="text-xs leading-relaxed text-white/85 max-w-xs">
+          <p className="text-xs leading-relaxed text-[#4A3F35]/90 max-w-xs">
             {t.footer.desc}
           </p>
         </div>
 
         {/* Middle: Links */}
         <div>
-          <h3 className="text-xs font-extrabold uppercase tracking-[0.12em] text-[#F2D8C9] mb-4">
+          <h3 className="text-xs font-extrabold uppercase tracking-[0.12em] text-[#A67C52] mb-4">
             {t.footer.linksTitle}
           </h3>
           <ul className="space-y-2.5 text-xs">
@@ -52,7 +52,7 @@ export const ShopFooter: React.FC<ShopFooterProps> = ({
               <button
                 type="button"
                 onClick={onGoHome}
-                className="text-white/85 hover:text-[#F2D8C9] transition-colors cursor-pointer"
+                className="text-[#4A3F35] hover:text-[#A67C52] font-medium transition-colors cursor-pointer"
               >
                 {t.nav.home}
               </button>
@@ -61,7 +61,7 @@ export const ShopFooter: React.FC<ShopFooterProps> = ({
               <button
                 type="button"
                 onClick={onGoCatalog}
-                className="text-white/85 hover:text-[#F2D8C9] transition-colors cursor-pointer"
+                className="text-[#4A3F35] hover:text-[#A67C52] font-medium transition-colors cursor-pointer"
               >
                 {t.nav.products}
               </button>
@@ -70,7 +70,7 @@ export const ShopFooter: React.FC<ShopFooterProps> = ({
               <button
                 type="button"
                 onClick={onOpenScanner}
-                className="text-white/85 hover:text-[#F2D8C9] transition-colors cursor-pointer"
+                className="text-[#4A3F35] hover:text-[#A67C52] font-medium transition-colors cursor-pointer"
               >
                 {t.nav.scanner}
               </button>
@@ -79,7 +79,7 @@ export const ShopFooter: React.FC<ShopFooterProps> = ({
               <button
                 type="button"
                 onClick={onGoOrder}
-                className="text-white/85 hover:text-[#F2D8C9] transition-colors cursor-pointer"
+                className="text-[#4A3F35] hover:text-[#A67C52] font-medium transition-colors cursor-pointer"
               >
                 {t.common.orderProducts}
               </button>
@@ -89,15 +89,15 @@ export const ShopFooter: React.FC<ShopFooterProps> = ({
 
         {/* Right: Contact & Location */}
         <div>
-          <h3 className="text-xs font-extrabold uppercase tracking-[0.12em] text-[#F2D8C9] mb-4">
+          <h3 className="text-xs font-extrabold uppercase tracking-[0.12em] text-[#A67C52] mb-4">
             {t.footer.contactTitle}
           </h3>
           <div className="space-y-2 text-xs">
-            <p className="text-white/95">{t.common.address}</p>
-            <p className="text-white/75">{t.common.hours}</p>
+            <p className="text-[#4A3F35] font-medium">{t.common.address}</p>
+            <p className="text-[#4A3F35]/80">{t.common.hours}</p>
             <a
               href={`tel:+${STORE_INFO.whatsappNumber}`}
-              className="block pt-1 text-[#F2D8C9] hover:text-white hover:underline font-tabular font-semibold"
+              className="block pt-1 text-[#A67C52] hover:text-[#4A3F35] hover:underline font-tabular font-bold"
             >
               {STORE_INFO.phoneDisplay}
             </a>
@@ -105,8 +105,8 @@ export const ShopFooter: React.FC<ShopFooterProps> = ({
         </div>
       </div>
 
-      <div className="border-t border-white/15">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-white/80 text-center sm:text-start">
+      <div className="border-t border-[#C9A86A]/40">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#4A3F35]/85 font-medium text-center sm:text-start">
           <p>© STE BELHAJ SUD - {lang === 'ar' ? 'جميع الحقوق محفوظة' : 'Tous droits réservés'}</p>
           <p>{t.footer.location}</p>
         </div>

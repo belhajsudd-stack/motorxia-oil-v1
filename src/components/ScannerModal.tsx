@@ -156,7 +156,7 @@ export const ScannerModal: React.FC<ScannerModalProps> = ({
 
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[440px] rounded-[22px] bg-[#FFFFF0] border border-[#EADFC8] shadow-[0_24px_70px_rgba(74,63,53,0.28)] p-5 sm:p-6 text-[#4A3F35]"
+        className="w-full max-w-[440px] rounded-[22px] bg-[#FFFFFF] border border-[#D9D9D9] shadow-[0_24px_70px_rgba(74,63,53,0.28)] p-5 sm:p-6 text-[#4A3F35]"
       >
         {/* Header */}
         <div className="flex items-start justify-between gap-3">
@@ -168,7 +168,7 @@ export const ScannerModal: React.FC<ScannerModalProps> = ({
               className="h-[48px] sm:h-[56px] w-auto object-contain select-none shrink-0"
             />
             <div>
-              <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] text-[#8A6F4D]">
+              <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] text-[#C9A86A]">
                 MOTORXIA OIL
               </p>
               <h2 className={`font-display text-lg font-black text-[#4A3F35] leading-tight ${isAr ? 'font-ar' : ''}`}>
@@ -181,19 +181,19 @@ export const ScannerModal: React.FC<ScannerModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label={t.common.close}
-            className="w-9 h-9 rounded-xl bg-[#FFFDD0] hover:bg-[#F5F5DC] border border-[#EADFC8] inline-flex items-center justify-center text-[#4A3F35] hover:text-[#8A6F4D] cursor-pointer shrink-0 transition-colors"
+            className="w-9 h-9 rounded-xl bg-[#4A3F35] hover:bg-[#A67C52] border border-[#4A3F35] inline-flex items-center justify-center text-white cursor-pointer shrink-0 transition-colors"
           >
-            <X className="w-4 h-4" />
+            <X className="w-4 h-4 text-[#C9A86A]" />
           </button>
         </div>
 
-        <p className={`mt-3 text-xs text-[#6B5D4F] ${isAr ? 'font-ar' : ''}`}>
+        <p className={`mt-3 text-xs text-[#8A7A6B] ${isAr ? 'font-ar' : ''}`}>
           {t.scanner.chooseOne}
         </p>
 
         {/* OPTION 1 : Photo seule (aucun code à taper) */}
-        <div className="mt-4 rounded-2xl bg-[#FFFDD0] border border-[#EADFC8] p-4">
-          <p className={`text-[11px] font-bold uppercase tracking-[0.14em] text-[#8A6F4D] mb-2.5 ${isAr ? 'font-ar tracking-normal' : ''}`}>
+        <div className="mt-4 rounded-2xl bg-[#E8DCC8]/45 border border-[#D9D9D9] p-4">
+          <p className={`text-[11px] font-bold uppercase tracking-[0.14em] text-[#C9A86A] mb-2.5 ${isAr ? 'font-ar tracking-normal' : ''}`}>
             {t.scanner.option1Title}
           </p>
 
@@ -210,16 +210,16 @@ export const ScannerModal: React.FC<ScannerModalProps> = ({
             type="button"
             disabled={readingPhoto}
             onClick={() => fileInputRef.current?.click()}
-            className="w-full h-[48px] px-[24px] py-[14px] rounded-full bg-[#4A3F35] hover:bg-[#8A6F4D] text-white text-[15px] leading-none font-bold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-75 disabled:cursor-wait hover:-translate-y-[2px] hover:shadow-[0_14px_32px_rgba(138,111,77,0.28)] transition-all duration-200 shadow-[0_10px_26px_rgba(74,63,53,0.22)]"
+            className="w-full h-[48px] px-[24px] py-[14px] rounded-full bg-[#4A3F35] hover:bg-[#A67C52] text-white text-[15px] leading-none font-bold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-75 disabled:cursor-wait hover:-translate-y-[2px] hover:shadow-[0_14px_32px_rgba(166,124,82,0.28)] transition-all duration-200 shadow-[0_10px_26px_rgba(74,63,53,0.22)]"
           >
             {readingPhoto ? (
               <>
-                <Loader2 className="w-4 h-4 animate-spin text-white shrink-0" />
+                <Loader2 className="w-4 h-4 animate-spin text-[#C9A86A] shrink-0" />
                 <span>{t.scanner.readingPhoto}</span>
               </>
             ) : (
               <>
-                <Camera className="w-4 h-4 text-white shrink-0" />
+                <Camera className="w-4 h-4 text-[#C9A86A] shrink-0" />
                 <span>{t.scanner.takePhoto}</span>
               </>
             )}
@@ -228,21 +228,21 @@ export const ScannerModal: React.FC<ScannerModalProps> = ({
 
         {/* Séparateur clair OU */}
         <div className="my-4 flex items-center gap-3">
-          <span className="h-px flex-1 bg-[#EADFC8]" />
-          <span className="px-3 py-1 rounded-full bg-[#F5F5DC] border border-[#EADFC8] text-[11px] font-black tracking-widest text-[#4A3F35]">
+          <span className="h-px flex-1 bg-[#D9D9D9]" />
+          <span className="px-3 py-1 rounded-full bg-[#E8DCC8] border border-[#D9D9D9] text-[11px] font-black tracking-widest text-[#111111]">
             {t.scanner.or}
           </span>
-          <span className="h-px flex-1 bg-[#EADFC8]" />
+          <span className="h-px flex-1 bg-[#D9D9D9]" />
         </div>
 
         {/* OPTION 2 : Code seul (aucune photo demandée) */}
         <form
           onSubmit={handleSubmit}
-          className="rounded-2xl bg-[#FFFDD0] border border-[#EADFC8] p-4 space-y-2.5"
+          className="rounded-2xl bg-[#E8DCC8]/45 border border-[#D9D9D9] p-4 space-y-2.5"
         >
           <label
             htmlFor="modal-scanner-code"
-            className={`block text-[11px] font-bold uppercase tracking-[0.14em] text-[#8A6F4D] ${isAr ? 'font-ar tracking-normal' : ''}`}
+            className={`block text-[11px] font-bold uppercase tracking-[0.14em] text-[#C9A86A] ${isAr ? 'font-ar tracking-normal' : ''}`}
           >
             {t.scanner.option2Title}
           </label>
@@ -254,13 +254,13 @@ export const ScannerModal: React.FC<ScannerModalProps> = ({
               onChange={(e) => setCode(e.target.value)}
               disabled={readingPhoto}
               placeholder={t.scanner.codePlaceholder}
-              className="flex-1 h-11 px-3.5 rounded-xl border border-[#EADFC8] bg-[#FFFFF0] text-xs sm:text-sm text-[#4A3F35] font-mono placeholder:font-sans placeholder:text-[#8A6F4D]/70 focus:outline-none focus:ring-2 focus:ring-[#8A6F4D] focus:border-[#8A6F4D] disabled:opacity-60"
+              className="flex-1 h-11 px-3.5 rounded-xl border border-[#D9D9D9] bg-[#FFFFFF] text-xs sm:text-sm text-[#4A3F35] font-mono placeholder:font-sans placeholder:text-[#8A7A6B]/70 focus:outline-none focus:ring-2 focus:ring-[#C9A86A] focus:border-[#C9A86A] disabled:opacity-60"
             />
             <button
               type="button"
               disabled={readingPhoto}
               onClick={() => navigateNow(code)}
-              className="h-11 px-5 rounded-full bg-[#8A6F4D] hover:bg-[#6B5D4F] text-white text-xs sm:text-sm font-extrabold cursor-pointer whitespace-nowrap transition-colors disabled:opacity-60"
+              className="h-11 px-5 rounded-full bg-[#4A3F35] hover:bg-[#A67C52] text-white text-xs sm:text-sm font-extrabold cursor-pointer whitespace-nowrap transition-colors disabled:opacity-60"
             >
               {t.scanner.validate}
             </button>

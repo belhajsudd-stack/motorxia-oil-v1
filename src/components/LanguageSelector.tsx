@@ -55,12 +55,12 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
           aria-haspopup="listbox"
           aria-expanded={open}
           aria-label={active.label}
-          className="inline-flex items-center justify-center gap-1.5 h-[38px] px-3.5 rounded-full bg-[#FFFDD0] hover:bg-[#F5F5DC] border border-[#EADFC8] hover:border-[#8A6F4D] text-[#4A3F35] text-[14px] leading-none font-semibold cursor-pointer transition-all duration-200 whitespace-nowrap"
+          className="inline-flex items-center justify-center gap-1.5 h-[38px] px-3.5 rounded-full bg-[#4A3F35] hover:bg-[#A67C52] border border-[#4A3F35] hover:border-[#A67C52] text-white text-[14px] leading-none font-semibold cursor-pointer transition-all duration-200 whitespace-nowrap"
         >
-          <Globe className="w-4 h-4 text-[#8A6F4D] shrink-0" />
+          <Globe className="w-4 h-4 text-[#C9A86A] shrink-0" />
           <span className={active.code === 'ar' ? 'font-ar' : ''}>{buttonText}</span>
           <ChevronDown
-            className={`w-3.5 h-3.5 text-[#8A6F4D] transition-transform duration-150 shrink-0 ${
+            className={`w-3.5 h-3.5 text-[#C9A86A] transition-transform duration-150 shrink-0 ${
               open ? 'rotate-180' : ''
             }`}
           />
@@ -69,7 +69,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
         {open && (
           <ul
             role="listbox"
-            className="mt-2 w-48 max-w-[calc(100vw-3rem)] rounded-2xl bg-[#FFFFF0] border border-[#EADFC8] shadow-[0_18px_46px_rgba(74,63,53,0.16)] p-1.5 z-50 space-y-0.5"
+            className="mt-2 w-48 max-w-[calc(100vw-3rem)] rounded-2xl bg-[#FFFFFF] border border-[#D9D9D9] shadow-[0_18px_46px_rgba(74,63,53,0.16)] p-1.5 z-50 space-y-0.5"
           >
             {ORDERED_OPTIONS.map((opt) => {
               const isSelected = opt.code === lang;
@@ -85,14 +85,14 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
                     }}
                     className={`w-full px-3 py-2 rounded-xl text-xs font-bold flex items-center justify-between gap-2 cursor-pointer transition-colors ${
                       isSelected
-                        ? 'bg-[#F2D8C9]/60 text-[#4A3F35]'
-                        : 'text-[#6B5D4F] hover:bg-[#F5F5DC] hover:text-[#4A3F35]'
+                        ? 'bg-[#E8DCC8] text-[#111111]'
+                        : 'text-[#8A7A6B] hover:bg-[#E8DCC8]/50 hover:text-[#4A3F35]'
                     }`}
                   >
                     <span className={`truncate ${opt.code === 'ar' ? 'font-ar' : ''}`}>
                       {opt.label}
                     </span>
-                    {isSelected && <Check className="w-3.5 h-3.5 shrink-0 text-[#8A6F4D]" />}
+                    {isSelected && <Check className="w-3.5 h-3.5 shrink-0 text-[#C9A86A]" />}
                   </button>
                 </li>
               );
@@ -111,12 +111,12 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={active.label}
-        className="inline-flex items-center justify-center gap-1.5 h-[38px] px-[16px] py-[10px] rounded-full bg-[#FFFDD0] hover:bg-[#F5F5DC] border border-[#EADFC8] hover:border-[#8A6F4D] text-[#4A3F35] text-[14px] leading-none font-semibold cursor-pointer transition-all duration-200 whitespace-nowrap shrink-0"
+        className="inline-flex items-center justify-center gap-1.5 h-[38px] px-[16px] py-[10px] rounded-full bg-[#4A3F35] hover:bg-[#A67C52] border border-[#4A3F35] hover:border-[#A67C52] text-white text-[14px] leading-none font-semibold cursor-pointer transition-all duration-200 whitespace-nowrap shrink-0"
       >
-        <Globe className="w-4 h-4 text-[#8A6F4D] shrink-0" />
+        <Globe className="w-4 h-4 text-[#C9A86A] shrink-0" />
         <span className={active.code === 'ar' ? 'font-ar' : ''}>{buttonText}</span>
         <ChevronDown
-          className={`w-3.5 h-3.5 text-[#8A6F4D] transition-transform duration-150 shrink-0 ${
+          className={`w-3.5 h-3.5 text-[#C9A86A] transition-transform duration-150 shrink-0 ${
             open ? 'rotate-180' : ''
           }`}
         />
@@ -125,7 +125,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
       {open && (
         <ul
           role="listbox"
-          className="absolute top-full end-0 mt-2 w-44 rounded-2xl bg-[#FFFFF0] border border-[#EADFC8] shadow-[0_18px_46px_rgba(74,63,53,0.16)] p-1.5 z-50 space-y-0.5"
+          className="absolute top-full end-0 mt-2 w-44 rounded-2xl bg-[#FFFFFF] border border-[#D9D9D9] shadow-[0_18px_46px_rgba(74,63,53,0.16)] p-1.5 z-50 space-y-0.5"
         >
           {ORDERED_OPTIONS.map((opt) => {
             const isSelected = opt.code === lang;
@@ -141,14 +141,14 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
                   }}
                   className={`w-full px-3 py-2 rounded-xl text-xs font-bold flex items-center justify-between gap-2 cursor-pointer transition-colors ${
                     isSelected
-                      ? 'bg-[#F2D8C9]/60 text-[#4A3F35]'
-                      : 'text-[#6B5D4F] hover:bg-[#F5F5DC] hover:text-[#4A3F35]'
+                      ? 'bg-[#E8DCC8] text-[#111111]'
+                      : 'text-[#8A7A6B] hover:bg-[#E8DCC8]/50 hover:text-[#4A3F35]'
                   }`}
                 >
                   <span className={`truncate ${opt.code === 'ar' ? 'font-ar' : ''}`}>
                     {opt.label}
                   </span>
-                  {isSelected && <Check className="w-3.5 h-3.5 shrink-0 text-[#8A6F4D]" />}
+                  {isSelected && <Check className="w-3.5 h-3.5 shrink-0 text-[#C9A86A]" />}
                 </button>
               </li>
             );

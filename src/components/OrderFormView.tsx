@@ -335,7 +335,7 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
     >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         <div className="mb-8">
-          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8A6F4D] mb-1.5">
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#C9A86A] mb-1.5">
             {t.order.eyebrow}
           </p>
           <h1 className="font-display text-3xl sm:text-[38px] font-black text-[#4A3F35] tracking-tight leading-tight">
@@ -345,14 +345,14 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                 return (
                   <>
                     {words.slice(0, -1).join(' ')}{' '}
-                    <span className="text-[#8A6F4D]">{words[words.length - 1]}</span>
+                    <span className="text-[#C9A86A]">{words[words.length - 1]}</span>
                   </>
                 );
               }
               return t.order.title;
             })()}
           </h1>
-          <div className="mt-2.5 h-1 w-16 rounded-full bg-[#8A6F4D]" />
+          <div className="mt-2.5 h-1 w-16 rounded-full bg-[#C9A86A]" />
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -360,9 +360,9 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
             {/* 1. SINGLE COMPACT PRODUCT ENTRY FORM */}
             <div
               ref={formTopRef}
-              className="rounded-[20px] bg-[#FFFDD0] border border-[#EADFC8] shadow-[0_8px_28px_rgba(74,63,53,0.06)] p-5 sm:p-7 space-y-4"
+              className="rounded-[20px] bg-[#FFFFFF] border border-[#D9D9D9] shadow-[0_8px_28px_rgba(74,63,53,0.06)] p-5 sm:p-7 space-y-4"
             >
-              <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#EADFC8]">
+              <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#D9D9D9]">
                 <h2 className="text-[15px] font-black text-[#4A3F35]">
                   {editingId
                     ? isAr
@@ -376,7 +376,7 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                   <button
                     type="button"
                     onClick={resetTopForm}
-                    className="text-xs font-bold text-[#8A6F4D] hover:text-[#6B5D4F] hover:underline cursor-pointer"
+                    className="text-xs font-bold text-[#C9A86A] hover:text-[#A67C52] hover:underline cursor-pointer"
                   >
                     {isAr ? 'إلغاء' : 'Annuler'}
                   </button>
@@ -386,7 +386,7 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
               {itemError && (
                 <div
                   role="alert"
-                  className="rounded-xl bg-[#F2D8C9]/60 border border-[#8A6F4D] text-[#4A3F35] text-xs font-bold px-4 py-2.5"
+                  className="rounded-xl bg-[#E8DCC8]/60 border border-[#C9A86A] text-[#111111] text-xs font-bold px-4 py-2.5"
                 >
                   {itemError}
                 </div>
@@ -407,13 +407,13 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                     setSelectedProductId(e.target.value);
                     if (itemError) setItemError('');
                   }}
-                  className="w-full h-[46px] px-3.5 rounded-[12px] border border-[#EADFC8] bg-[#FFFFF0] text-sm font-semibold text-[#4A3F35] focus:outline-none focus:ring-2 focus:ring-[#8A6F4D] focus:border-[#8A6F4D]"
+                  className="w-full h-[46px] px-3.5 rounded-[12px] border border-[#D9D9D9] bg-[#FFFFF0] text-sm font-semibold text-[#4A3F35] focus:outline-none focus:ring-2 focus:ring-[#C9A86A] focus:border-[#C9A86A]"
                 >
                   {cleanProducts.map((p) => (
                     <option
                       key={p.id}
                       value={p.id}
-                      className="bg-[#FFFFF0] text-[#4A3F35]"
+                      className="bg-[#FFFFFF] text-[#4A3F35]"
                     >
                       {p.label}
                     </option>
@@ -425,7 +425,7 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
               <div ref={sizeDropdownRef} className="relative">
                 <p className="block text-[13px] font-extrabold text-[#4A3F35] mb-1.5">
                   {isAr ? 'الحجم / السعة' : 'Taille / Volume'}{' '}
-                  <span className="text-[#8A6F4D]" aria-hidden="true">
+                  <span className="text-[#C9A86A]" aria-hidden="true">
                     *
                   </span>
                 </p>
@@ -437,8 +437,8 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                   onClick={() => setSizeMenuOpen((prev) => !prev)}
                   className={`w-full h-[46px] px-4 rounded-[12px] border-2 text-[14.5px] font-bold flex items-center justify-between gap-2 cursor-pointer transition-all duration-200 ${
                     selectedSize
-                      ? 'bg-[#4A3F35] hover:bg-[#8A6F4D] border-[#4A3F35] hover:border-[#8A6F4D] text-white shadow-[0_6px_18px_rgba(74,63,53,0.22)]'
-                      : 'bg-[#FFFFF0] hover:bg-[#F5F5DC] border-[#8A6F4D] text-[#4A3F35]'
+                      ? 'bg-[#4A3F35] hover:bg-[#A67C52] border-[#4A3F35] hover:border-[#A67C52] text-white shadow-[0_6px_18px_rgba(74,63,53,0.22)]'
+                      : 'bg-[#FFFFF0] hover:bg-[#E8DCC8]/50 border-[#C9A86A] text-[#4A3F35]'
                   }`}
                 >
                   <span className="font-tabular">
@@ -461,7 +461,7 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                   <ul
                     role="listbox"
                     aria-label={isAr ? 'الحجم / السعة' : 'Taille / Volume'}
-                    className="absolute z-30 top-full mt-1.5 inset-x-0 rounded-[12px] bg-[#FFFFF0] border border-[#EADFC8] shadow-[0_14px_34px_rgba(74,63,53,0.16)] py-1.5 overflow-hidden"
+                    className="absolute z-30 top-full mt-1.5 inset-x-0 rounded-[12px] bg-[#FFFFFF] border border-[#D9D9D9] shadow-[0_14px_34px_rgba(74,63,53,0.16)] py-1.5 overflow-hidden"
                   >
                     {VOLUME_OPTIONS.map((vol) => {
                       const isActive = selectedSize === vol;
@@ -476,13 +476,13 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                             }}
                             className={`w-full px-4 py-2.5 text-[14px] font-bold font-tabular flex items-center justify-between cursor-pointer transition-colors ${
                               isActive
-                                ? 'bg-[#F2D8C9]/60 text-[#4A3F35]'
-                                : 'text-[#4A3F35] hover:bg-[#F5F5DC]'
+                                ? 'bg-[#E8DCC8] text-[#111111]'
+                                : 'text-[#4A3F35] hover:bg-[#E8DCC8]/45'
                             }`}
                           >
                             <span>{vol}</span>
                             {isActive && (
-                              <Check className="w-4 h-4 text-[#8A6F4D] shrink-0" />
+                              <Check className="w-4 h-4 text-[#C9A86A] shrink-0" />
                             )}
                           </button>
                         </li>
@@ -499,17 +499,17 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                   className="block text-[13px] font-extrabold text-[#4A3F35] mb-1.5"
                 >
                   {t.order.qtyLabel}{' '}
-                  <span className="text-[11px] font-semibold text-[#6B5D4F]">
+                  <span className="text-[11px] font-semibold text-[#8A7A6B]">
                     ({isAr ? 'عدد العبوات' : 'nombre de bidons'})
                   </span>
                 </label>
-                <div className="inline-flex items-center gap-2.5 rounded-[12px] bg-[#F5F5DC] border border-[#EADFC8] p-1">
+                <div className="inline-flex items-center gap-2.5 rounded-[12px] bg-[#E8DCC8]/55 border border-[#D9D9D9] p-1">
                   <button
                     type="button"
                     onClick={() => setQuantity((prev) => Math.max(1, prev - 1))}
                     aria-label={isAr ? 'إنقاص الكمية' : 'Diminuer la quantité'}
                     disabled={quantity <= 1}
-                    className="w-9 h-9 rounded-[9px] bg-[#FFFFF0] hover:bg-[#F2D8C9]/50 border border-[#EADFC8] text-[#4A3F35] inline-flex items-center justify-center cursor-pointer transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="w-9 h-9 rounded-[9px] bg-[#FFFFFF] hover:bg-[#E8DCC8] border border-[#D9D9D9] text-[#4A3F35] inline-flex items-center justify-center cursor-pointer transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     <Minus className="w-4 h-4" />
                   </button>
@@ -527,13 +527,13 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                           : Math.min(500, parsed)
                       );
                     }}
-                    className="w-14 h-9 text-center bg-[#FFFFF0] rounded-[9px] border border-[#EADFC8] text-[15px] font-extrabold font-tabular text-[#4A3F35] focus:outline-none focus:ring-2 focus:ring-[#8A6F4D]"
+                    className="w-14 h-9 text-center bg-[#FFFFFF] rounded-[9px] border border-[#D9D9D9] text-[15px] font-extrabold font-tabular text-[#111111] focus:outline-none focus:ring-2 focus:ring-[#C9A86A]"
                   />
                   <button
                     type="button"
                     onClick={() => setQuantity((prev) => Math.min(500, prev + 1))}
                     aria-label={isAr ? 'زيادة الكمية' : 'Augmenter la quantité'}
-                    className="w-9 h-9 rounded-[9px] bg-[#FFFFF0] hover:bg-[#F2D8C9]/50 border border-[#EADFC8] text-[#4A3F35] inline-flex items-center justify-center cursor-pointer transition-colors"
+                    className="w-9 h-9 rounded-[9px] bg-[#FFFFFF] hover:bg-[#E8DCC8] border border-[#D9D9D9] text-[#4A3F35] inline-flex items-center justify-center cursor-pointer transition-colors"
                   >
                     <Plus className="w-4 h-4" />
                   </button>
@@ -548,7 +548,7 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                 <button
                   type="button"
                   onClick={handleSaveProduct}
-                  className="w-full h-[48px] px-6 rounded-full bg-[#4A3F35] hover:bg-[#8A6F4D] text-white text-[16px] leading-none font-bold cursor-pointer shadow-[0_10px_26px_rgba(74,63,53,0.22)] hover:-translate-y-[2px] hover:shadow-[0_14px_32px_rgba(138,111,77,0.32)] active:translate-y-0 transition-all duration-200"
+                  className="w-full h-[48px] px-6 rounded-full bg-[#4A3F35] hover:bg-[#A67C52] text-white text-[16px] leading-none font-bold cursor-pointer shadow-[0_10px_26px_rgba(74,63,53,0.22)] hover:-translate-y-[2px] hover:shadow-[0_14px_32px_rgba(166,124,82,0.32)] active:translate-y-0 transition-all duration-200"
                 >
                   {editingId
                     ? isAr
@@ -562,12 +562,12 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
             </div>
 
             {/* 2. COMPACT TABLE OF SAVED PRODUCTS */}
-            <div className="rounded-[20px] bg-[#FFFDD0] border border-[#EADFC8] shadow-[0_6px_24px_rgba(74,63,53,0.06)] overflow-hidden">
-              <div className="px-5 py-3 bg-[#E8DCC8]/70 border-b border-[#EADFC8] flex items-center justify-between gap-2">
+            <div className="rounded-[20px] bg-[#FFFFFF] border border-[#D9D9D9] shadow-[0_6px_24px_rgba(74,63,53,0.06)] overflow-hidden">
+              <div className="px-5 py-3 bg-[#E8DCC8]/70 border-b border-[#D9D9D9] flex items-center justify-between gap-2">
                 <h2 className="text-[14px] font-black text-[#4A3F35]">
                   {isAr ? 'المنتجات المسجلة' : 'Produits enregistrés'}
                 </h2>
-                <span className="text-[11.5px] font-bold text-[#8A6F4D] font-tabular">
+                <span className="text-[11.5px] font-bold text-[#C9A86A] font-tabular">
                   {savedRows.length}{' '}
                   {isAr
                     ? savedRows.length > 1
@@ -581,7 +581,7 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
               </div>
 
               {savedRows.length === 0 ? (
-                <p className="px-5 py-5 text-xs font-medium text-[#6B5D4F] text-center">
+                <p className="px-5 py-5 text-xs font-medium text-[#8A7A6B] text-center">
                   {isAr
                     ? 'لم يتم تسجيل أي منتج بعد. اختر منتجاً وحجماً ثم اضغط «حفظ هذا المنتج».'
                     : 'Aucun produit enregistré. Choisissez un produit, une taille et cliquez sur « Enregistrer ce produit ».'}
@@ -590,7 +590,7 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                 <div className="overflow-x-auto">
                   <table className="w-full text-start border-collapse">
                     <thead>
-                      <tr className="border-b border-[#EADFC8] bg-[#F5F5DC] text-[11px] font-extrabold uppercase tracking-wider text-[#4A3F35]">
+                      <tr className="border-b border-[#D9D9D9] bg-[#E8DCC8]/40 text-[11px] font-extrabold uppercase tracking-wider text-[#4A3F35]">
                         <th className="py-2.5 px-3 sm:px-4 text-start">
                           {isAr ? 'المنتج' : 'Produit'}
                         </th>
@@ -605,25 +605,25 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                         </th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#EADFC8] text-[12.5px]">
+                    <tbody className="divide-y divide-[#D9D9D9] text-[12.5px]">
                       {savedRows.map((row) => {
                         const isBeingEdited = editingId === row.id;
                         return (
                           <tr
                             key={row.id}
                             className={`transition-colors ${
-                              isBeingEdited ? 'bg-[#F2D8C9]/45' : 'hover:bg-[#F5F5DC]/60'
+                              isBeingEdited ? 'bg-[#E8DCC8]/55' : 'hover:bg-[#E8DCC8]/25'
                             }`}
                           >
                             <td className="py-2.5 px-3 sm:px-4 font-bold text-[#4A3F35] max-w-[180px] sm:max-w-[240px] truncate">
                               {row.productLabel}
                             </td>
                             <td className="py-2.5 px-2 sm:px-3 text-center whitespace-nowrap">
-                              <span className="inline-block px-2 py-0.5 rounded-full bg-[#F2D8C9] text-[#4A3F35] text-[11.5px] font-bold font-tabular border border-[#EADFC8]">
+                              <span className="inline-block px-2 py-0.5 rounded-full bg-[#E8DCC8] text-[#111111] text-[11.5px] font-bold font-tabular border border-[#D9D9D9]">
                                 {row.size}
                               </span>
                             </td>
-                            <td className="py-2.5 px-2 sm:px-3 text-center font-bold font-tabular text-[#4A3F35] whitespace-nowrap">
+                            <td className="py-2.5 px-2 sm:px-3 text-center font-bold font-tabular text-[#111111] whitespace-nowrap">
                               {row.qty}
                             </td>
                             <td className="py-2.5 px-3 sm:px-4 whitespace-nowrap">
@@ -632,9 +632,9 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                                   type="button"
                                   onClick={() => handleEditRow(row)}
                                   aria-label={isAr ? 'تعديل' : 'Modifier'}
-                                  className="h-7 px-2.5 rounded-full bg-[#FFFFF0] hover:bg-[#F5F5DC] border border-[#4A3F35] text-[#4A3F35] text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer transition-colors"
+                                  className="h-7 px-2.5 rounded-full bg-[#4A3F35] hover:bg-[#A67C52] text-white text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer transition-colors"
                                 >
-                                  <Pencil className="w-3 h-3 shrink-0" />
+                                  <Pencil className="w-3 h-3 shrink-0 text-[#C9A86A]" />
                                   <span className="hidden sm:inline">
                                     {isAr ? 'تعديل' : 'Modifier'}
                                   </span>
@@ -643,7 +643,7 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                                   type="button"
                                   onClick={() => handleDeleteRow(row.id)}
                                   aria-label={isAr ? 'حذف' : 'Supprimer'}
-                                  className="h-7 px-2.5 rounded-full bg-[#FFFFF0] hover:bg-[#F2D8C9]/50 border border-[#EADFC8] text-[#8A6F4D] hover:text-[#4A3F35] text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer transition-colors"
+                                  className="h-7 px-2.5 rounded-full bg-[#FFFFFF] hover:bg-[#E8DCC8] border border-[#D9D9D9] text-[#8A7A6B] hover:text-[#4A3F35] text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer transition-colors"
                                 >
                                   <Trash2 className="w-3 h-3 shrink-0" />
                                   <span className="hidden sm:inline">
@@ -665,12 +665,12 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
             <form
               onSubmit={handleSubmitWhatsApp}
               noValidate
-              className="rounded-[20px] bg-[#FFFDD0] border border-[#EADFC8] shadow-[0_8px_28px_rgba(74,63,53,0.06)] p-5 sm:p-7 space-y-4"
+              className="rounded-[20px] bg-[#FFFFFF] border border-[#D9D9D9] shadow-[0_8px_28px_rgba(74,63,53,0.06)] p-5 sm:p-7 space-y-4"
             >
               {submitError && (
                 <div
                   role="alert"
-                  className="rounded-xl bg-[#F2D8C9]/60 border border-[#8A6F4D] text-[#4A3F35] text-xs font-bold px-4 py-3"
+                  className="rounded-xl bg-[#E8DCC8]/60 border border-[#C9A86A] text-[#111111] text-xs font-bold px-4 py-3"
                 >
                   {submitError}
                 </div>
@@ -689,7 +689,7 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                     type="text"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full h-11 px-3.5 rounded-xl border border-[#EADFC8] bg-[#FFFFF0] text-sm text-[#4A3F35] focus:outline-none focus:ring-2 focus:ring-[#8A6F4D] focus:border-[#8A6F4D]"
+                    className="w-full h-11 px-3.5 rounded-xl border border-[#D9D9D9] bg-[#FFFFF0] text-sm text-[#4A3F35] focus:outline-none focus:ring-2 focus:ring-[#C9A86A] focus:border-[#C9A86A]"
                   />
                 </div>
 
@@ -705,7 +705,7 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                     type="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="w-full h-11 px-3.5 rounded-xl border border-[#EADFC8] bg-[#FFFFF0] text-sm font-tabular text-[#4A3F35] focus:outline-none focus:ring-2 focus:ring-[#8A6F4D] focus:border-[#8A6F4D]"
+                    className="w-full h-11 px-3.5 rounded-xl border border-[#D9D9D9] bg-[#FFFFF0] text-sm font-tabular text-[#4A3F35] focus:outline-none focus:ring-2 focus:ring-[#C9A86A] focus:border-[#C9A86A]"
                   />
                 </div>
               </div>
@@ -722,13 +722,13 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                     id="demande-city"
                     value={cityId}
                     onChange={(e) => setCityId(e.target.value)}
-                    className="w-full h-11 px-3.5 rounded-xl border border-[#EADFC8] bg-[#FFFFF0] text-sm text-[#4A3F35] focus:outline-none focus:ring-2 focus:ring-[#8A6F4D] focus:border-[#8A6F4D]"
+                    className="w-full h-11 px-3.5 rounded-xl border border-[#D9D9D9] bg-[#FFFFF0] text-sm text-[#4A3F35] focus:outline-none focus:ring-2 focus:ring-[#C9A86A] focus:border-[#C9A86A]"
                   >
                     {CITY_OPTIONS.map((c) => (
                       <option
                         key={c.id}
                         value={c.id}
-                        className="bg-[#FFFFF0] text-[#4A3F35]"
+                        className="bg-[#FFFFFF] text-[#4A3F35]"
                       >
                         {isAr ? c.labelAr : c.labelFr}
                       </option>
@@ -749,7 +749,7 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                     value={address}
                     onChange={(e) => setAddress(e.target.value)}
                     placeholder={t.order.addressPlaceholder}
-                    className="w-full h-11 px-3.5 rounded-xl border border-[#EADFC8] bg-[#FFFFF0] text-sm text-[#4A3F35] placeholder:text-[#6B5D4F]/70 focus:outline-none focus:ring-2 focus:ring-[#8A6F4D] focus:border-[#8A6F4D]"
+                    className="w-full h-11 px-3.5 rounded-xl border border-[#D9D9D9] bg-[#FFFFF0] text-sm text-[#4A3F35] placeholder:text-[#8A7A6B]/70 focus:outline-none focus:ring-2 focus:ring-[#C9A86A] focus:border-[#C9A86A]"
                   />
                 </div>
               </div>
@@ -766,15 +766,15 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                   rows={3}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  className="w-full p-3.5 rounded-xl border border-[#EADFC8] bg-[#FFFFF0] text-sm text-[#4A3F35] focus:outline-none focus:ring-2 focus:ring-[#8A6F4D] focus:border-[#8A6F4D]"
+                  className="w-full p-3.5 rounded-xl border border-[#D9D9D9] bg-[#FFFFF0] text-sm text-[#4A3F35] focus:outline-none focus:ring-2 focus:ring-[#C9A86A] focus:border-[#C9A86A]"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full h-[48px] px-6 rounded-full bg-[#4A3F35] hover:bg-[#8A6F4D] text-white text-[16px] leading-none font-bold inline-flex items-center justify-center gap-2.5 cursor-pointer shadow-[0_10px_26px_rgba(74,63,53,0.22)] hover:-translate-y-[2px] active:translate-y-0 transition-all duration-200"
+                className="w-full h-[48px] px-6 rounded-full bg-[#25D366] hover:bg-[#1EBE57] text-white text-[16px] leading-none font-bold inline-flex items-center justify-center gap-2.5 cursor-pointer shadow-[0_10px_26px_rgba(37,211,102,0.32)] hover:-translate-y-[2px] active:translate-y-0 transition-all duration-200"
               >
-                <MessageCircle className="w-5 h-5 shrink-0" />
+                <MessageCircle className="w-5 h-5 shrink-0 text-white" />
                 <span>
                   {isAr
                     ? 'إرسال الطلب عبر واتساب'
@@ -784,29 +784,29 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
             </form>
           </div>
 
-          <aside className="lg:col-span-5 rounded-[20px] bg-[#FFFDD0] border border-[#EADFC8] shadow-[0_8px_30px_rgba(74,63,53,0.06)] p-6 space-y-5">
+          <aside className="lg:col-span-5 rounded-[20px] bg-[#FFFFFF] border border-[#D9D9D9] shadow-[0_8px_30px_rgba(74,63,53,0.06)] p-6 space-y-5">
             <div>
               <h2 className="text-xl font-black text-[#4A3F35]">
                 {t.order.cartTitle}
               </h2>
-              <p className="mt-1.5 text-xs text-[#6B5D4F] leading-relaxed">
+              <p className="mt-1.5 text-xs text-[#8A7A6B] leading-relaxed">
                 {t.order.cartNote}
               </p>
             </div>
 
             {items.length === 0 ? (
-              <p className="text-xs text-[#6B5D4F] pt-1">
+              <p className="text-xs text-[#8A7A6B] pt-1">
                 {t.order.cartEmpty}
               </p>
             ) : (
               <>
-                <ul className="space-y-3 divide-y divide-[#EADFC8]">
+                <ul className="space-y-3 divide-y divide-[#D9D9D9]">
                   {items.map((it, idx) => (
                     <li
                       key={`${it.product.id}-${it.size}-${idx}`}
                       className="pt-3 first:pt-0 flex items-center gap-3"
                     >
-                      <div className="w-12 h-12 rounded-xl bg-[#F5F5DC] border border-[#EADFC8] p-1 flex items-center justify-center shrink-0">
+                      <div className="w-12 h-12 rounded-xl bg-[#E8DCC8]/50 border border-[#D9D9D9] p-1 flex items-center justify-center shrink-0">
                         <img
                           src={it.product.image}
                           alt={it.product.catalogTitle ?? it.product.name}
@@ -818,22 +818,22 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                         <p className="text-xs font-bold text-[#4A3F35] truncate">
                           {it.product.catalogTitle ?? it.product.name}
                         </p>
-                        <p className="text-[11px] font-semibold text-[#8A6F4D]">
+                        <p className="text-[11px] font-semibold text-[#C9A86A]">
                           {it.size} · {t.common.priceOnRequest}
                         </p>
                         <div className="mt-1 inline-flex items-center gap-2 text-[#4A3F35]">
                           <button
                             type="button"
                             onClick={() => onUpdateQty(idx, Math.max(1, it.qty - 1))}
-                            className="w-6 h-6 rounded border border-[#EADFC8] bg-[#FFFFF0] hover:bg-[#F5F5DC] inline-flex items-center justify-center cursor-pointer text-[#4A3F35]"
+                            className="w-6 h-6 rounded border border-[#D9D9D9] bg-[#FFFFF0] hover:bg-[#E8DCC8] inline-flex items-center justify-center cursor-pointer text-[#4A3F35]"
                           >
                             <Minus className="w-3 h-3" />
                           </button>
-                          <span className="text-xs font-bold font-tabular">{it.qty}</span>
+                          <span className="text-xs font-bold font-tabular text-[#111111]">{it.qty}</span>
                           <button
                             type="button"
                             onClick={() => onUpdateQty(idx, it.qty + 1)}
-                            className="w-6 h-6 rounded border border-[#EADFC8] bg-[#FFFFF0] hover:bg-[#F5F5DC] inline-flex items-center justify-center cursor-pointer text-[#4A3F35]"
+                            className="w-6 h-6 rounded border border-[#D9D9D9] bg-[#FFFFF0] hover:bg-[#E8DCC8] inline-flex items-center justify-center cursor-pointer text-[#4A3F35]"
                           >
                             <Plus className="w-3 h-3" />
                           </button>
@@ -841,7 +841,7 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                             type="button"
                             onClick={() => onRemoveItem(idx)}
                             aria-label={t.order.removeItem}
-                            className="ms-2 text-[#6B5D4F] hover:text-[#8A6F4D] cursor-pointer"
+                            className="ms-2 text-[#8A7A6B] hover:text-[#A67C52] cursor-pointer"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -851,10 +851,10 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                   ))}
                 </ul>
 
-                <dl className="pt-4 border-t border-[#EADFC8] space-y-2 text-xs">
+                <dl className="pt-4 border-t border-[#D9D9D9] space-y-2 text-xs">
                   <div className="flex justify-between">
                     <dt className="font-extrabold text-[#4A3F35]">{t.order.rateLabel}</dt>
-                    <dd className="font-black text-[#8A6F4D]">
+                    <dd className="font-black text-[#C9A86A]">
                       {t.common.priceOnRequest}
                     </dd>
                   </div>
@@ -865,7 +865,7 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
             <button
               type="button"
               onClick={onGoCatalog}
-              className="w-full h-[48px] px-[24px] py-[14px] rounded-full bg-[#FFFFF0] hover:bg-[#F5F5DC] border-[1.5px] border-[#4A3F35] text-[15px] leading-none font-bold text-[#4A3F35] cursor-pointer hover:-translate-y-[1px] transition-all duration-200 shadow-sm"
+              className="w-full h-[48px] px-[24px] py-[14px] rounded-full bg-[#4A3F35] hover:bg-[#A67C52] text-[15px] leading-none font-bold text-white cursor-pointer hover:-translate-y-[1px] transition-all duration-200 shadow-sm"
             >
               {t.nav.products}
             </button>
@@ -881,8 +881,8 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
           aria-live="polite"
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#4A3F35]/45 backdrop-blur-sm"
         >
-          <div className="w-full max-w-[460px] rounded-[22px] bg-[#FFFFF0] border-2 border-[#8A6F4D] shadow-[0_24px_64px_rgba(74,63,53,0.28)] p-7 sm:p-8 text-center space-y-5">
-            <div className="mx-auto w-16 h-16 rounded-full bg-[#F2D8C9] border-2 border-[#8A6F4D] flex items-center justify-center">
+          <div className="w-full max-w-[460px] rounded-[22px] bg-[#FFFFFF] border-2 border-[#C9A86A] shadow-[0_24px_64px_rgba(74,63,53,0.28)] p-7 sm:p-8 text-center space-y-5">
+            <div className="mx-auto w-16 h-16 rounded-full bg-[#E8DCC8] border-2 border-[#C9A86A] flex items-center justify-center">
               <CheckCircle2 className="w-9 h-9 text-[#4A3F35]" />
             </div>
 
@@ -890,7 +890,7 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
               <h2 className="font-display text-xl sm:text-2xl font-black text-[#4A3F35] leading-tight">
                 {isAr ? 'شكراً لك!' : 'Merci !'}
               </h2>
-              <p className="text-[14.5px] sm:text-[15px] font-medium text-[#6B5D4F] leading-relaxed">
+              <p className="text-[14.5px] sm:text-[15px] font-medium text-[#8A7A6B] leading-relaxed">
                 {isAr
                   ? 'شكراً! تم إرسال طلبك بنجاح. سيتواصل معك فريقنا قريباً جداً عبر واتساب لتأكيد طلبك. شكراً لثقتك - STE BELHAJ SUD'
                   : 'Merci! Votre demande a été envoyée avec succès. Notre équipe vous contactera très vite sur WhatsApp pour confirmer votre commande. Merci pour votre confiance - STE BELHAJ SUD'}
@@ -901,7 +901,7 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
               <button
                 type="button"
                 onClick={handleConfirmReset}
-                className="w-full h-[48px] px-8 rounded-full bg-[#4A3F35] hover:bg-[#8A6F4D] text-white text-[16px] font-bold cursor-pointer shadow-[0_10px_24px_rgba(74,63,53,0.22)] hover:-translate-y-[1px] transition-all duration-200"
+                className="w-full h-[48px] px-8 rounded-full bg-[#4A3F35] hover:bg-[#A67C52] text-white text-[16px] font-bold cursor-pointer shadow-[0_10px_24px_rgba(74,63,53,0.22)] hover:-translate-y-[1px] transition-all duration-200"
               >
                 OK
               </button>
@@ -910,9 +910,9 @@ export const OrderFormView: React.FC<OrderFormViewProps> = ({
                 href={submittedWa}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 text-xs font-bold text-[#4A3F35] hover:text-[#8A6F4D] hover:underline pt-1"
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-[#25D366] hover:bg-[#1EBE57] text-white text-xs font-bold shadow-sm transition-colors mt-1"
               >
-                <MessageCircle className="w-3.5 h-3.5 text-[#8A6F4D]" />
+                <MessageCircle className="w-3.5 h-3.5 text-white shrink-0" />
                 <span>
                   {isAr ? 'فتح واتساب مرة أخرى' : 'Ouvrir WhatsApp à nouveau'}
                 </span>
